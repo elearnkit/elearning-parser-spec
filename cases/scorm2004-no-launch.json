@@ -1,0 +1,10 @@
+{
+  "purpose": "Fail when the only resource has no href",
+  "expected": {
+    "error": "PARSE",
+    "errors": [
+      "SCORM2004_MISSING_LAUNCH_URL"
+    ],
+    "warnings": []
+  }
+}

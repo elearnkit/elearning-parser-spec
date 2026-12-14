@@ -19,6 +19,11 @@
         "es": "El oeste"
       },
       "activityType": "http://adlnet.gov/expapi/activities/course"
-    }
+    },
+    "version": null,
+    "durationSeconds": 0,
+    "manifestFile": "tincan.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": true
   }
 }

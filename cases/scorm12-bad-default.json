@@ -1,0 +1,26 @@
+{
+  "purpose": "Diagnose a default organization ID that cannot be resolved",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "units/map.html?view=grid&page=1",
+    "errors": [
+      "SCORM12_INVALID_DEFAULT_ORG"
+    ],
+    "warnings": [],
+    "details": {
+      "masteryScores": {
+        "scale": 80
+      },
+      "prerequisites": {}
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": false
+  }
+}

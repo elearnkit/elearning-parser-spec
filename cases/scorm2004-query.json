@@ -1,0 +1,22 @@
+{
+  "purpose": "Decode XML entities and retain query, percent escapes and fragment",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "units/intro%20one.html?x=1&y=2#start",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "NONE"
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": false
+  }
+}

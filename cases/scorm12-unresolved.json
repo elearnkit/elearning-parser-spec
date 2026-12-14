@@ -1,6 +1,10 @@
 {
   "purpose": "The only item refers to a missing resource",
   "expected": {
-    "error": "PARSE"
+    "error": "PARSE",
+    "errors": [
+      "SCORM12_MISSING_LAUNCH_URL"
+    ],
+    "warnings": []
   }
 }

@@ -1,0 +1,8 @@
+{
+  "purpose": "Reject incomplete Tin Can XML",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": []
+  }
+}

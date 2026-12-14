@@ -1,0 +1,10 @@
+{
+  "purpose": "Do not promote the AU title to the course title",
+  "expected": {
+    "error": "PARSE",
+    "errors": [
+      "CMI5_MISSING_TITLE"
+    ],
+    "warnings": []
+  }
+}

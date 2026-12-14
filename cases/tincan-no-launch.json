@@ -1,6 +1,10 @@
 {
   "purpose": "A later activity cannot supply a missing first launch",
   "expected": {
-    "error": "PARSE"
+    "error": "PARSE",
+    "errors": [
+      "XAPI_MISSING_LAUNCH_URL"
+    ],
+    "warnings": []
   }
 }

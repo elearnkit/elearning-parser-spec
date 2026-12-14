@@ -23,6 +23,11 @@
       },
       "courseContextTemplate": null,
       "unitContextTemplates": {}
-    }
+    },
+    "version": null,
+    "durationSeconds": 0,
+    "manifestFile": "cmi5.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": true
   }
 }
