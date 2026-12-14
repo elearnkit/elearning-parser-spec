@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: elearnkit/parser-java
-          ref: d9efb048755f8b4f2971c41d77d8e64b99e59678
+          ref: main
           persist-credentials: false
           path: implementation
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6

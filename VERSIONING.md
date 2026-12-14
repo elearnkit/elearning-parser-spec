@@ -43,7 +43,7 @@ family of their input. Unidentified inputs are grouped under Detection. Mixed pa
 count toward the selected family. The JSON artifact records failures by case and form.
 A missing report or a failed process cannot establish compatibility.
 
-Java is the first adapter. To add another language, provide an executable
+Java is the first adapter. The workflow checks the latest Java main commit and records its SHA. To add another language, provide an executable
 `scripts/check-parser-spec.sh` in the library accepting the specification directory,
 set up its runtime in a separate CI job and pass the adapter command to the shared runner.
 Only report implementations that have actually run.
