@@ -6,6 +6,35 @@ fatal or recoverable depending on whether a usable launch remains. Compare the
 [broken second launch](../cases/scorm2004-missing-href.json). Both return
 `SCORM2004_MISSING_LAUNCH_URL`. Only the second result includes metadata.
 
+## Structured diagnostics
+
+Protocol 3 pairs each validation code with a severity and source filename.
+For example, [a missing AICC title](../cases/aicc-renamed-no-title.json)
+in a package whose course file is named `compass.crs` yields
+
+```json
+{
+  "error": "PARSE",
+  "errors": ["AICC_MISSING_TITLE"],
+  "warnings": [],
+  "diagnostics": [
+    {"code": "AICC_MISSING_TITLE", "severity": "ERROR", "location": "compass.crs"}
+  ]
+}
+```
+
+Locations in this draft identify the manifest at the package root. Use
+`imsmanifest.xml` for either SCORM edition, the selected CRS filename for AICC,
+`cmi5.xml` for cmi5 and `tincan.xml` for Tin Can. Neither extraction paths nor
+ZIP names belong in the response. Finer-grained positions remain open.
+
+Place errors before warnings, in the same order as their respective code arrays.
+In [the repeated-warning case](../cases/scorm12-repeated-warnings.json) a single
+error precedes two identical warning records. Keep both records. When the two
+code arrays are empty, return an empty `diagnostics` array even on failure.
+
+## Codes and recovery
+
 | Error codes | Trigger and result |
 | --- | --- |
 | `SCORM12_MISSING_TITLE`, `SCORM2004_MISSING_TITLE` | Missing organization title prevents returning course metadata. |

@@ -43,6 +43,22 @@ def validate(schema, data, label):
         raise ValueError(f"{label} {error.json_path}: {error.message}")
 
 
+def validate_diagnostics(expected, package):
+    """Check the redundant wire projections and their package-relative sources."""
+    codes = []
+    for key, severity in (("errors", "ERROR"), ("warnings", "WARNING")):
+        if expected[key] != sorted(expected[key]):
+            raise ValueError(f"{package.name}: unsorted {key}")
+        codes.extend((code, severity) for code in expected[key])
+    records = expected["diagnostics"]
+    if codes != [(entry["code"], entry["severity"]) for entry in records]:
+        raise ValueError(f"{package.name}: diagnostics disagree with errors or warnings")
+    for entry in records:
+        location = entry["location"]
+        if not (package / location).is_file() or expected.get("manifestFile", location) != location:
+            raise ValueError(f"{package.name}: invalid diagnostic location {location!r}")
+
+
 def corpus(root, response):
     cases = {p.stem: p for p in (root / "cases").glob("*.json")}
     fixtures = {p.name for p in (root / "fixtures").iterdir() if p.is_dir()}
@@ -58,9 +74,7 @@ def corpus(root, response):
             raise ValueError(f"{name}: empty fixture")
         expected = entry["expected"]
         validate(response, expected, name)
-        for key in ("errors", "warnings"):
-            if key in expected and expected[key] != sorted(expected[key]):
-                raise ValueError(f"{name}: unsorted {key}")
+        validate_diagnostics(expected, root / "fixtures" / name)
         result[name] = expected
     return result
 
@@ -74,7 +88,7 @@ def packages(root, cases, temp):
                 if path.is_file():
                     output.write(path, path.relative_to(folder))
         for kind, path in (("directory", folder), ("zip", archive)):
-            yield f"{name}/{kind}", {"path": str(path.resolve()), "protocol": 2}, expected
+            yield f"{name}/{kind}", {"path": str(path.resolve()), "protocol": 3}, expected
 
 
 def difference(expected, actual, path="$"):

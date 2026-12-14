@@ -5,6 +5,13 @@
     "errors": [
       "CMI5_MISSING_TITLE"
     ],
-    "warnings": []
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "CMI5_MISSING_TITLE",
+        "severity": "ERROR",
+        "location": "cmi5.xml"
+      }
+    ]
   }
 }

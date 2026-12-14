@@ -1,0 +1,30 @@
+{
+  "purpose": "Keep an explicit NotApplicable distinct from a missing score",
+  "expected": {
+    "moduleType": "CMI5",
+    "edition": "CMI5",
+    "identifier": "https://example.org/navigation",
+    "title": "Navigation",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "https://example.org/navigation/north"
+      ],
+      "moveOn": {
+        "https://example.org/navigation/north": "NOT_APPLICABLE"
+      },
+      "masteryScores": {},
+      "courseContextTemplate": null,
+      "unitContextTemplates": {}
+    },
+    "version": null,
+    "durationSeconds": 0,
+    "manifestFile": "cmi5.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": true,
+    "diagnostics": []
+  }
+}

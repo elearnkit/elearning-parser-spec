@@ -1,0 +1,34 @@
+{
+  "purpose": "Read two eLearnKit text extensions scoped to the first activity",
+  "expected": {
+    "moduleType": "XAPI",
+    "edition": "XAPI",
+    "identifier": "https://example.org/first",
+    "title": "North",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "activityIds": [
+        "https://example.org/first",
+        "https://example.org/second"
+      ],
+      "localizedNames": {
+        "en-US": "North",
+        "fr": "Le nord"
+      },
+      "activityType": "http://adlnet.gov/expapi/activities/course",
+      "extensions": {
+        "https://example.org/level": "basic",
+        "https://example.org/topic": "Maps & compasses"
+      }
+    },
+    "version": null,
+    "durationSeconds": 0,
+    "manifestFile": "tincan.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": true,
+    "diagnostics": []
+  }
+}

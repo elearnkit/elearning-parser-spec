@@ -1,0 +1,26 @@
+{
+  "purpose": "Use the first CST row when no ROOT block is present",
+  "expected": {
+    "moduleType": "AICC",
+    "edition": "AICC",
+    "identifier": "nav",
+    "title": "Navigation",
+    "description": "Plan a route",
+    "launchUrl": "last.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "A1",
+        "A2"
+      ],
+      "prerequisites": []
+    },
+    "version": "3.0",
+    "durationSeconds": 0,
+    "manifestFile": "navigation.crs",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false,
+    "diagnostics": []
+  }
+}

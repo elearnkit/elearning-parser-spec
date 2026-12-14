@@ -1,0 +1,34 @@
+{
+  "purpose": "Preserve the original launch when its language map entry is replaced",
+  "expected": {
+    "moduleType": "XAPI",
+    "edition": "XAPI",
+    "identifier": "https://example.org/first",
+    "title": "North",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "activityIds": [
+        "https://example.org/first",
+        "https://example.org/second"
+      ],
+      "localizedNames": {
+        "en-US": "North",
+        "fr": "Le nord"
+      },
+      "activityType": "http://adlnet.gov/expapi/activities/course",
+      "localizedLaunches": {
+        "en-US": "atlas.html",
+        "fr": "nord.html?lang=fr&view=1#map"
+      }
+    },
+    "version": null,
+    "durationSeconds": 0,
+    "manifestFile": "tincan.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": true,
+    "diagnostics": []
+  }
+}

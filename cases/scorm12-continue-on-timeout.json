@@ -1,0 +1,28 @@
+{
+  "purpose": "Continuing after timeout does not supply a missing score",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "units/map.html?view=grid&page=1",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "masteryScores": {},
+      "prerequisites": {
+        "final": "scale"
+      },
+      "timeLimitActions": {
+        "scale": "continue,no message"
+      }
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false,
+    "diagnostics": []
+  }
+}

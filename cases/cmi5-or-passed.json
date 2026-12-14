@@ -1,0 +1,32 @@
+{
+  "purpose": "Distinguish an alternative completion criterion from requiring both",
+  "expected": {
+    "moduleType": "CMI5",
+    "edition": "CMI5",
+    "identifier": "https://example.org/navigation",
+    "title": "Navigation",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "https://example.org/navigation/north"
+      ],
+      "moveOn": {
+        "https://example.org/navigation/north": "COMPLETED_OR_PASSED"
+      },
+      "masteryScores": {
+        "https://example.org/navigation/north": 0.625
+      },
+      "courseContextTemplate": null,
+      "unitContextTemplates": {}
+    },
+    "version": null,
+    "durationSeconds": 0,
+    "manifestFile": "cmi5.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": true,
+    "diagnostics": []
+  }
+}

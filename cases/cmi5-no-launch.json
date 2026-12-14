@@ -5,6 +5,13 @@
     "errors": [
       "CMI5_MISSING_LAUNCH_URL"
     ],
-    "warnings": []
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "CMI5_MISSING_LAUNCH_URL",
+        "severity": "ERROR",
+        "location": "cmi5.xml"
+      }
+    ]
   }
 }

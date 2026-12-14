@@ -3,6 +3,7 @@
   "expected": {
     "error": "DETECTION",
     "errors": [],
-    "warnings": []
+    "warnings": [],
+    "diagnostics": []
   }
 }

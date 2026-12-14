@@ -28,6 +28,7 @@
     "durationSeconds": 0,
     "manifestFile": "route.crs",
     "multipleLaunchableUnits": true,
-    "xapiEnabled": false
+    "xapiEnabled": false,
+    "diagnostics": []
   }
 }
