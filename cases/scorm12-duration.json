@@ -1,0 +1,24 @@
+{
+  "purpose": "Read course technical duration including fractional seconds",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "units/map.html?view=grid&page=1",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "masteryScores": {
+        "scale": 80
+      },
+      "prerequisites": {}
+    },
+    "version": "1",
+    "durationSeconds": 3723.5,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": false
+  }
+}

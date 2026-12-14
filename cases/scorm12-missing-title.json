@@ -1,0 +1,10 @@
+{
+  "purpose": "Reject a course without an organization title",
+  "expected": {
+    "error": "PARSE",
+    "errors": [
+      "SCORM12_MISSING_TITLE"
+    ],
+    "warnings": []
+  }
+}

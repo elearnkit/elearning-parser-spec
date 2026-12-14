@@ -1,0 +1,10 @@
+{
+  "purpose": "Require a title in the CRS course section",
+  "expected": {
+    "error": "PARSE",
+    "errors": [
+      "AICC_MISSING_TITLE"
+    ],
+    "warnings": []
+  }
+}

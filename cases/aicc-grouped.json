@@ -32,6 +32,11 @@
           ]
         }
       ]
-    }
+    },
+    "version": "3.0",
+    "durationSeconds": 0,
+    "manifestFile": "navigation.crs",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false
   }
 }

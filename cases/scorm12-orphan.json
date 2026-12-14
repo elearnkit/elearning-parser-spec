@@ -16,6 +16,11 @@
         "scale": 80
       },
       "prerequisites": {}
-    }
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false
   }
 }

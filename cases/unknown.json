@@ -1,6 +1,8 @@
 {
   "purpose": "No recognized manifest",
   "expected": {
-    "error": "DETECTION"
+    "error": "DETECTION",
+    "errors": [],
+    "warnings": []
   }
 }

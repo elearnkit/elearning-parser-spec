@@ -1,0 +1,10 @@
+{
+  "purpose": "Reject a missing first activity name despite a later named activity",
+  "expected": {
+    "error": "PARSE",
+    "errors": [
+      "XAPI_MISSING_TITLE"
+    ],
+    "warnings": []
+  }
+}

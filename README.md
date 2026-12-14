@@ -20,6 +20,11 @@ An additional package tests unknown format detection. Passing these examples dem
 agreement on the tested behavior. Formal standards certification and runtime behavior are
 outside the scope of this project.
 
+The [feature inventory](specification/coverage.md) maps behavior to concrete examples.
+The [diagnostic catalog](specification/diagnostics.md) shows which outcomes preserve
+metadata. Draft 0.2 uses protocol 2. Adapters supporting older drafts should also
+accept path-only requests and retain the earlier response shape for those requests.
+
 ## Compatibility
 
 See the [version policy](VERSIONING.md) and [change history](CHANGELOG.md).

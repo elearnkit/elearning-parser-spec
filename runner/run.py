@@ -74,7 +74,7 @@ def packages(root, cases, temp):
                 if path.is_file():
                     output.write(path, path.relative_to(folder))
         for kind, path in (("directory", folder), ("zip", archive)):
-            yield f"{name}/{kind}", {"path": str(path.resolve())}, expected
+            yield f"{name}/{kind}", {"path": str(path.resolve()), "protocol": 2}, expected
 
 
 def difference(expected, actual, path="$"):
@@ -127,7 +127,7 @@ def main():
     request, response = validator("request"), validator("response")
     cases = corpus(ROOT, response)
     version = (ROOT / "VERSION").read_text("utf-8").strip()
-    print(f"parser-spec {version}: {len(cases)} cases validated", flush=True)
+    print(f"elearning-parser-spec {version}: {len(cases)} cases validated", flush=True)
     if args.check:
         return 0
     with TemporaryDirectory() as temp:

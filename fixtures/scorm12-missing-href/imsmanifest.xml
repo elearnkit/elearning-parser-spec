@@ -1,0 +1,21 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="folder"><title>Part 1</title>
+      <item identifier="scale" identifierref="res">
+        <title>Scale</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+      </item>
+      </item>
+      <item identifier="extra" identifierref="spare"><title>Extra</title></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res" type="webcontent" adlcp:scormtype="sco" href="units/map.html?view=grid&amp;page=1"/>
+    <resource identifier="spare" type="webcontent" adlcp:scormtype="sco"/>
+  </resources>
+</manifest>

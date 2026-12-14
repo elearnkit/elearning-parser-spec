@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.1.0-draft.2 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.2.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -12,8 +12,11 @@ Other combinations remain open. A library may expose additional information in i
 ## Adapter protocol
 
 The runner starts one process and sends UTF-8 JSON Lines on standard input. Each
-[request](../schemas/request.json) contains exactly one property, `path`, an absolute
-local path to a directory or ZIP. The package starts at its root in both forms.
+[request](../schemas/request.json) has two required fields. Set `protocol` to the integer
+`2` and `path` to an absolute local path to a directory or ZIP. For example,
+`{"protocol":2,"path":"/courses/example.zip"}`. Earlier path-only requests use
+the 0.1 contract. An adapter supporting both versions must select the response
+shape per request. The package starts at its root in both forms.
 The adapter must use the parser's default settings, handle requests independently, and
 write one UTF-8 JSON object per line to standard output in input order. Write logs to
 standard error. Exit zero after consuming the stream. A crash, nonzero exit, invalid
@@ -30,15 +33,37 @@ order is immaterial. Keys must be unique. Compare strings exactly after JSON dec
 arrays in order, and finite numbers by decimal value. Boolean values are distinct from
 numbers. Missing fields, nulls, empty strings and empty collections are distinct.
 
-- Return only `{"error":"DETECTION"}` when no supported package is identified. An
-  isolated AICC course file and plain HTML both fall in this category.
-- Return only `{"error":"PARSE"}` when a recognized package cannot yield metadata.
-  Examples include malformed cmi5 XML and an unresolved sole SCORM launch reference.
-- On success, return the detected `moduleType` and `edition`, the selected
-  `identifier`, `title`, `description` (null if absent) and `launchUrl`, plus
-  `details` as described below. Include `errors` and `warnings` as separate arrays
-  of diagnostic codes, sorted lexicographically with duplicates preserved. Use empty
-  arrays when clean. Omit diagnostic messages and machine-specific paths.
+Every result includes `errors` and `warnings` arrays, sorted lexicographically by
+code with duplicates preserved. Use empty arrays when there are no diagnostics.
+Omit diagnostic messages and machine-specific paths. See the
+[diagnostic catalog](diagnostics.md) for severity and recovery examples.
+
+- Return `{"error":"DETECTION","errors":[],"warnings":[]}` when no supported package
+  is identified. An isolated AICC course file and plain HTML both fall in this category.
+- When a recognized package cannot yield metadata, return `error` equal to `PARSE`
+  and both arrays. For example a missing first activity launch yields
+  `{"error":"PARSE","errors":["XAPI_MISSING_LAUNCH_URL"],"warnings":[]}`.
+- When metadata is available, omit `error`. Return `moduleType`, `edition`,
+  `identifier`, `title`, `description` (null if absent), `launchUrl`, the five
+  fields below and format-specific `details`. Preserve usable metadata even when
+  validation reports errors. A metadata result is valid if its errors array is empty.
+
+### Core metadata
+
+| Field | Normalization in the supplied cases |
+| --- | --- |
+| `version` | Preserve the SCORM manifest version or AICC Course section Version as a string. Use null when absent. Never substitute a detected format edition. |
+| `manifestFile` | Use the selected package-relative filename. Preserve the actual CRS filename for AICC. Exclude temporary extraction paths and ZIP names. |
+| `durationSeconds` | Express LOM technical duration as nonnegative decimal seconds. PT1H2M3.5S becomes 3723.5. Use zero for unavailable duration. Sequencing limits are separate. |
+| `multipleLaunchableUnits` | Report whether the format exposes multiple launch units under the conventions below. |
+| `xapiEnabled` | True for cmi5 and Tin Can. In the SCORM fixtures either xAPI.js or sendStatement.js at package root sets the flag. Merely containing a secondary manifest does not set it. |
+
+The following are eLearnKit conventions. In SCORM 1.2 count declared SCO resources.
+In SCORM 2004 count items in the selected organization that reference SCOs.
+Consequently an orphan SCO affects the 1.2 flag and leaves the 2004 flag unchanged.
+For AICC count assignable units. Treat cmi5 and Tin Can as a single entry point,
+even when the ID arrays contain multiple entries. The flag does not assert that
+each individual launch target is valid.
 
 I/O and adapter failures must fail the process. A package error is a normal response
 and must allow the next request to run.
@@ -60,7 +85,15 @@ Distinguish second, third and fourth editions. Key completion thresholds by item
 A third-edition decimal threshold implies completedByMeasure true and weight 1.
 Preserve the explicit fourth-edition measure, flag and weight. Return an empty map
 when absent. Classify no sequencing as NONE, flow alone as MINIMAL, and the
-90-second absolute duration limit as FULL.
+90-second absolute duration limit as FULL. In the absence of stronger controls,
+multiple declared SCOs yield MULTI even if one SCO is orphaned. This describes
+sequencing needs separately from the count of referenced items.
+
+For the single-SCO controls in this draft, enabled choice alone and tracked delivery
+with both statuses supplied by content are MINIMAL. Disabled choice, forward-only
+navigation, a positive attempt limit, a positive attempt duration, untracked delivery
+and mixed status delivery are FULL. Selection once is FULL while randomization timing
+never alone is NONE.
 
 ### AICC
 
@@ -85,7 +118,7 @@ activity IDs in document order. A missing first launch fails even if a later act
 has one. For localized names use `und` for a missing language and the last value
 for a repeated language tag.
 
-## Additional cases in draft 2
+## Additional package rules
 
 - For the supplied pairs of valid manifests, select SCORM 1.2 over cmi5, cmi5
   over AICC, and AICC over Tin Can. Return metadata only from the selected package.
@@ -102,6 +135,7 @@ for a repeated language tag.
 
 ## Open areas
 
-This draft leaves parser options, remote storage, launch
-multiplicity flags, full validation catalogs and runtime
-sequencing for future proposals. The shared tests complement each library's native tests.
+Parser options, arbitrary nesting, remote storage, exhaustive validation rules and
+runtime sequencing remain open. Package byte size is excluded until a common rule
+defines the files to count independently of compression and optional storage metadata.
+See the [feature inventory](coverage.md) for specific gaps and examples.

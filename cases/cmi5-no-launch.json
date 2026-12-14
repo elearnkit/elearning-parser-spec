@@ -1,0 +1,10 @@
+{
+  "purpose": "Reject an AU without a launch URL",
+  "expected": {
+    "error": "PARSE",
+    "errors": [
+      "CMI5_MISSING_LAUNCH_URL"
+    ],
+    "warnings": []
+  }
+}
