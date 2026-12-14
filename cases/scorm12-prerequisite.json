@@ -1,0 +1,21 @@
+{
+  "purpose": "Preserve dependency on an earlier item and launch the first SCO",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "units/map.html?view=grid&page=1",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "masteryScores": {
+        "scale": 80
+      },
+      "prerequisites": {
+        "final": "scale"
+      }
+    }
+  }
+}

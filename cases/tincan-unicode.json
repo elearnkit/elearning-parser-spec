@@ -1,0 +1,24 @@
+{
+  "purpose": "Preserve accented and Japanese names after XML entity decoding",
+  "expected": {
+    "moduleType": "XAPI",
+    "edition": "XAPI",
+    "identifier": "https://example.org/west",
+    "title": "Été & hiver",
+    "description": null,
+    "launchUrl": "west.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "activityIds": [
+        "https://example.org/west"
+      ],
+      "localizedNames": {
+        "fr": "Été & hiver",
+        "ja": "夏と冬",
+        "es": "El oeste"
+      },
+      "activityType": "http://adlnet.gov/expapi/activities/course"
+    }
+  }
+}

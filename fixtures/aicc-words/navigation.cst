@@ -1,0 +1,5 @@
+"block","member","prerequisites"
+"ROOT","A1",""
+"ROOT","A2",""
+"ROOT","A3",""
+"ROOT","A4","A1 OR A2 AND NOT *A3"

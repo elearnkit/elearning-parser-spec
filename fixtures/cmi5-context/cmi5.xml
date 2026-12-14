@@ -1,0 +1,13 @@
+<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd">
+  <course id="https://example.org/navigation">
+    <title><langstring lang="en-US">Navigation</langstring></title>
+    <description><langstring lang="en-US">Find north.</langstring></description>
+    <contextTemplate><platform>Course</platform></contextTemplate>
+  </course>
+  <au id="https://example.org/navigation/north" moveOn="Passed" masteryScore="0.8">
+    <title><langstring lang="en-US">North</langstring></title>
+    <description><langstring lang="en-US">Read a compass.</langstring></description>
+    <url>north.html</url>
+    <contextTemplate><platform>Lesson</platform></contextTemplate>
+  </au>
+</courseStructure>

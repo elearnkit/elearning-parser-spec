@@ -1,0 +1,6 @@
+{
+  "purpose": "Reject unreadable IMS XML before selecting a SCORM version",
+  "expected": {
+    "error": "DETECTION"
+  }
+}

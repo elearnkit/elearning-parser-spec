@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.1.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.1.0-draft.2 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -85,8 +85,23 @@ activity IDs in document order. A missing first launch fails even if a later act
 has one. For localized names use `und` for a missing language and the last value
 for a repeated language tag.
 
+## Additional cases in draft 2
+
+- For the supplied pairs of valid manifests, select SCORM 1.2 over cmi5, cmi5
+  over AICC, and AICC over Tin Can. Return metadata only from the selected package.
+- An IMS manifest alone does not establish a SCORM version. If malformed XML
+  prevents identifying the version, return DETECTION. A recognized SCORM version
+  with an unresolved launch reference yields PARSE.
+- Keep a zero SCORM 1.2 mastery score. For a prerequisite on the second item,
+  map its ID to the prerequisite expression and keep the first item's launch.
+- A zero SCORM 2004 duration limit by itself keeps the sequencing level at NONE.
+- AICC textual OR, AND and NOT have the same precedence as their symbolic forms.
+- For the cmi5 contextTemplate extension, preserve course and unit objects separately.
+  The unit map uses the AU ID. This extension is specific to the eLearnKit contract.
+- Decode XML entities exactly once in Tin Can names and preserve Unicode text.
+
 ## Open areas
 
-This draft leaves conflicting manifests, parser options, remote storage, launch
-multiplicity flags, populated context templates, full validation catalogs and runtime
+This draft leaves parser options, remote storage, launch
+multiplicity flags, full validation catalogs and runtime
 sequencing for future proposals. The shared tests complement each library's native tests.

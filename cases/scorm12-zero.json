@@ -1,0 +1,19 @@
+{
+  "purpose": "Distinguish zero mastery from an absent score",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "units/map.html?view=grid&page=1",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "masteryScores": {
+        "scale": 0
+      },
+      "prerequisites": {}
+    }
+  }
+}
