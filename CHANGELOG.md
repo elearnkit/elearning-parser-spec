@@ -1,5 +1,14 @@
 # Parser specification history
 
+## 0.3.0-draft.1
+
+- Add 17 paired SCORM 1.2 and 2004 scenarios. The suite now contains 114 packages
+  and 228 comparisons with the same protocol 2 request and response schemas.
+- Specify course-level Learning Object Metadata (LOM) precedence, organization
+  selection, nested item traversal, resource order and recovery after a broken launch.
+- Give the four synthetic xAPI support markers executable content that raises an
+  error if a consumer tries to run course code. Their expected results are unchanged.
+
 ## 0.2.0-draft.1
 
 - Introduce protocol 2 with five additional required metadata fields. Include

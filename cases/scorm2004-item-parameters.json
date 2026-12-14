@@ -1,0 +1,22 @@
+{
+  "purpose": "Keep the course launch href separate from item-specific parameters",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "start.html?lang=en&unit=1#top",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "NONE"
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": false
+  }
+}

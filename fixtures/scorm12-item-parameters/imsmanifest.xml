@@ -1,0 +1,16 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata>
+    <schema>ADL SCORM</schema><schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="lesson" identifierref="start" parameters="?mode=review"><title>Lesson</title></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="start" type="webcontent" adlcp:scormtype="sco" href="start.html?lang=en&amp;unit=1#top"/>
+  </resources>
+</manifest>

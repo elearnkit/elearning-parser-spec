@@ -10,8 +10,8 @@ Read the [contract](specification/contract.md), then compare the
 
 | Family | Examples |
 | --- | --- |
-| SCORM 1.2 | Nested launches, query strings, mastery scores, orphan warnings, broken references |
-| SCORM 2004 | Editions 2–4, completion thresholds, flow, duration limits |
+| SCORM 1.2 | External LOM, nested launches, default organization, mastery scores, broken references |
+| SCORM 2004 | Editions 2–4, metadata scope, resource order, completion thresholds, flow, duration limits |
 | AICC | File joins, prerequisite precedence, optional references, incomplete package |
 | cmi5 | AU order, moveOn, scores, malformed XML |
 | Tin Can (xAPI) | Activity selection, localized names, missing launch |

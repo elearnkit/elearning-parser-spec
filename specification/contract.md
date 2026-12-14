@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.2.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.3.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -70,9 +70,38 @@ and must allow the next request to run.
 
 ## Family rules for the current cases
 
+### SCORM course metadata and launch selection
+
+The following eLearnKit conventions apply to both SCORM families. They describe
+the package summary returned by a parser. A player can make other decisions about
+navigation or launching a specific item.
+
+1. Use the organization identified by `organizations/@default` for the title and
+   launch, including when it comes second. For a nonempty organization title,
+   preserve it even when course LOM supplies a different title.
+2. Read course LOM from manifest-level metadata. Use the first localized string
+   in document order for a fallback title and description. Decode XML entities.
+   Use the technical duration for `durationSeconds`. Ignore resource-level LOM
+   when selecting course values.
+3. Resolve `adlcp:location` inside the package. When the referenced LOM exists,
+   it takes precedence over inline course LOM. A missing optional file leaves
+   inline metadata available. If neither exists, keep the normal defaults.
+   Incomplete XML in a present external file produces PARSE with empty diagnostic
+   arrays in the supplied cases.
+4. At each sibling list, try direct item references in order before descending
+   into child lists in sibling order. Resolve IDs against resources independently
+   of their declaration order. Keep searching after an unresolved reference or
+   empty href. Retain the diagnostic on the metadata if a later launch works.
+5. Return the chosen href with its query and fragment intact. Leave item
+   parameters for per-item launch APIs. A dependency does not replace the parent
+   launch. In these examples a dependency with no referring organization item
+   still receives the orphan warning.
+6. Determine marker presence from filenames alone. Never execute package files
+   to read metadata. The supplied JavaScript markers raise an error if executed.
+
 ### SCORM 1.2
 
-Use the manifest ID and default organization title. Traverse nested items to the
+Use the manifest ID. Traverse the selected organization as described above to the
 launchable resource, decode XML entities in its href and preserve the query string.
 Key mastery scores by item ID on the original percentage scale. Return an empty
 prerequisites map when absent. An unreferenced resource adds `ORPHANED_RESOURCE`
@@ -80,7 +109,7 @@ without replacing the selected launch.
 
 ### SCORM 2004
 
-Use the manifest ID, default organization title and referenced resource href.
+Use the manifest ID and the shared organization and resource selection rules.
 Distinguish second, third and fourth editions. Key completion thresholds by item ID.
 A third-edition decimal threshold implies completedByMeasure true and weight 1.
 Preserve the explicit fourth-edition measure, flag and weight. Return an empty map

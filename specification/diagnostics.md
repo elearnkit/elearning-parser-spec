@@ -22,6 +22,9 @@ Return it alongside unrelated errors if both occur. The
 [mixed example](../cases/scorm12-mixed-diagnostics.json) preserves the first launch,
 a missing reference error and an orphan warning.
 
-Malformed cmi5 or Tin Can XML yields PARSE with empty arrays in these cases.
+Malformed cmi5 or Tin Can XML and a present but malformed external SCORM LOM file
+yield PARSE with empty arrays in these cases. A missing optional LOM file by itself
+does not produce a diagnostic. Resource dependencies do not count as referring
+items when checking for orphaned resources.
 An unreadable IMS manifest yields DETECTION because the version cannot be identified.
 Never invent a validation code from an exception message.

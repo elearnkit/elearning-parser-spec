@@ -1,0 +1,22 @@
+{
+  "purpose": "Use referenced LOM when inline and external values differ",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Chart basics",
+    "description": "Learn north & south.",
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "masteryScores": {},
+      "prerequisites": {}
+    },
+    "version": "1",
+    "durationSeconds": 125.25,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": false
+  }
+}

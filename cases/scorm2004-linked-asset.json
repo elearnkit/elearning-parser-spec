@@ -1,0 +1,24 @@
+{
+  "purpose": "Keep the SCO launch and warn about a dependency with no referring organization item",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [
+      "ORPHANED_RESOURCE"
+    ],
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "NONE"
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": false
+  }
+}

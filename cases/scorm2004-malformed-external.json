@@ -1,0 +1,8 @@
+{
+  "purpose": "Fail parsing when a present external LOM file contains incomplete XML",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": []
+  }
+}
