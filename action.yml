@@ -1,0 +1,19 @@
+name: eLearnKit parser conformance
+description: Run the checked-out library's adapter against this version of parser-spec
+inputs:
+  implementation:
+    required: true
+    description: Language label for the compatibility report
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PARSER_NAME: ${{ inputs.implementation }}
+      run: |
+        export PARSER_REVISION
+        PARSER_REVISION=$(git rev-parse HEAD)
+        python3 -m venv "$RUNNER_TEMP/parser-spec-venv"
+        source "$RUNNER_TEMP/parser-spec-venv/bin/activate"
+        python3 -m pip install -r "$GITHUB_ACTION_PATH/requirements.txt"
+        ./scripts/check-parser-spec.sh "$GITHUB_ACTION_PATH"

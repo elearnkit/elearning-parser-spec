@@ -1,6 +1,7 @@
 """Check the corpus or compare an adapter with the shared expectations."""
 import argparse
 import json
+import os
 import subprocess
 import sys
 from decimal import Decimal
@@ -8,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from report import matrix, markdown
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,6 +138,14 @@ def main():
         process = subprocess.run(command, input=payload, stdout=subprocess.PIPE,
                                  encoding="utf-8", timeout=120, check=True)
         failures = compare(batch, process.stdout, response)
+    report = matrix(batch, failures, version, os.getenv("PARSER_NAME", "local"),
+                    os.getenv("PARSER_REVISION", "working tree"))
+    print(markdown(report))
+    if destination := os.getenv("PARSER_REPORT"):
+        Path(destination).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a", encoding="utf-8") as output:
+            output.write(markdown(report))
     for failure in failures:
         print(failure, file=sys.stderr)
     print(f"{len(batch) - len(failures)}/{len(batch)} adapter checks passed")

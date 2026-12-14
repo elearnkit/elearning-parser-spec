@@ -1,0 +1,10 @@
+<tincan xmlns="http://projecttincan.com/tincan.xsd">
+  <activities>
+    <activity id="https://example.org/west" type="http://adlnet.gov/expapi/activities/course">
+      <name lang="fr">Été &amp; hiver</name>
+      <name lang="ja">夏と冬</name>
+      <name lang="es">El oeste</name>
+      <launch>west.html</launch>
+    </activity>
+  </activities>
+</tincan>

@@ -20,6 +20,13 @@ An additional package tests unknown format detection. Passing these examples dem
 agreement on the tested behavior. Formal standards certification and runtime behavior are
 outside the scope of this project.
 
+## Compatibility
+
+See the [latest reports](https://github.com/elearnkit/parser-spec/actions/workflows/ci.yml),
+[version policy](VERSIONING.md) and [change history](CHANGELOG.md). Java is the first
+implementation tested. The runner prints a per-family table. Set `PARSER_REPORT` to a
+file path for JSON output and `PARSER_NAME` and `PARSER_REVISION` for provenance.
+
 ## Run the checks
 
 Use Python 3.11 or later. From the repository root, run the following commands.
@@ -56,6 +63,6 @@ a pull request and record any disagreement before claiming support for the new v
 
 ## Licensing
 
-[CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers the written specification and README prose.
+[CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers the written specification and documentation prose.
 [Apache 2.0](LICENSES/Apache-2.0.txt) covers code, examples, fixtures, expected results
 and schemas. See [LICENSE](LICENSE) for attribution and scope.

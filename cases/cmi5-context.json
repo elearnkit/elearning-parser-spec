@@ -1,0 +1,32 @@
+{
+  "purpose": "Keep course and unit context extensions separate",
+  "expected": {
+    "moduleType": "CMI5",
+    "edition": "CMI5",
+    "identifier": "https://example.org/navigation",
+    "title": "Navigation",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "https://example.org/navigation/north"
+      ],
+      "moveOn": {
+        "https://example.org/navigation/north": "PASSED"
+      },
+      "masteryScores": {
+        "https://example.org/navigation/north": 0.8
+      },
+      "courseContextTemplate": {
+        "platform": "Course"
+      },
+      "unitContextTemplates": {
+        "https://example.org/navigation/north": {
+          "platform": "Lesson"
+        }
+      }
+    }
+  }
+}
