@@ -1,0 +1,6 @@
+{
+  "purpose": "The only item refers to a missing resource",
+  "expected": {
+    "error": "PARSE"
+  }
+}

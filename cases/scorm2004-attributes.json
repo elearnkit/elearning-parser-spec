@@ -1,0 +1,23 @@
+{
+  "purpose": "Read threshold attributes with explicit weight",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_4TH_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "lesson.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "completionThresholds": {
+        "scale": {
+          "minProgressMeasure": 0.6,
+          "progressWeight": 0.5,
+          "completedByMeasure": true
+        }
+      },
+      "sequencingLevel": "NONE"
+    }
+  }
+}

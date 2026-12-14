@@ -1,0 +1,23 @@
+{
+  "purpose": "Normalize a decimal threshold with default weight",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_3RD_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "lesson.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "completionThresholds": {
+        "scale": {
+          "minProgressMeasure": 0.75,
+          "progressWeight": 1,
+          "completedByMeasure": true
+        }
+      },
+      "sequencingLevel": "NONE"
+    }
+  }
+}

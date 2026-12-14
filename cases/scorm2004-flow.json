@@ -1,0 +1,17 @@
+{
+  "purpose": "Flow alone needs minimal sequencing",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_4TH_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "lesson.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "MINIMAL"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "purpose": "No recognized manifest",
+  "expected": {
+    "error": "DETECTION"
+  }
+}

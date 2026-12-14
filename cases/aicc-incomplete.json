@@ -1,0 +1,6 @@
+{
+  "purpose": "A course file alone cannot establish an AICC package",
+  "expected": {
+    "error": "DETECTION"
+  }
+}

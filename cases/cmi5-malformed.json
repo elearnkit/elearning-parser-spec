@@ -1,0 +1,6 @@
+{
+  "purpose": "Malformed course XML after detection",
+  "expected": {
+    "error": "PARSE"
+  }
+}

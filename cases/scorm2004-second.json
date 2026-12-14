@@ -1,0 +1,17 @@
+{
+  "purpose": "Detect second edition without sequencing",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "lesson.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "NONE"
+    }
+  }
+}

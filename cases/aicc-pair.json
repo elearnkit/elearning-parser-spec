@@ -1,0 +1,28 @@
+{
+  "purpose": "Join course, descriptor and AU records and read a dependency",
+  "expected": {
+    "moduleType": "AICC",
+    "edition": "AICC",
+    "identifier": "nav",
+    "title": "Navigation",
+    "description": "Read a compass",
+    "launchUrl": "first.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "A1",
+        "A2"
+      ],
+      "prerequisites": [
+        {
+          "unitId": "A2",
+          "postfix": [
+            "A1"
+          ],
+          "optional": []
+        }
+      ]
+    }
+  }
+}

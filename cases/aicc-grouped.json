@@ -1,0 +1,37 @@
+{
+  "purpose": "Override operator precedence with parentheses",
+  "expected": {
+    "moduleType": "AICC",
+    "edition": "AICC",
+    "identifier": "nav",
+    "title": "Navigation",
+    "description": "Read a compass",
+    "launchUrl": "first.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "prerequisites": [
+        {
+          "unitId": "A4",
+          "postfix": [
+            "A1",
+            "A2",
+            "OR",
+            "A3",
+            "NOT",
+            "AND"
+          ],
+          "optional": [
+            "A3"
+          ]
+        }
+      ]
+    }
+  }
+}

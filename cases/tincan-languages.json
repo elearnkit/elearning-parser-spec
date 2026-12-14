@@ -1,0 +1,23 @@
+{
+  "purpose": "Use und for missing language and last value for duplicate tags",
+  "expected": {
+    "moduleType": "XAPI",
+    "edition": "XAPI",
+    "identifier": "https://example.org/west",
+    "title": "West",
+    "description": null,
+    "launchUrl": "west.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "activityIds": [
+        "https://example.org/west"
+      ],
+      "localizedNames": {
+        "und": "West",
+        "es": "El oeste"
+      },
+      "activityType": "http://adlnet.gov/expapi/activities/course"
+    }
+  }
+}

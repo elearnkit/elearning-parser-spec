@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "enum": [
+            "DETECTION",
+            "PARSE"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "moduleType": {
+          "enum": [
+            "SCORM_12",
+            "SCORM_2004",
+            "AICC",
+            "CMI5",
+            "XAPI"
+          ]
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "launchUrl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "moduleType",
+        "edition",
+        "identifier",
+        "title",
+        "description",
+        "launchUrl",
+        "errors",
+        "warnings",
+        "details"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "moduleType": {
+              "const": "SCORM_12"
+            },
+            "edition": {
+              "const": "SCORM_12"
+            },
+            "details": {
+              "type": "object",
+              "properties": {
+                "masteryScores": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                "prerequisites": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "masteryScores",
+                "prerequisites"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "moduleType": {
+              "const": "SCORM_2004"
+            },
+            "edition": {
+              "enum": [
+                "SCORM_2004_2ND_EDITION",
+                "SCORM_2004_3RD_EDITION",
+                "SCORM_2004_4TH_EDITION"
+              ]
+            },
+            "details": {
+              "type": "object",
+              "properties": {
+                "completionThresholds": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "minProgressMeasure": {
+                        "type": "number"
+                      },
+                      "progressWeight": {
+                        "type": "number"
+                      },
+                      "completedByMeasure": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "minProgressMeasure",
+                      "progressWeight",
+                      "completedByMeasure"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "sequencingLevel": {
+                  "enum": [
+                    "NONE",
+                    "MINIMAL",
+                    "FULL"
+                  ]
+                }
+              },
+              "required": [
+                "completionThresholds",
+                "sequencingLevel"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "moduleType": {
+              "const": "AICC"
+            },
+            "edition": {
+              "const": "AICC"
+            },
+            "details": {
+              "type": "object",
+              "properties": {
+                "unitIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "prerequisites": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "unitId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "postfix": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "optional": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "required": [
+                      "unitId",
+                      "postfix",
+                      "optional"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "unitIds",
+                "prerequisites"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "moduleType": {
+              "const": "CMI5"
+            },
+            "edition": {
+              "const": "CMI5"
+            },
+            "details": {
+              "type": "object",
+              "properties": {
+                "unitIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "moveOn": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "masteryScores": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                "courseContextTemplate": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "unitContextTemplates": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "unitIds",
+                "moveOn",
+                "masteryScores",
+                "courseContextTemplate",
+                "unitContextTemplates"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "moduleType": {
+              "const": "XAPI"
+            },
+            "edition": {
+              "const": "XAPI"
+            },
+            "details": {
+              "type": "object",
+              "properties": {
+                "activityIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "localizedNames": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "activityType": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "activityIds",
+                "localizedNames",
+                "activityType"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

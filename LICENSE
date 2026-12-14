@@ -1,0 +1,19 @@
+Copyright 2026 eLearnKit contributors
+
+The prose of README.md and the Markdown documents in specification/ is
+licensed under the Creative Commons Attribution 4.0 International License
+(SPDX-License-Identifier: CC-BY-4.0).
+See LICENSES/CC-BY-4.0.txt or https://creativecommons.org/licenses/by/4.0/.
+
+Suggested attribution for the prose:
+"eLearnKit Parser Specification" by eLearnKit contributors,
+https://github.com/elearnkit/parser-spec, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Indicate any changes.
+
+All original code, including examples within Markdown, fixtures, case files,
+schemas, tests, configuration and other original material in this repository
+is licensed under the Apache License, Version 2.0
+(SPDX-License-Identifier: Apache-2.0).
+See LICENSES/Apache-2.0.txt or https://www.apache.org/licenses/LICENSE-2.0.
+
+The license texts themselves retain their own terms.

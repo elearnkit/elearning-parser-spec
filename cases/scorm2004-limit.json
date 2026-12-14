@@ -1,0 +1,17 @@
+{
+  "purpose": "An absolute duration limit of 90 seconds requires full sequencing",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "lesson.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "FULL"
+    }
+  }
+}
