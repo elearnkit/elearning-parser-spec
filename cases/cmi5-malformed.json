@@ -3,6 +3,7 @@
   "expected": {
     "error": "PARSE",
     "errors": [],
-    "warnings": []
+    "warnings": [],
+    "diagnostics": []
   }
 }

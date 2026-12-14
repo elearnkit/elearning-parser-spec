@@ -1,0 +1,35 @@
+{
+  "purpose": "Keep zero and one scoped to independent AUs",
+  "expected": {
+    "moduleType": "CMI5",
+    "edition": "CMI5",
+    "identifier": "https://example.org/navigation",
+    "title": "Navigation",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "https://example.org/navigation/north",
+        "https://example.org/navigation/east"
+      ],
+      "moveOn": {
+        "https://example.org/navigation/north": "COMPLETED_AND_PASSED",
+        "https://example.org/navigation/east": "COMPLETED_OR_PASSED"
+      },
+      "masteryScores": {
+        "https://example.org/navigation/north": 0,
+        "https://example.org/navigation/east": 1
+      },
+      "courseContextTemplate": null,
+      "unitContextTemplates": {}
+    },
+    "version": null,
+    "durationSeconds": 0,
+    "manifestFile": "cmi5.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": true,
+    "diagnostics": []
+  }
+}

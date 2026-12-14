@@ -5,6 +5,13 @@
     "errors": [
       "SCORM2004_MISSING_TITLE"
     ],
-    "warnings": []
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "SCORM2004_MISSING_TITLE",
+        "severity": "ERROR",
+        "location": "imsmanifest.xml"
+      }
+    ]
   }
 }

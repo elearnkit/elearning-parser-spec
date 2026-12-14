@@ -1,0 +1,41 @@
+{
+  "purpose": "Record two separate optional references on a single CST row",
+  "expected": {
+    "moduleType": "AICC",
+    "edition": "AICC",
+    "identifier": "nav",
+    "title": "Navigation",
+    "description": "Read a compass",
+    "launchUrl": "first.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "prerequisites": [
+        {
+          "unitId": "A4",
+          "postfix": [
+            "A1",
+            "A3",
+            "OR"
+          ],
+          "optional": [
+            "A1",
+            "A3"
+          ]
+        }
+      ]
+    },
+    "version": "3.0",
+    "durationSeconds": 0,
+    "manifestFile": "navigation.crs",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false,
+    "diagnostics": []
+  }
+}

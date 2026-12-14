@@ -21,6 +21,13 @@
     "durationSeconds": 0,
     "manifestFile": "imsmanifest.xml",
     "multipleLaunchableUnits": true,
-    "xapiEnabled": false
+    "xapiEnabled": false,
+    "diagnostics": [
+      {
+        "code": "SCORM12_MISSING_LAUNCH_URL",
+        "severity": "ERROR",
+        "location": "imsmanifest.xml"
+      }
+    ]
   }
 }

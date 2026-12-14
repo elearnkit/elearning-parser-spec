@@ -13,22 +13,24 @@
         "errors": {
           "type": "array",
           "items": {
-            "type": "string",
-            "minLength": 1
+            "$ref": "#/$defs/errorCode"
           }
         },
         "warnings": {
           "type": "array",
           "items": {
-            "type": "string",
-            "minLength": 1
+            "$ref": "#/$defs/warningCode"
           }
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/diagnostics"
         }
       },
       "required": [
         "error",
         "errors",
-        "warnings"
+        "warnings",
+        "diagnostics"
       ],
       "additionalProperties": false
     },
@@ -69,15 +71,13 @@
         "errors": {
           "type": "array",
           "items": {
-            "type": "string",
-            "minLength": 1
+            "$ref": "#/$defs/errorCode"
           }
         },
         "warnings": {
           "type": "array",
           "items": {
-            "type": "string",
-            "minLength": 1
+            "$ref": "#/$defs/warningCode"
           }
         },
         "details": {
@@ -102,6 +102,9 @@
         },
         "xapiEnabled": {
           "type": "boolean"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/diagnostics"
         }
       },
       "required": [
@@ -118,7 +121,8 @@
         "durationSeconds",
         "manifestFile",
         "multipleLaunchableUnits",
-        "xapiEnabled"
+        "xapiEnabled",
+        "diagnostics"
       ],
       "additionalProperties": false,
       "oneOf": [
@@ -136,7 +140,9 @@
                 "masteryScores": {
                   "type": "object",
                   "additionalProperties": {
-                    "type": "number"
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
                   }
                 },
                 "prerequisites": {
@@ -144,6 +150,22 @@
                   "additionalProperties": {
                     "type": "string",
                     "minLength": 1
+                  }
+                },
+                "timeLimitActions": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "enum": [
+                      "exit,message",
+                      "exit,no message",
+                      "continue,message",
+                      "continue,no message"
+                    ]
                   }
                 }
               },
@@ -200,6 +222,61 @@
                     "MULTI",
                     "FULL"
                   ]
+                },
+                "primaryObjectives": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "rollupActions": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "satisfied",
+                        "notSatisfied",
+                        "completed",
+                        "incomplete"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "hiddenNavigation": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "continue",
+                        "previous",
+                        "exit",
+                        "exitAll",
+                        "abandon",
+                        "abandonAll",
+                        "suspendAll"
+                      ]
+                    },
+                    "minItems": 1
+                  }
                 }
               },
               "required": [
@@ -290,14 +367,21 @@
                 "moveOn": {
                   "type": "object",
                   "additionalProperties": {
-                    "type": "string",
-                    "minLength": 1
+                    "enum": [
+                      "NOT_APPLICABLE",
+                      "PASSED",
+                      "COMPLETED",
+                      "COMPLETED_AND_PASSED",
+                      "COMPLETED_OR_PASSED"
+                    ]
                   }
                 },
                 "masteryScores": {
                   "type": "object",
                   "additionalProperties": {
-                    "type": "number"
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
                   }
                 },
                 "courseContextTemplate": {
@@ -352,6 +436,30 @@
                 "activityType": {
                   "type": "string",
                   "minLength": 1
+                },
+                "localizedLaunches": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "extensions": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
                 }
               },
               "required": [
@@ -365,5 +473,82 @@
         }
       ]
     }
-  ]
+  ],
+  "$defs": {
+    "errorCode": {
+      "enum": [
+        "AICC_MISSING_TITLE",
+        "CMI5_MISSING_LAUNCH_URL",
+        "CMI5_MISSING_TITLE",
+        "DUPLICATE_IDENTIFIER",
+        "SCORM12_INVALID_DEFAULT_ORG",
+        "SCORM12_MISSING_LAUNCH_URL",
+        "SCORM12_MISSING_RESOURCE_REF",
+        "SCORM12_MISSING_TITLE",
+        "SCORM2004_INVALID_DEFAULT_ORG",
+        "SCORM2004_MISSING_LAUNCH_URL",
+        "SCORM2004_MISSING_RESOURCE_REF",
+        "SCORM2004_MISSING_TITLE",
+        "XAPI_MISSING_LAUNCH_URL",
+        "XAPI_MISSING_TITLE"
+      ]
+    },
+    "warningCode": {
+      "const": "ORPHANED_RESOURCE"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "ERROR",
+              "WARNING"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "pattern": "^[^/\\\\:\\x00-\\x1f]+$",
+            "not": {
+              "enum": [
+                ".",
+                ".."
+              ]
+            }
+          }
+        },
+        "required": [
+          "code",
+          "severity",
+          "location"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "severity": {
+              "const": "ERROR"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/errorCode"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/warningCode"
+            }
+          }
+        }
+      }
+    }
+  }
 }

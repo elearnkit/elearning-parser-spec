@@ -1,0 +1,36 @@
+{
+  "purpose": "Keep AU document order across three distinct criteria",
+  "expected": {
+    "moduleType": "CMI5",
+    "edition": "CMI5",
+    "identifier": "https://example.org/navigation",
+    "title": "Navigation",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "https://example.org/navigation/north",
+        "https://example.org/navigation/east",
+        "https://example.org/navigation/south"
+      ],
+      "moveOn": {
+        "https://example.org/navigation/north": "COMPLETED",
+        "https://example.org/navigation/east": "PASSED",
+        "https://example.org/navigation/south": "NOT_APPLICABLE"
+      },
+      "masteryScores": {
+        "https://example.org/navigation/east": 0.85
+      },
+      "courseContextTemplate": null,
+      "unitContextTemplates": {}
+    },
+    "version": null,
+    "durationSeconds": 0,
+    "manifestFile": "cmi5.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": true,
+    "diagnostics": []
+  }
+}

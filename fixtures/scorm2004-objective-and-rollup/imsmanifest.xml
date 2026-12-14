@@ -1,0 +1,37 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+    xmlns:adlnav="http://www.adlnet.org/xsd/adlnav_v1p3"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata><schema>ADL SCORM</schema><schemaversion>2004 4th Edition</schemaversion></metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="chapter-item">
+        <title>Chapter</title>
+        <item identifier="scale" identifierref="res">
+          <title>Scale</title>
+          <adlnav:presentation>
+            <adlnav:navigationInterface>
+              <adlnav:hideLMSUI>continue</adlnav:hideLMSUI>
+            </adlnav:navigationInterface>
+          </adlnav:presentation>
+        </item>
+        <imsss:sequencing>
+          <imsss:rollupRules>
+            <imsss:rollupRule childActivitySet="all">
+              <imsss:rollupConditions><imsss:rollupCondition condition="completed"/></imsss:rollupConditions>
+              <imsss:rollupAction action="completed"/>
+            </imsss:rollupRule>
+          </imsss:rollupRules>
+          <imsss:objectives>
+            <imsss:primaryObjective objectiveID="chapter"/>
+            <imsss:objective objectiveID="practice"/>
+          </imsss:objectives>
+        </imsss:sequencing>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res" type="webcontent" adlcp:scormType="sco" href="lesson.html"/>
+  </resources>
+</manifest>

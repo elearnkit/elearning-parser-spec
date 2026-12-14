@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.3.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.4.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -13,10 +13,11 @@ Other combinations remain open. A library may expose additional information in i
 
 The runner starts one process and sends UTF-8 JSON Lines on standard input. Each
 [request](../schemas/request.json) has two required fields. Set `protocol` to the integer
-`2` and `path` to an absolute local path to a directory or ZIP. For example,
-`{"protocol":2,"path":"/courses/example.zip"}`. Earlier path-only requests use
-the 0.1 contract. An adapter supporting both versions must select the response
-shape per request. The package starts at its root in both forms.
+`3` and `path` to an absolute local path to a directory or ZIP. For example,
+`{"protocol":3,"path":"/courses/example.zip"}`. The package starts at its root
+in both forms. An adapter supporting multiple versions must select the response
+shape per request. Protocol 2 uses the 0.2 and 0.3 schemas. Path-only requests
+use the 0.1 contract. Suppress protocol 3 fields for earlier versions.
 The adapter must use the parser's default settings, handle requests independently, and
 write one UTF-8 JSON object per line to standard output in input order. Write logs to
 standard error. Exit zero after consuming the stream. A crash, nonzero exit, invalid
@@ -35,14 +36,17 @@ numbers. Missing fields, nulls, empty strings and empty collections are distinct
 
 Every result includes `errors` and `warnings` arrays, sorted lexicographically by
 code with duplicates preserved. Use empty arrays when there are no diagnostics.
-Omit diagnostic messages and machine-specific paths. See the
-[diagnostic catalog](diagnostics.md) for severity and recovery examples.
+Every result also includes `diagnostics`. For each code in `errors`, emit one
+object with the same `code`, severity `ERROR` and a `location`. Then repeat
+for `warnings` with severity `WARNING`. Preserve array order and multiplicity.
+The location is the package-relative manifest filename, including on fatal
+validation errors. Omit diagnostic messages and machine-specific paths.
+See the [diagnostic catalog](diagnostics.md) for location and recovery examples.
 
-- Return `{"error":"DETECTION","errors":[],"warnings":[]}` when no supported package
+- Return `{"error":"DETECTION","errors":[],"warnings":[],"diagnostics":[]}` when no supported package
   is identified. An isolated AICC course file and plain HTML both fall in this category.
 - When a recognized package cannot yield metadata, return `error` equal to `PARSE`
-  and both arrays. For example a missing first activity launch yields
-  `{"error":"PARSE","errors":["XAPI_MISSING_LAUNCH_URL"],"warnings":[]}`.
+  and all three arrays. See the [missing first activity launch](../cases/tincan-no-launch.json).
 - When metadata is available, omit `error`. Return `moduleType`, `edition`,
   `identifier`, `title`, `description` (null if absent), `launchUrl`, the five
   fields below and format-specific `details`. Preserve usable metadata even when
@@ -69,6 +73,11 @@ I/O and adapter failures must fail the process. A package error is a normal resp
 and must allow the next request to run.
 
 ## Family rules for the current cases
+
+The new format-specific maps below are sparse. Include only entries backed by
+the indicated declarations. Omit `timeLimitActions`, `primaryObjectives`,
+`rollupActions`, `hiddenNavigation`, `localizedLaunches` and `extensions`
+when they have no entries. Existing required fields keep their empty defaults.
 
 ### SCORM course metadata and launch selection
 
@@ -107,6 +116,15 @@ Key mastery scores by item ID on the original percentage scale. Return an empty
 prerequisites map when absent. An unreferenced resource adds `ORPHANED_RESOURCE`
 without replacing the selected launch.
 
+- Keep both 0 and 100 in `masteryScores`. A missing score has no entry.
+- Preserve the decoded text of `adlcp:prerequisites` as a string per item.
+  For example, `scale &amp; (practice | review)` becomes `scale & (practice | review)`.
+- Record `adlcp:timelimitaction` in `timeLimitActions` by item ID. Keep the
+  original choice of exit or continue and the message preference, including
+  the space in `no message`. A timeout policy alone supplies no score.
+  The parser reports completion-related settings. Only a player with learner
+  state can determine whether a learner has completed or passed a SCO.
+
 ### SCORM 2004
 
 Use the manifest ID and the shared organization and resource selection rules.
@@ -124,20 +142,44 @@ navigation, a positive attempt limit, a positive attempt duration, untracked del
 and mixed status delivery are FULL. Selection once is FULL while randomization timing
 never alone is NONE.
 
+For the selected organization, preserve each setting on the item that declares
+it, including a parent item with no resource. Use item IDs as the keys.
+
+| Field | Source and behavior |
+| --- | --- |
+| `primaryObjectives` | Read `objectiveID` from `imsss:objectives/imsss:primaryObjective` within sequencing. A secondary objective has no effect on this field. |
+| `rollupActions` | Read `action` from each `imsss:rollupAction` under the item's rollup rules, in declaration order. Keep all entries without evaluating the conditions. |
+| `hiddenNavigation` | Read the text of each `adlnav:hideLMSUI` under the item's presentation and navigation interface, in document order. |
+
+The supplied primary objectives and rollup rules each require FULL sequencing.
+Hiding navigation by itself keeps NONE. With flow it keeps MINIMAL. In the
+[combined case](../cases/scorm2004-objective-and-rollup.json) the chapter
+declares the rollup and objective while its child hides a navigation control.
+
 ### AICC
 
-Use the course ID and title, first AU descriptor description and first AU file name.
-Join the course structure members to AU system IDs and preserve unit order. Emit
-course structure prerequisites as records with the target unit ID, postfix tokens
-and optional IDs. A star marks an optional reference. NOT binds before AND, then OR.
+Use the course ID and title from the CRS file. Preserve AU file order for
+`unitIds`. Select the first CST row whose block is `ROOT`, ignoring case.
+If the CST contains no such block, use its first row. Match the selected row's
+member to the AU and DES system IDs. Take the launch file name and description
+from these matching rows, regardless of their positions in the two tables.
+Compare [reordered AU rows](../cases/aicc-unit-order.json) with
+[reordered CST rows](../cases/aicc-structure-order.json).
+
+Join CST members by AU system ID. For each CST row with prerequisites, emit
+one record in CST order with the member's unit ID, postfix tokens and optional
+IDs in encounter order. A prerequisite does not change the package launch. A star marks an optional reference. NOT binds before AND, then OR.
 Parentheses override that order. Compare [ungrouped](../cases/aicc-expression.json)
 and [grouped](../cases/aicc-grouped.json) expressions.
 
 ### cmi5
 
 Use course metadata and the first AU URL. Preserve AU ID order, key moveOn values
-and mastery scores by AU ID, and use uppercase moveOn names. Omit missing scores
-from the map. Absent context templates yield null at course level and an empty
+and mastery scores by AU ID. Map `Passed`, `Completed`, `CompletedAndPassed`,
+`CompletedOrPassed` and `NotApplicable` to `PASSED`, `COMPLETED`,
+`COMPLETED_AND_PASSED`, `COMPLETED_OR_PASSED` and `NOT_APPLICABLE`
+respectively. Keep scores on the unit interval, including 0, 1 and fractional
+values. Omit missing scores from the map. Absent context templates yield null at course level and an empty
 map at AU level.
 
 ### Tin Can (xAPI)
@@ -146,6 +188,29 @@ Use the first activity for the ID, type, first name, description and launch. Kee
 activity IDs in document order. A missing first launch fails even if a later activity
 has one. For localized names use `und` for a missing language and the last value
 for a repeated language tag.
+
+If the first activity has more than one `launch`, also return `localizedLaunches`
+using the same language keys and replacement rule. Preserve the first launch
+as `launchUrl` even if its language appears again. Decode entities once and
+preserve query strings and fragments.
+
+#### eLearnKit text extensions
+
+The following XML vocabulary is an eLearnKit convention specific to this
+contract. It makes no requirement of other Tin Can producers.
+
+```xml
+<elk:extensions xmlns:elk="https://elearnkit.dev/ns/tincan">
+  <elk:extension key="https://example.org/level">basic</elk:extension>
+</elk:extensions>
+```
+
+Read this container directly on the first activity. Populate `extensions`
+with the IRI in each `key` attribute and the element's decoded text. Trim
+surrounding XML whitespace from keys and values. Preserve letter case and
+internal spaces. The last occurrence of a repeated key wins within that activity.
+An extension on another activity contributes nothing. An IRI is a key and
+requires no network access.
 
 ## Additional package rules
 

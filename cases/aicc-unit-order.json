@@ -1,0 +1,34 @@
+{
+  "purpose": "Keep the first ROOT launch even when its AU appears last",
+  "expected": {
+    "moduleType": "AICC",
+    "edition": "AICC",
+    "identifier": "nav",
+    "title": "Navigation",
+    "description": "Read a compass",
+    "launchUrl": "first.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "unitIds": [
+        "A2",
+        "A1"
+      ],
+      "prerequisites": [
+        {
+          "unitId": "A2",
+          "postfix": [
+            "A1"
+          ],
+          "optional": []
+        }
+      ]
+    },
+    "version": "3.0",
+    "durationSeconds": 0,
+    "manifestFile": "navigation.crs",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false,
+    "diagnostics": []
+  }
+}

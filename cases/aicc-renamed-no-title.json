@@ -1,0 +1,17 @@
+{
+  "purpose": "Locate a fatal missing title in the actual CRS file",
+  "expected": {
+    "error": "PARSE",
+    "errors": [
+      "AICC_MISSING_TITLE"
+    ],
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "AICC_MISSING_TITLE",
+        "severity": "ERROR",
+        "location": "compass.crs"
+      }
+    ]
+  }
+}

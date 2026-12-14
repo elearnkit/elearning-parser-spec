@@ -21,6 +21,18 @@
     "durationSeconds": 0,
     "manifestFile": "imsmanifest.xml",
     "multipleLaunchableUnits": false,
-    "xapiEnabled": false
+    "xapiEnabled": false,
+    "diagnostics": [
+      {
+        "code": "SCORM2004_MISSING_RESOURCE_REF",
+        "severity": "ERROR",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      }
+    ]
   }
 }

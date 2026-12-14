@@ -5,6 +5,13 @@
     "errors": [
       "SCORM12_MISSING_LAUNCH_URL"
     ],
-    "warnings": []
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "SCORM12_MISSING_LAUNCH_URL",
+        "severity": "ERROR",
+        "location": "imsmanifest.xml"
+      }
+    ]
   }
 }

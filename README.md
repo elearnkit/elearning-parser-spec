@@ -10,11 +10,11 @@ Read the [contract](specification/contract.md), then compare the
 
 | Family | Examples |
 | --- | --- |
-| SCORM 1.2 | External LOM, nested launches, default organization, mastery scores, broken references |
-| SCORM 2004 | Editions 2–4, metadata scope, resource order, completion thresholds, flow, duration limits |
-| AICC | File joins, prerequisite precedence, optional references, incomplete package |
+| SCORM 1.2 | External LOM, nested launches, default organization, mastery scores, time limits |
+| SCORM 2004 | Editions 2–4, metadata scope, resource order, completion thresholds, flow, objectives, rollup actions |
+| AICC | ROOT selection, reordered file joins, prerequisite precedence, optional references, incomplete package |
 | cmi5 | AU order, moveOn, scores, malformed XML |
-| Tin Can (xAPI) | Activity selection, localized names, missing launch |
+| Tin Can (xAPI) | Activity selection, localized launches, text extensions |
 
 An additional package tests unknown format detection. Passing these examples demonstrates
 agreement on the tested behavior. Formal standards certification and runtime behavior are
@@ -22,8 +22,10 @@ outside the scope of this project.
 
 The [feature inventory](specification/coverage.md) maps behavior to concrete examples.
 The [diagnostic catalog](specification/diagnostics.md) shows which outcomes preserve
-metadata. Draft 0.2 uses protocol 2. Adapters supporting older drafts should also
-accept path-only requests and retain the earlier response shape for those requests.
+metadata. Draft 0.4 uses protocol 3 and tests 147 packages in both forms for
+294 comparisons. Each result includes structured diagnostics with code, severity
+and source filename. Adapters supporting earlier drafts should retain protocol 2
+and path-only response shapes for those requests.
 
 ## Compatibility
 

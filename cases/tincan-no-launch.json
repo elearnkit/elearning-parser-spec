@@ -5,6 +5,13 @@
     "errors": [
       "XAPI_MISSING_LAUNCH_URL"
     ],
-    "warnings": []
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "XAPI_MISSING_LAUNCH_URL",
+        "severity": "ERROR",
+        "location": "tincan.xml"
+      }
+    ]
   }
 }

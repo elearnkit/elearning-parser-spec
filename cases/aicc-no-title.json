@@ -5,6 +5,13 @@
     "errors": [
       "AICC_MISSING_TITLE"
     ],
-    "warnings": []
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "AICC_MISSING_TITLE",
+        "severity": "ERROR",
+        "location": "navigation.crs"
+      }
+    ]
   }
 }

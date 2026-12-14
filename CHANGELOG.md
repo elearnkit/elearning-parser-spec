@@ -1,5 +1,27 @@
 # Parser specification history
 
+## 0.4.0-draft.1
+
+- Introduce protocol 3. Every response now requires `diagnostics` with one
+  record per error and warning. Each record includes the code, severity and
+  package-relative manifest filename. All 114 prior results retain their
+  existing fields and values. New protocol 3 examples bring the total to 147
+  packages and 294 comparisons.
+- Add six SCORM 1.2 cases covering mastery boundaries, compound prerequisites,
+  per-item `timeLimitActions` and repeated warnings. Add seven SCORM 2004 cases
+  covering `primaryObjectives`, `rollupActions`, `hiddenNavigation`, combinations
+  with flow and repeated warnings.
+- Add eight AICC cases. Resolve launch and description by the first CST ROOT
+  member, falling back to the first CST row. Keep AU ordering independent.
+  Cover multiple prerequisite records, optional references and a renamed CRS.
+- Add six cmi5 cases exercising the remaining moveOn combinations and AU score
+  scope. Restrict serialized moveOn strings to the five named criteria. Check
+  score ranges of 0–1 for cmi5 and 0–100 for SCORM 1.2.
+- Add six Tin Can cases for `localizedLaunches` and the eLearnKit text
+  `extensions` convention. The first activity still supplies the package launch.
+- Migrate by supporting protocol 3 before changing a library pin. Keep
+  returning the earlier shapes to adapters requesting earlier protocols.
+
 ## 0.3.0-draft.1
 
 - Add 17 paired SCORM 1.2 and 2004 scenarios. The suite now contains 114 packages

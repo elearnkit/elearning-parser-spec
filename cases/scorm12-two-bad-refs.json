@@ -22,6 +22,18 @@
     "durationSeconds": 0,
     "manifestFile": "imsmanifest.xml",
     "multipleLaunchableUnits": false,
-    "xapiEnabled": false
+    "xapiEnabled": false,
+    "diagnostics": [
+      {
+        "code": "SCORM12_MISSING_RESOURCE_REF",
+        "severity": "ERROR",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "SCORM12_MISSING_RESOURCE_REF",
+        "severity": "ERROR",
+        "location": "imsmanifest.xml"
+      }
+    ]
   }
 }

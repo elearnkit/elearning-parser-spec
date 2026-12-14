@@ -19,6 +19,7 @@
     "durationSeconds": 0,
     "manifestFile": "imsmanifest.xml",
     "multipleLaunchableUnits": false,
-    "xapiEnabled": true
+    "xapiEnabled": true,
+    "diagnostics": []
   }
 }

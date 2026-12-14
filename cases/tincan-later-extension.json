@@ -1,0 +1,30 @@
+{
+  "purpose": "Ignore eLearnKit extension data belonging to a later activity",
+  "expected": {
+    "moduleType": "XAPI",
+    "edition": "XAPI",
+    "identifier": "https://example.org/first",
+    "title": "North",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "activityIds": [
+        "https://example.org/first",
+        "https://example.org/second"
+      ],
+      "localizedNames": {
+        "en-US": "North",
+        "fr": "Le nord"
+      },
+      "activityType": "http://adlnet.gov/expapi/activities/course"
+    },
+    "version": null,
+    "durationSeconds": 0,
+    "manifestFile": "tincan.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": true,
+    "diagnostics": []
+  }
+}

@@ -1,18 +1,40 @@
 # Feature inventory
 
 Coverage here means that the contract includes an executable example. The counts
-describe the corpus in 0.3.0-draft.1. Results for any library belong in a separate
+describe the corpus in 0.4.0-draft.1. Results for any library belong in a separate
 compatibility report. Every linked case has a matching package under
 [fixtures](../fixtures) and runs in directory and ZIP form.
 
 | Area | Cases | Covered behaviors and examples | Further work |
 | --- | ---: | --- | --- |
-| SCORM 1.2 | 36 | [Nested launch and query](../cases/scorm12-nested.json), [zero score](../cases/scorm12-zero.json), [prerequisite](../cases/scorm12-prerequisite.json), [duration](../cases/scorm12-duration.json), [multiple diagnostics](../cases/scorm12-sorted-errors.json) | Multiple language preferences, inherited base URLs |
-| SCORM 2004 | 49 | [Second edition](../cases/scorm2004-second.json), [third edition decimal](../cases/scorm2004-decimal.json), [fourth edition threshold](../cases/scorm2004-attributes.json), [attempt limits](../cases/scorm2004-attempts.json), [mixed delivery](../cases/scorm2004-mixed-delivery.json), [inactive randomization](../cases/scorm2004-random-never.json) | Objective mapping, rollup and sequencing rule trees |
-| AICC | 10 | [Filename selection](../cases/aicc-file-name.json), [quoted CSV](../cases/aicc-quoted.json), [precedence](../cases/aicc-expression.json), [grouping](../cases/aicc-grouped.json), [text operators](../cases/aicc-words.json) | Course defaults, AU overrides and optional files |
-| cmi5 | 10 | [AU order](../cases/cmi5-pair.json), [scoped context](../cases/cmi5-context.json), [score zero](../cases/cmi5-score-0.json), [score one](../cases/cmi5-score-1.json), [missing URL](../cases/cmi5-no-launch.json) | Blocks, launch methods and entitlement |
-| Tin Can | 7 | [Activity selection](../cases/tincan-first.json), [language fallback](../cases/tincan-languages.json), [Unicode](../cases/tincan-unicode.json), [query](../cases/tincan-query.json) | Language preference and localized launch selection |
+| SCORM 1.2 | 42 | [Nested launch and query](../cases/scorm12-nested.json), [zero score](../cases/scorm12-zero.json), [prerequisite](../cases/scorm12-prerequisite.json), [duration](../cases/scorm12-duration.json), [multiple diagnostics](../cases/scorm12-sorted-errors.json) | Multiple language preferences, inherited base URLs |
+| SCORM 2004 | 56 | [Second edition](../cases/scorm2004-second.json), [third edition decimal](../cases/scorm2004-decimal.json), [fourth edition threshold](../cases/scorm2004-attributes.json), [attempt limits](../cases/scorm2004-attempts.json), [mixed delivery](../cases/scorm2004-mixed-delivery.json), [inactive randomization](../cases/scorm2004-random-never.json) | Global objective mapping and rollup rule conditions |
+| AICC | 18 | [Filename selection](../cases/aicc-file-name.json), [quoted CSV](../cases/aicc-quoted.json), [precedence](../cases/aicc-expression.json), [grouping](../cases/aicc-grouped.json), [text operators](../cases/aicc-words.json) | Course defaults, AU overrides and optional files |
+| cmi5 | 16 | [AU order](../cases/cmi5-pair.json), [scoped context](../cases/cmi5-context.json), [score zero](../cases/cmi5-score-0.json), [score one](../cases/cmi5-score-1.json), [missing URL](../cases/cmi5-no-launch.json) | Blocks, launch methods and entitlement |
+| Tin Can | 13 | [Activity selection](../cases/tincan-first.json), [language fallback](../cases/tincan-languages.json), [Unicode](../cases/tincan-unicode.json), [query](../cases/tincan-query.json) | Caller language preference and rich extension values |
 | Unidentified inputs | 2 | [Unknown package](../cases/unknown.json), [malformed IMS](../cases/scorm-malformed.json) | Additional ambiguous manifests |
+
+## New in protocol 3
+
+- SCORM 1.2 examples cover [paired score boundaries](../cases/scorm12-mastery-boundaries.json),
+  [compound prerequisite text](../cases/scorm12-prerequisite-expression.json) and
+  [different timeout actions per item](../cases/scorm12-item-timeouts.json).
+- SCORM 2004 separates [navigation alone](../cases/scorm2004-hidden-navigation.json)
+  from [navigation with flow](../cases/scorm2004-flow-and-navigation.json). Compare
+  [ordered rollup actions](../cases/scorm2004-rollup-ordered.json) with a
+  [parent objective and rollup](../cases/scorm2004-objective-and-rollup.json).
+- AICC isolates [descriptor lookup](../cases/aicc-descriptor-order.json),
+  [ROOT selection](../cases/aicc-late-root.json), [fallback](../cases/aicc-no-root.json),
+  [AU file order](../cases/aicc-unit-order.json) and a
+  [multi-row prerequisite chain](../cases/aicc-dependency-chain.json).
+- cmi5 distinguishes [AND](../cases/cmi5-and-passed.json) from
+  [OR](../cases/cmi5-or-passed.json), [an explicit exemption](../cases/cmi5-not-applicable.json)
+  and [different scores in the same course](../cases/cmi5-opposite-boundaries.json).
+- Tin Can distinguishes the [first launch from a repeated language](../cases/tincan-repeated-launch.json)
+  and preserves [extensions](../cases/tincan-extensions.json) within
+  [the selected activity](../cases/tincan-later-extension.json).
+- Validation covers a [renamed manifest on fatal failure](../cases/aicc-renamed-no-title.json)
+  and [two identical warnings after an error](../cases/scorm2004-repeated-warnings.json).
 
 ## Paired SCORM scenarios
 
@@ -41,8 +63,8 @@ result or the corresponding fixture directory for its package contents.
 
 ## Cross-cutting behavior
 
-- Of 114 packages, 98 return metadata, 13 produce PARSE and 3 produce DETECTION.
-  Eighteen metadata results include errors. Six include warnings, two alongside errors.
+- Of 147 packages, 130 return metadata, 14 produce PARSE and 3 produce DETECTION.
+  Twenty metadata results include errors. Eight include warnings, four alongside errors.
 - [Repeated codes](../cases/scorm2004-two-bad-refs.json) and
   [separate severity arrays](../cases/scorm2004-mixed-diagnostics.json) exercise
   the [diagnostic catalog](diagnostics.md).

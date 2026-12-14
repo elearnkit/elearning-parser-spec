@@ -1,0 +1,28 @@
+{
+  "purpose": "Preserve 0 and 100 as distinct course item mastery scores",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "units/map.html?view=grid&page=1",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "masteryScores": {
+        "scale": 0,
+        "final": 100
+      },
+      "prerequisites": {
+        "final": "scale"
+      }
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false,
+    "diagnostics": []
+  }
+}

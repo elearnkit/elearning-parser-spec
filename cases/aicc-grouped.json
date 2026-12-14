@@ -37,6 +37,7 @@
     "durationSeconds": 0,
     "manifestFile": "navigation.crs",
     "multipleLaunchableUnits": true,
-    "xapiEnabled": false
+    "xapiEnabled": false,
+    "diagnostics": []
   }
 }
