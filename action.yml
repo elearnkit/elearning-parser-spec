@@ -1,5 +1,5 @@
 name: eLearnKit parser conformance
-description: Run the checked-out library's adapter against this version of parser-spec
+description: Run the checked-out library's adapter against this version of elearning-parser-spec
 inputs:
   implementation:
     required: true
