@@ -1,0 +1,22 @@
+{
+  "purpose": "Prefer a direct launch at the current level before descending into child items",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "end.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "MULTI"
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false
+  }
+}

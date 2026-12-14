@@ -1,0 +1,24 @@
+{
+  "purpose": "Skip a referenced resource lacking an href when a later item launches",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "end.html",
+    "errors": [
+      "SCORM12_MISSING_LAUNCH_URL"
+    ],
+    "warnings": [],
+    "details": {
+      "masteryScores": {},
+      "prerequisites": {}
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false
+  }
+}

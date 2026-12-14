@@ -1,0 +1,22 @@
+{
+  "purpose": "Resolve the first item by ID even when resources are reversed",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "masteryScores": {},
+      "prerequisites": {}
+    },
+    "version": "1",
+    "durationSeconds": 0,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": true,
+    "xapiEnabled": false
+  }
+}

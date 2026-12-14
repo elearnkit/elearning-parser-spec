@@ -1,0 +1,22 @@
+{
+  "purpose": "Use inline LOM title when the organization has none",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Chart basics",
+    "description": "Learn north & south.",
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "NONE"
+    },
+    "version": "1",
+    "durationSeconds": 125.25,
+    "manifestFile": "imsmanifest.xml",
+    "multipleLaunchableUnits": false,
+    "xapiEnabled": false
+  }
+}
