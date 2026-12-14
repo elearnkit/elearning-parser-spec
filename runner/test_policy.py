@@ -29,7 +29,7 @@ class MatrixTest(unittest.TestCase):
         batch = [(name, {}, {}) for name in ["aicc-pair/zip", "aicc-pair/directory",
                                              "unknown/zip", "tincan-no-launch/directory"]]
         data = matrix(batch, ["aicc-pair/zip: invalid", "unknown/zip $.error: wrong"],
-                      "0.1.0", "Java", "abcdef")
+                      "0.1.0", "Example", "abcdef")
         self.assertEqual({"passed": 1, "total": 2}, data["checks"]["AICC"])
         self.assertEqual({"passed": 0, "total": 1}, data["checks"]["Detection"])
         self.assertEqual({"passed": 1, "total": 1}, data["checks"]["Tin Can"])

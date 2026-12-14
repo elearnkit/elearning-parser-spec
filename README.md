@@ -22,9 +22,8 @@ outside the scope of this project.
 
 ## Compatibility
 
-See the [latest reports](https://github.com/elearnkit/parser-spec/actions/workflows/ci.yml),
-[version policy](VERSIONING.md) and [change history](CHANGELOG.md). Java is the first
-implementation tested. The runner prints a per-family table. Set `PARSER_REPORT` to a
+See the [version policy](VERSIONING.md) and [change history](CHANGELOG.md).
+The runner prints a per-family table. Set `PARSER_REPORT` to a
 file path for JSON output and `PARSER_NAME` and `PARSER_REVISION` for provenance.
 
 ## Run the checks
