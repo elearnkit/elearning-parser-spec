@@ -1,5 +1,14 @@
 # Parser specification history
 
+## 0.6.0-draft.1
+
+- Add 109 original packages across all five formats, bringing the suite to 277
+  packages and 1,108 comparisons. Protocols 3 and 4 remain unchanged.
+- Expand XML bindings for SCORM component metadata and submanifests, sequencing,
+  LOM package settings, extensions, cmi5 objectives and references.
+- Cover AICC completion overrides, web launch parameters and xAPI markers.
+  Distinguish repeated item IDs from collisions between resource and manifest IDs.
+
 ## 0.5.0-draft.1
 
 - Require the complete protocol 4 JSON record byte for byte in addition to

@@ -1,0 +1,3 @@
+"system_id","type","command_line","max_time_allowed","time_limit_action","file_name","max_score","mastery_score","system_vendor","core_vendor","web_launch","au_password"
+"A1","","","00:00:00","C,N","first.html",100,80,"","","",""
+"A2","","","00:00:00","C,N","last.html",100,90,"","","",""

@@ -1,0 +1,31 @@
+{
+  "purpose": "Preserve an author version with leading zeroes and punctuation",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [
+      "ORPHANED_RESOURCE"
+    ],
+    "diagnostics": [
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      }
+    ],
+    "version": "003.04-beta+17",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "NONE"
+    }
+  }
+}

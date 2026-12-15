@@ -1,0 +1,34 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata>
+    <schema>ADL SCORM</schema><schemaversion>2004 2nd Edition</schemaversion>
+  </metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="lesson" identifierref="start"><title>Lesson</title></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="start" type="webcontent" adlcp:scormType="sco" href="start.html"><dependency identifierref="styles"/>
+      <dependency identifierref="asset1"/>
+      <dependency identifierref="asset2"/>
+      <dependency identifierref="asset3"/>
+      <dependency identifierref="asset4"/>
+      <dependency identifierref="asset5"/>
+      <dependency identifierref="asset6"/>
+      <dependency identifierref="asset7"/>
+      <dependency identifierref="asset8"/>
+    </resource>
+    <resource identifier="styles" type="webcontent" adlcp:scormType="asset" href="style.css"/>
+    <resource identifier="asset1" type="webcontent" adlcp:scormType="asset" href="images/1.svg"/>
+  <resource identifier="asset2" type="webcontent" adlcp:scormType="asset" href="images/2.svg"/>
+  <resource identifier="asset3" type="webcontent" adlcp:scormType="asset" href="images/3.svg"/>
+  <resource identifier="asset4" type="webcontent" adlcp:scormType="asset" href="images/4.svg"/>
+  <resource identifier="asset5" type="webcontent" adlcp:scormType="asset" href="images/5.svg"/>
+  <resource identifier="asset6" type="webcontent" adlcp:scormType="asset" href="images/6.svg"/>
+  <resource identifier="asset7" type="webcontent" adlcp:scormType="asset" href="images/7.svg"/>
+  <resource identifier="asset8" type="webcontent" adlcp:scormType="asset" href="images/8.svg"/>
+  </resources>
+</manifest>

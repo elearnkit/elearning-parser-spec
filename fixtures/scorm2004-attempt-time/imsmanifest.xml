@@ -1,0 +1,18 @@
+<manifest xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3" identifier="map" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata>
+    <schema>ADL SCORM</schema><schemaversion>2004 2nd Edition</schemaversion>
+  </metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="lesson" identifierref="start"><title>Lesson</title>
+        <imsss:sequencing><imsss:limitConditions activityExperiencedDurationLimit="PT1H" attemptExperiencedDurationLimit="PT2M" beginTimeLimit="2026-01-01T00:00:00Z" endTimeLimit="2026-02-01T00:00:00Z"/></imsss:sequencing></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="start" type="webcontent" adlcp:scormType="sco" href="start.html"><dependency identifierref="styles"/></resource>
+    <resource identifier="styles" type="webcontent" adlcp:scormType="asset" href="style.css"/>
+  </resources>
+</manifest>

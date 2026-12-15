@@ -1,0 +1,18 @@
+<manifest xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3" identifier="map" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata>
+    <schema>ADL SCORM</schema><schemaversion>2004 2nd Edition</schemaversion>
+  </metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="lesson" identifierref="start"><title>Lesson</title>
+        <imsss:sequencing><adlseq:objectives><adlseq:objective objectiveID="nav"><adlseq:mapInfo targetObjectiveID="urn:nav" readRawScore="true" readMinScore="true" readMaxScore="true" readProgressMeasure="true" writeRawScore="true" writeMinScore="true" writeMaxScore="true" writeProgressMeasure="true" writeCompletionStatus="true" readCompletionStatus="true"/><adlseq:mapInfo targetObjectiveID="urn:write" readRawScore="false" readMinScore="false" readMaxScore="false" readCompletionStatus="false" readProgressMeasure="false" writeRawScore="true"/></adlseq:objective></adlseq:objectives></imsss:sequencing></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="start" type="webcontent" adlcp:scormType="sco" href="start.html"><dependency identifierref="styles"/></resource>
+    <resource identifier="styles" type="webcontent" adlcp:scormType="asset" href="style.css"/>
+  </resources>
+</manifest>

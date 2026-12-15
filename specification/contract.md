@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.5.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.6.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -299,3 +299,33 @@ standard output. Run `python3 bindings/generate.py python` or
 `python3 bindings/generate.py typescript` from this repository. Compare the
 output to the library's bundled table when updating its specification pin.
 No runtime access to the specification is necessary.
+
+## Interoperability cases added in draft 0.6
+
+- SCORM duplicate diagnostics compare manifest, organization and resource
+  identifiers. [Repeated item IDs](../cases/scorm12-shared-item-id.json)
+  and [item versus manifest IDs](../cases/scorm2004-manifest-item-id.json)
+  alone produce no error. A referenced asset can itself depend on another
+  asset. Only item references prevent an orphan warning.
+- The complete record preserves [child manifests](../cases/scorm2004-submanifest.json),
+  file metadata, sequencing definitions, auxiliary resources and the
+  [LOM package properties](../cases/scorm12-lom-properties.json). A root-level
+  ZIP has an empty internal path. If an implementation accepts a ZIP wrapped
+  in one directory, its internal directory name appears in fatal title messages.
+- AICC appends nonblank web launch parameters once, using an ampersand if
+  [the launch URL already has a query](../cases/aicc-launch-query.json).
+- cmi5 lists only direct block IDs in the derived array, while preserving
+  [nested units](../cases/cmi5-nested-blocks.json) and objective references.
+- Preserve [escaped Tin Can extension text](../cases/tincan-extension-escaped.json)
+  and localized descriptions in the full activity record.
+
+### Launch fragments and completion scores
+
+In [AICC launch strings](../cases/aicc-launch-fragment.json), append the web
+launch parameters to the complete file name, including any fragment. Both the
+summary and the serialized manifest preserve that ordering.
+
+For the package behavior field `thresholdScoreForCompletion`, an empty value
+maps to null. Preserve the authored decimal scale and nonzero sign, including
+values outside the binary floating-point range. Zero has no negative sign.
+Invalid syntax or a scale outside the signed 32-bit range produces PARSE.

@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-SPECIAL = {"bool", "int", "float", "duration", "text", "context", "threshold",
+SPECIAL = {"decimal", "bool", "int", "float", "duration", "text", "context", "threshold",
            "single", "descriptions", "langStrings", "vocab"}
 
 

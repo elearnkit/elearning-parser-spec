@@ -1,0 +1,17 @@
+<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd">
+  <course id="https://example.org/navigation">
+    <title><langstring lang="en-US">Navigation</langstring></title>
+    <description><langstring lang="en-US">Find north.</langstring></description>
+  </course>
+  <au id="https://example.org/navigation/north" moveOn="Passed" masteryScore="0.8">
+    <title><langstring lang="en-US">North</langstring></title>
+    <description><langstring lang="en-US">Read a compass.</langstring></description>
+    <activityType>https://example.org/training</activityType>
+    <url>north.html</url>
+  </au>
+  <au id="https://example.org/navigation/east" moveOn="Completed">
+    <title><langstring lang="en-US">East</langstring></title>
+    <description><langstring lang="en-US">Turn right.</langstring></description>
+    <url>east.html</url>
+  </au>
+</courseStructure>

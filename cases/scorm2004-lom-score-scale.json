@@ -1,0 +1,9 @@
+{
+  "purpose": "Check the scale completion score in package behavior metadata",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": []
+  }
+}

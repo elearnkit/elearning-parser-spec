@@ -1,0 +1,34 @@
+{
+  "purpose": "Apply completion criteria, extra rules and a mandatory prerequisite override",
+  "expected": {
+    "moduleType": "AICC",
+    "edition": "AICC",
+    "identifier": "nav",
+    "title": "Navigation",
+    "description": "Read a compass",
+    "launchUrl": "first.html",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": "3.0",
+    "manifestFile": "navigation.crs",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": true,
+    "durationSeconds": 0.0,
+    "details": {
+      "unitIds": [
+        "A1",
+        "A2"
+      ],
+      "prerequisites": [
+        {
+          "postfix": [
+            "A1"
+          ],
+          "optional": [],
+          "unitId": "A2"
+        }
+      ]
+    }
+  }
+}

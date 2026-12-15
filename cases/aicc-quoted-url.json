@@ -1,0 +1,34 @@
+{
+  "purpose": "Retain AU quoted-url alongside objectives and prerequisites",
+  "expected": {
+    "moduleType": "AICC",
+    "edition": "AICC",
+    "identifier": "nav",
+    "title": "Navigation",
+    "description": "Read a compass",
+    "launchUrl": "first.html?a=1,b=2",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": "3.0",
+    "manifestFile": "navigation.crs",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": true,
+    "durationSeconds": 0.0,
+    "details": {
+      "unitIds": [
+        "A1",
+        "A2"
+      ],
+      "prerequisites": [
+        {
+          "postfix": [
+            "A1"
+          ],
+          "optional": [],
+          "unitId": "A2"
+        }
+      ]
+    }
+  }
+}
