@@ -184,3 +184,14 @@ class RunnerTest(unittest.TestCase):
     def test_missing_full_record_is_fatal(self):
         with TemporaryDirectory() as temp, self.assertRaisesRegex(ValueError, "Unmatched"):
             run.full_responses(Path(temp), {"aicc-pair": {}})
+
+    def test_duplicate_or_unterminated_full_record_is_fatal(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "full").mkdir()
+            path = root / "full" / "aicc.jsonl"
+            line = b'["aicc-pair",{}]\n'
+            for data, problem in [(line * 2, "duplicate"), (line[:-1], "LF-terminated")]:
+                path.write_bytes(data)
+                with self.assertRaisesRegex(ValueError, problem):
+                    run.full_responses(root, {"aicc-pair": {}})

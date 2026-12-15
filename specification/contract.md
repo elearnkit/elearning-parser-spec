@@ -29,6 +29,11 @@ results or select behavior by fixture name.
 
 ## Protocol 4 full response
 
+The [full corpus](../full) groups cases by filename prefix. Each LF-terminated
+line is a pair `["case-name",response]`. The runner extracts the bytes between
+the first comma and final bracket, without parsing and reserializing them.
+The adapter emits only the response followed by LF.
+
 Each [full record](../full) is normative. The [envelope schema](../schemas/full.json)
 checks structure. The runner additionally compares **all bytes** of the complete
 record, including every nested property, array element, duplicate diagnostic,
@@ -50,7 +55,7 @@ In the two SCORM 1.2 fatal message fixtures, the literal placeholder
 `{{PACKAGE_ROOT}}` in the expectation denotes the JSON-escaped absolute directory
 path or the empty string for ZIP input. The runner expands the expectation before
 comparison and never modifies adapter output. The organization-level version
-[example](../full/scorm12-organization-version.json) also preserves the warning
+[example](../full/scorm12.jsonl) also preserves the warning
 for a resource referenced only through a dependency.
 
 ## Protocol 3 summary

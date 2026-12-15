@@ -17,8 +17,8 @@ compatibility report. Every linked case has a matching package under
 ## Protocol 4
 
 All packages require complete serialized results in both forms, including
-[organization-level version metadata](../full/scorm12-organization-version.json)
-and [mixed validation issues](../full/scorm2004-mixed-diagnostics.json).
+[organization-level version metadata](../full/scorm12.jsonl)
+and [mixed validation issues](../full/scorm2004.jsonl).
 
 ## New in protocol 3
 

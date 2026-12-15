@@ -91,15 +91,23 @@ def check_order(value, name):
 
 
 def full_responses(root, cases):
-    files = {p.stem: p for p in (root / "full").glob("*.json")}
-    if files.keys() != cases.keys():
-        raise ValueError(f"Unmatched full responses: {files.keys() ^ cases.keys()}")
-    schema = validator("full")
     records = {}
-    for name, path in files.items():
-        raw = path.read_bytes()
-        if raw.count(b"\n") != 1 or not raw.endswith(b"\n") or b"\r" in raw:
-            raise ValueError(f"{name}: expected one LF-terminated record")
+    for path in (root / "full").glob("*.jsonl"):
+        with path.open("rb") as stream:
+            for line in stream:
+                if not line.startswith(b'["') or not line.endswith(b"]\n") or b"\r" in line:
+                    raise ValueError(f"{path.name}: expected one LF-terminated pair per line")
+                key, _, raw = line[1:-2].partition(b",")
+                name = decode(key.decode("utf-8"))
+                if not isinstance(name, str) or name.partition("-")[0] != path.stem:
+                    raise ValueError(f"{path.name}: invalid case name")
+                if name in records:
+                    raise ValueError(f"{name}: duplicate full record")
+                records[name] = raw
+    if records.keys() != cases.keys():
+        raise ValueError(f"Unmatched full responses: {records.keys() ^ cases.keys()}")
+    schema = validator("full")
+    for name, raw in records.items():
         data = decode(raw.decode("utf-8"))
         validate(schema, data, name)
         check_order(data, name)
@@ -125,7 +133,6 @@ def full_responses(root, cases):
                 raise ValueError(f"{name}: inconsistent {key} in allIssues")
             if sorted(issue["code"] for issue in issues) != summary[key]:
                 raise ValueError(f"{name}: inconsistent {key}")
-        records[name] = raw[:-1]
     return records
 
 
