@@ -11,7 +11,7 @@ https://github.com/elearnkit/elearning-parser-spec, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). Indicate any changes.
 
 All original code, including examples within Markdown, fixtures, case files,
-schemas, tests, configuration and other original material in this repository
+full response records, bindings, schemas, tests, configuration and other original material in this repository
 is licensed under the Apache License, Version 2.0
 (SPDX-License-Identifier: Apache-2.0).
 See LICENSES/Apache-2.0.txt or https://www.apache.org/licenses/LICENSE-2.0.

@@ -1,0 +1,25 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata><schema>ADL SCORM</schema><schemaversion>2004 2nd Edition</schemaversion></metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps · 🧭</title>
+      <item identifier="scale" identifierref="res">
+        <title>Scale</title>
+
+        <imsss:sequencing>
+          <imsss:objectives>
+            <imsss:primaryObjective objectiveID="local" satisfiedByMeasure="true">
+              <imsss:minNormalizedMeasure>0.75</imsss:minNormalizedMeasure>
+              <imsss:mapInfo targetObjectiveID="urn:map:scale" writeSatisfiedStatus="true"/>
+            </imsss:primaryObjective>
+          </imsss:objectives>
+        </imsss:sequencing>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res" type="webcontent" adlcp:scormType="sco" href="lesson.html"/>
+  </resources>
+</manifest>

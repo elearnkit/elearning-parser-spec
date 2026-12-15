@@ -9,8 +9,10 @@ FAMILIES = {
 def matrix(batch, failures, version, implementation, revision):
     failed = {failure.split()[0].rstrip(":") for failure in failures}
     counts = {family: [0, 0] for family in FAMILIES.values()}
+    coverage = {family: [] for family in counts}
     for label, _, _ in batch:
         prefix = label.split("/")[0].split("-")[0]
+        coverage[FAMILIES[prefix]].append(label)
         bucket = counts[FAMILIES[prefix]]
         bucket[0] += int(label not in failed)
         bucket[1] += 1
@@ -18,7 +20,7 @@ def matrix(batch, failures, version, implementation, revision):
         "version": version, "implementation": implementation, "revision": revision,
         "checks": {key: {"passed": passed, "total": total}
                    for key, (passed, total) in counts.items()},
-        "failed": sorted(failed),
+        "coverage": coverage, "failed": sorted(failed),
     }
 
 

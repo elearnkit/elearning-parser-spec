@@ -2,7 +2,7 @@
 
 This draft defines observable behavior that eLearnKit parsers can share across languages.
 Each case pairs a small, original package with an expected JSON response. The runner tests
-each package twice, once as a directory and once as a ZIP generated from the same files.
+both the summary and the full serialized result for each directory and its generated ZIP.
 
 Read the [contract](specification/contract.md), then compare the
 [SCORM 1.2 package](fixtures/scorm12-nested/imsmanifest.xml) with its
@@ -22,8 +22,9 @@ outside the scope of this project.
 
 The [feature inventory](specification/coverage.md) maps behavior to concrete examples.
 The [diagnostic catalog](specification/diagnostics.md) shows which outcomes preserve
-metadata. Draft 0.4 uses protocol 3 and tests 147 packages in both forms for
-294 comparisons. Each result includes structured diagnostics with code, severity
+metadata. Draft 0.5 tests 152 packages in both forms for 608 comparisons. Protocol 4
+requires byte-identical [full responses](full) including nested manifests and validation.
+Protocol 3 retains the summary checks. Each result includes structured diagnostics with code, severity
 and source filename. Adapters supporting earlier drafts should retain protocol 2
 and path-only response shapes for those requests.
 
@@ -52,7 +53,7 @@ python runner/run.py -- /path/to/adapter
 ```
 
 The adapter reads one [request](schemas/request.json) per line and writes one
-[response](schemas/response.json) per line. It can use any language. A mismatch reports
+[summary](schemas/response.json) or [full result](schemas/full.json) per line. It can use any language. A mismatch reports
 the case, package form and first differing field, and exits nonzero.
 
 ## Maintain parity
@@ -61,7 +62,7 @@ Pin each library's CI to a reviewed commit of this repository. To propose behavi
 add a directory under `fixtures/`, a same-named JSON file under `cases/` and a contract
 change in one pull request. Explain the expected result independently of any implementation.
 Use original, minimal examples and add a nearby counterexample when possible.
-Review changed expectations explicitly. Never regenerate them from the current library output.
+Review changed expectations explicitly. Keep [full records](full) under review with the summaries. Never update expectations automatically during tests.
 
 During the draft, identify test runs by commit and [draft version](VERSION). Advance
 the draft version when changing the contract or cases. Update each library's pin through

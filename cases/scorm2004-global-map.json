@@ -1,0 +1,26 @@
+{
+  "purpose": "Preserve Unicode, a primary objective, its normalized measure and its global mapping",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps · 🧭",
+    "description": null,
+    "launchUrl": "lesson.html",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": "1",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "FULL",
+      "primaryObjectives": {
+        "scale": "local"
+      }
+    }
+  }
+}

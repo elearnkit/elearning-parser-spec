@@ -14,18 +14,31 @@ class RunnerTest(unittest.TestCase):
     good = '{"error":"DETECTION","errors":[],"warnings":[],"diagnostics":[]}\n'
 
     def test_exact_response(self):
-        self.assertEqual([], run.compare(self.batch, self.good, self.schema))
+        self.assertEqual([], run.compare(self.batch, self.good.encode(), self.schema))
 
     def test_rejects_missing_or_extra_output(self):
         for output in ("", self.good * 2, self.good + "\n"):
             with self.assertRaisesRegex(ValueError, "Expected 1 responses"):
-                run.compare(self.batch, output, self.schema)
+                run.compare(self.batch, output.encode(), self.schema)
 
     def test_rejects_bad_json_wrong_category_and_extra_keys(self):
         for line in ('log', '{"error":"PARSE"}', '{"error":"DETECTION","extra":0}',
                      '{"error":"PARSE","error":"DETECTION"}', '{"error":NaN}'):
             with self.subTest(line=line):
-                self.assertTrue(run.compare(self.batch, line, self.schema))
+                self.assertTrue(run.compare(self.batch, (line + "\n").encode(), self.schema))
+
+    def test_full_wire_requires_every_byte(self):
+        expected = b'{"metadata":{"manifest":{"a":1.0,"b":null}},"valid":true}'
+        batch = [("course/zip/v4", {"protocol": 4}, expected)]
+        self.assertEqual([], run.compare(batch, expected + b"\n", self.schema))
+        for change in (expected.replace(b"1.0", b"1"), expected.replace(b":", b": "),
+                       expected.replace(b'"a":1.0,"b":null', b'"b":null,"a":1.0'),
+                       expected.replace(b',"b":null', b""), expected + b"\r",
+                       expected.replace(b"true", b"false"), expected.replace(b"a", b"\xff")):
+            with self.subTest(change=change):
+                self.assertTrue(run.compare(batch, change + b"\n", self.schema))
+        with self.assertRaises(ValueError):
+            run.compare(batch, expected, self.schema)
 
     def test_exact_numbers_types_and_order(self):
         self.assertIsNone(run.difference(run.decode('{"x":1.0,"y":2}'), {"y": 2, "x": 1}))
@@ -113,7 +126,7 @@ class RunnerTest(unittest.TestCase):
             expected = cases[name]
             actual = expected | {"details": expected["details"] | {field: change}}
             batch = [(name + "/directory", {}, expected)]
-            failure, = run.compare(batch, json.dumps(actual), self.schema)
+            failure, = run.compare(batch, (json.dumps(actual) + "\n").encode(), self.schema)
             self.assertIn(f"$.details.{field}.{path}", failure)
 
     def test_schema_matches_format(self):
@@ -136,8 +149,38 @@ class RunnerTest(unittest.TestCase):
             (package / "units").mkdir(parents=True)
             (package / "manifest.xml").write_text("<root/>")
             (package / "units" / "index.html").write_text("lesson")
-            directory, archive = run.packages(root, {"test": {}}, root)
+            directory, full_dir, archive, full_zip = run.packages(
+                root, {"test": {}}, root, {"test": b"{}"})
+            for request in (full_dir, full_zip):
+                self.assertEqual(4, request[1]["protocol"])
+                self.assertEqual(b"{}", request[2])
             self.assertEqual({"path": str(package.resolve()), "protocol": 3}, directory[1])
             with ZipFile(archive[1]["path"]) as compressed:
                 self.assertEqual(["manifest.xml", "units/index.html"], compressed.namelist())
                 self.assertEqual(b"lesson", compressed.read("units/index.html"))
+
+    def test_full_records_include_derived_fields_and_nested_issues(self):
+        cases = run.corpus(run.ROOT, self.schema)
+        records = run.full_responses(run.ROOT, cases)
+        self.assertEqual(cases.keys(), records.keys())
+        mapped = run.decode(records["scorm2004-global-map"])
+        self.assertEqual(["urn:map:scale"], mapped["metadata"]["manifest"]["globalObjectiveIds"])
+        objectives = run.decode(records["aicc-objectives"])["metadata"]["objectiveMetadata"]
+        self.assertEqual(["A1", "A2"], objectives[0]["associatedAuIds"])
+        self.assertEqual("complete", objectives[0]["statusMap"]["passed"])
+        name = "scorm12-organization-version"
+        expected = records[name]
+        issue = run.decode(expected)["validation"]["warnings"][0]
+        self.assertEqual("ORPHANED_RESOURCE", issue["code"])
+        actual = expected.replace(issue["message"].encode(), b"modified")
+        failures = run.compare([(name + "/zip/v4", {}, expected)], actual + b"\n", self.schema)
+        self.assertIn("$.validation.allIssues[0].message", failures[0])
+
+    def test_full_records_reject_unsorted_nested_objects(self):
+        with self.assertRaisesRegex(ValueError, "key order"):
+            run.check_order({"list": [{"2": 1, "10": 2}]}, "example")
+        run.check_order({"list": [{"10": 2, "2": 1}]}, "example")
+
+    def test_missing_full_record_is_fatal(self):
+        with TemporaryDirectory() as temp, self.assertRaisesRegex(ValueError, "Unmatched"):
+            run.full_responses(Path(temp), {"aicc-pair": {}})

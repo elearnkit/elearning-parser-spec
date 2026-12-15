@@ -1,19 +1,19 @@
 # eLearnKit Parser Specification
 
-Draft 0.4.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.5.0-draft.1 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
-The contract covers default package detection, parsing, validation and a selected subset
-of metadata. An implementation conforms to this draft when it matches every checked-in
-case in both package forms. The examples define the behavior for the supplied inputs.
-Other combinations remain open. A library may expose additional information in its own API.
+Every case requires two responses for both its directory and its ZIP.
+Protocol 3 checks the portable summary, including convenience values such as
+the launch URL. Protocol 4 checks the complete serialized parse and validation
+result. A failure of either response fails conformance.
 
 ## Adapter protocol
 
 The runner starts one process and sends UTF-8 JSON Lines on standard input. Each
 [request](../schemas/request.json) has two required fields. Set `protocol` to the integer
-`3` and `path` to an absolute local path to a directory or ZIP. For example,
+`3` or `4` and `path` to an absolute local path to a directory or ZIP. For example,
 `{"protocol":3,"path":"/courses/example.zip"}`. The package starts at its root
 in both forms. An adapter supporting multiple versions must select the response
 shape per request. Protocol 2 uses the 0.2 and 0.3 schemas. Path-only requests
@@ -27,7 +27,33 @@ Adapters must obtain results from the parser. They may translate native types, n
 and diagnostic codes into the shared representation. They must not consult expected
 results or select behavior by fixture name.
 
-## Results
+## Protocol 4 full response
+
+Each [full record](../full) is normative. The [envelope schema](../schemas/full.json)
+checks structure. The runner additionally compares **all bytes** of the complete
+record, including every nested property, array element, duplicate diagnostic,
+default, empty value, null, number spelling and string escape. Emit compact UTF-8
+without a BOM and end each record with one LF. Sort object names recursively by
+UTF-16 code unit order. Preserve all array order, including validation traversal
+order. Emit literal non-ASCII characters, escape quotes and backslashes, use
+short escapes for control characters where available and uppercase hexadecimal
+otherwise. Do not trim text or substitute equivalent number representations.
+
+Success includes `metadata` with the entire manifest and format-specific
+derived properties, `valid`, and `validation`. Both validity flags must agree.
+Validation contains `allIssues` in original order and its stable severity
+partitions `errors` and `warnings`. Include the code, severity, location, message
+and suggested fix on every issue. Fatal responses contain `error` and
+`validation`, which is null when no validation result exists.
+
+In the two SCORM 1.2 fatal message fixtures, the literal placeholder
+`{{PACKAGE_ROOT}}` in the expectation denotes the JSON-escaped absolute directory
+path or the empty string for ZIP input. The runner expands the expectation before
+comparison and never modifies adapter output. The organization-level version
+[example](../full/scorm12-organization-version.json) also preserves the warning
+for a resource referenced only through a dependency.
+
+## Protocol 3 summary
 
 The [response schema](../schemas/response.json) defines the allowed fields. Object key
 order is immaterial. Keys must be unique. Compare strings exactly after JSON decoding,
@@ -129,6 +155,9 @@ without replacing the selected launch.
 
 Use the manifest ID and the shared organization and resource selection rules.
 Distinguish second, third and fourth editions. Key completion thresholds by item ID.
+Round measures to four decimal places, with ties away from zero. Preserve the
+precision of the decimal weight. A weight outside the interval from 0 to 1
+inclusive produces a parse failure.
 A third-edition decimal threshold implies completedByMeasure true and weight 1.
 Preserve the explicit fourth-edition measure, flag and weight. Return an empty map
 when absent. Classify no sequencing as NONE, flow alone as MINIMAL, and the
@@ -233,3 +262,21 @@ Parser options, arbitrary nesting, remote storage, exhaustive validation rules a
 runtime sequencing remain open. Package byte size is excluded until a common rule
 defines the files to count independently of compression and optional storage metadata.
 See the [feature inventory](coverage.md) for specific gaps and examples.
+
+## XML binding table
+
+[The field table](../bindings/xml.json) describes mappings used to construct
+nested manifest objects. Each model maps a JSON property to an array containing
+the XML source name, value type and default. A source of `#` reads element text.
+A leading `*` on a type collects repeated elements in document order. Other
+types select nested models or conversions for scalars, durations, localized
+strings, vocabulary, completion thresholds and context templates. Missing
+fields retain their declared default. The complete records also cover derived
+values, external metadata, format-specific overrides and validation that cannot
+be described by a field table alone.
+
+The optional [generator](../bindings/generate.py) writes a native table to
+standard output. Run `python3 bindings/generate.py python` or
+`python3 bindings/generate.py typescript` from this repository. Compare the
+output to the library's bundled table when updating its specification pin.
+No runtime access to the specification is necessary.
