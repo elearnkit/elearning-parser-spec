@@ -1,0 +1,37 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata>
+    <schema>ADL SCORM</schema><schemaversion>1.2</schemaversion>
+    <lom xmlns="http://ltsc.ieee.org/xsd/LOM">
+      <general>
+        <title><string language="en">Chart basics</string></title>
+        <description><string language="en">Learn north &amp; south.</string></description>
+      </general>
+      <technical><duration><duration>PT2M5.25S</duration></duration></technical>
+    <educational><context><source>LOMv1.0</source><value>school</value></context>
+<description><string language="en">Compass</string></description>
+<difficulty><source>LOMv1.0</source><value>very easy</value></difficulty>
+<intendedEndUserRole><source>LOMv1.0</source><value>teacher</value></intendedEndUserRole>
+<interactivityLevel><source>LOMv1.0</source><value>very low</value></interactivityLevel>
+<interactivityType><source>LOMv1.0</source><value>active</value></interactivityType>
+<language>en</language>
+<learningResourceType><source>LOMv1.0</source><value>exercise</value></learningResourceType>
+<semanticDensity><source>LOMv1.0</source><value>very low</value></semanticDensity>
+<typicalAgeRange><string language="en">Compass</string></typicalAgeRange>
+<typicalLearningTime><description><langString lang="en">Atlas</langString></description>
+<duration>PT5M</duration>
+</typicalLearningTime>
+</educational>
+    </lom>
+  </metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="lesson" identifierref="start"><title>Lesson</title></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="start" type="webcontent" adlcp:scormtype="sco" href="start.html"/>
+  </resources>
+</manifest>

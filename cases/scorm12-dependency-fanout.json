@@ -1,0 +1,79 @@
+{
+  "purpose": "Report each dependency-only resource, even when referenced by the launch SCO",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [
+      "ORPHANED_RESOURCE",
+      "ORPHANED_RESOURCE",
+      "ORPHANED_RESOURCE",
+      "ORPHANED_RESOURCE",
+      "ORPHANED_RESOURCE",
+      "ORPHANED_RESOURCE",
+      "ORPHANED_RESOURCE",
+      "ORPHANED_RESOURCE",
+      "ORPHANED_RESOURCE"
+    ],
+    "diagnostics": [
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      },
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      }
+    ],
+    "version": "1",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "masteryScores": {},
+      "prerequisites": {}
+    }
+  }
+}

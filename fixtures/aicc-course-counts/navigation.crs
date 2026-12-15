@@ -1,0 +1,19 @@
+[Course]
+Course_Creator=eLearnKit
+Course_ID=nav
+Course_System=HTML
+Course_Title=Navigation
+Level=2
+Total_Objectives=1
+Total_Complex_Obj=2
+Max_Fields_ORT=7
+Max_Fields_CST=2
+Total_AUs=2
+Total_Blocks=0
+Version=3.0
+[Course_Behavior]
+Max_Normal=1
+Max_Time_Allowed=00:30:00
+Time_Limit_Action=E,M
+[Course_Description]
+Find north.

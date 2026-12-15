@@ -1,0 +1,23 @@
+{
+  "purpose": "Preserve populated properties learning object metadata",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": "Learn north & south.",
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": "1",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "NONE"
+    }
+  }
+}

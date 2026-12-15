@@ -1,0 +1,31 @@
+{
+  "purpose": "Retain XML entities, quotes, slashes, a supplementary character and a line break",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Field & \"sea\" \\ 南 🧭\nPart II",
+    "description": null,
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [
+      "ORPHANED_RESOURCE"
+    ],
+    "diagnostics": [
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      }
+    ],
+    "version": "1",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "masteryScores": {},
+      "prerequisites": {}
+    }
+  }
+}

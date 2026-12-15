@@ -1,0 +1,130 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata>
+    <schema>ADL SCORM</schema><schemaversion>1.2</schemaversion>
+    <lom xmlns="http://ltsc.ieee.org/xsd/LOM">
+      <general>
+        <title><string language="en">Chart basics</string></title>
+        <description><string language="en">Learn north &amp; south.</string></description>
+      </general>
+      <technical><ScormEnginePackageProperties><appearance><courseStructureWidth>12</courseStructureWidth>
+<displayStage><desired><fullscreen>yes</fullscreen>
+<height>12</height>
+<width>12</width>
+</desired>
+<required><fullscreen>yes</fullscreen>
+<height>12</height>
+<width>12</width>
+</required>
+</displayStage>
+</appearance>
+<behavior><allowCompleteStatusChange>yes</allowCompleteStatusChange>
+<alwaysFlowToFirstSco>yes</alwaysFlowToFirstSco>
+<applyRollupStatusToSuccess>yes</applyRollupStatusToSuccess>
+<communications><commitFrequency>12</commitFrequency>
+<maxFailedSubmissions>12</maxFailedSubmissions>
+</communications>
+<completionStatOfFailedSuccessStat>completed</completionStatOfFailedSuccessStat>
+<debug><controlAudit>yes</controlAudit>
+<controlDetailed>yes</controlDetailed>
+<includeTimestamps>yes</includeTimestamps>
+<lookaheadAudit>yes</lookaheadAudit>
+<lookaheadDetailed>yes</lookaheadDetailed>
+<runtimeAudit>yes</runtimeAudit>
+<runtimeDetailed>yes</runtimeDetailed>
+<sequencingAudit>yes</sequencingAudit>
+<sequencingDetailed>yes</sequencingDetailed>
+<sequencingSimple>yes</sequencingSimple>
+</debug>
+<disableRightClick>yes</disableRightClick>
+<exitActions><finalSco><notSatisfied><logout>exit,no confirmation</logout>
+<normal>exit,no confirmation</normal>
+<suspend>exit,no confirmation</suspend>
+<timeout>exit,no confirmation</timeout>
+</notSatisfied>
+<satisfied><logout>exit,no confirmation</logout>
+<normal>exit,no confirmation</normal>
+<suspend>exit,no confirmation</suspend>
+<timeout>exit,no confirmation</timeout>
+</satisfied>
+</finalSco>
+<intermediateSco><notSatisfied><logout>exit,no confirmation</logout>
+<normal>exit,no confirmation</normal>
+<suspend>exit,no confirmation</suspend>
+<timeout>exit,no confirmation</timeout>
+</notSatisfied>
+<satisfied><logout>exit,no confirmation</logout>
+<normal>exit,no confirmation</normal>
+<suspend>exit,no confirmation</suspend>
+<timeout>exit,no confirmation</timeout>
+</satisfied>
+</intermediateSco>
+</exitActions>
+<finishCausesImmediateCommit>yes</finishCausesImmediateCommit>
+<firstScoIsPretest>yes</firstScoIsPretest>
+<forceObjectiveCompletionSetByContent>yes</forceObjectiveCompletionSetByContent>
+<history><captureHistory>yes</captureHistory>
+<captureHistoryDetailed>yes</captureHistoryDetailed>
+</history>
+<invalidMenuItemAction>show</invalidMenuItemAction>
+<invokeRollupAtSuspendAll>yes</invokeRollupAtSuspendAll>
+<launch><player>frameset</player>
+<sco>frameset</sco>
+<wrapScoWindowWithApi>yes</wrapScoWindowWithApi>
+</launch>
+<logoutCausesPlayerExit>yes</logoutCausesPlayerExit>
+<lookaheadSequencerMode>enabled</lookaheadSequencerMode>
+<makeStudentPrefsGlobalToCourse>yes</makeStudentPrefsGlobalToCourse>
+<numberOfScoringObjects>12</numberOfScoringObjects>
+<preventWindowResize>yes</preventWindowResize>
+<resetRtTiming>never</resetRtTiming>
+<returnToLmsAction>legacy</returnToLmsAction>
+<rollupEmptySetToUnknown>yes</rollupEmptySetToUnknown>
+<rollupRuntimeAtScoUnload>yes</rollupRuntimeAtScoUnload>
+<satisfiedCausesCompletion>yes</satisfiedCausesCompletion>
+<scaleRawScore>yes</scaleRawScore>
+<scoreOverridesStatus>yes</scoreOverridesStatus>
+<scoreRollupMode>score provided by course</scoreRollupMode>
+<statusRollupMode>status provided by course</statusRollupMode>
+<suspendDataMaxLength>12</suspendDataMaxLength>
+<thresholdScoreForCompletion>0.75</thresholdScoreForCompletion>
+<timeLimit>12</timeLimit>
+<useQuickLookaheadSequencer>yes</useQuickLookaheadSequencer>
+<validateInteractionTypes>yes</validateInteractionTypes>
+</behavior>
+<controls><courseStructureStartsOpen>yes</courseStructureStartsOpen>
+<enableChoiceNav>yes</enableChoiceNav>
+<enableFlowNav>yes</enableFlowNav>
+<forceDisableRootChoice>yes</forceDisableRootChoice>
+<showCloseItem>yes</showCloseItem>
+<showCourseStructure>yes</showCourseStructure>
+<showFinishButton>yes</showFinishButton>
+<showHelp>yes</showHelp>
+<showNavBar>yes</showNavBar>
+<showProgressBar>yes</showProgressBar>
+<showTitleBar>yes</showTitleBar>
+<statusDisplay>success only</statusDisplay>
+<useMeasureProgressBar>yes</useMeasureProgressBar>
+</controls>
+<heuristics><isCompletionTracked>yes</isCompletionTracked>
+<isIncompleteSatisfactionMeaningful>yes</isIncompleteSatisfactionMeaningful>
+<isIncompleteScoreMeaningful>yes</isIncompleteScoreMeaningful>
+<isSatisfactionTracked>yes</isSatisfactionTracked>
+<isScoreTracked>yes</isScoreTracked>
+</heuristics>
+<rsop><offlineSynchMode>most recent</offlineSynchMode>
+</rsop>
+</ScormEnginePackageProperties></technical>
+    </lom>
+  </metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="lesson" identifierref="start"><title>Lesson</title></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="start" type="webcontent" adlcp:scormtype="sco" href="start.html"/>
+  </resources>
+</manifest>

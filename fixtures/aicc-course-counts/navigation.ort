@@ -1,0 +1,3 @@
+"objective_id","objective_description","au_system_id","satisfied_by_measure","min_normalized_measure","progress_measure_weight","status_map"
+"north","Locate north","A1","true","0.8","0.5","passed=complete;failed=incomplete"
+"north","Locate north","A2","true","0.8","0.5","passed=complete;failed=incomplete"

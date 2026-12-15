@@ -22,7 +22,7 @@ outside the scope of this project.
 
 The [feature inventory](specification/coverage.md) maps behavior to concrete examples.
 The [diagnostic catalog](specification/diagnostics.md) shows which outcomes preserve
-metadata. Draft 0.5 tests 168 packages in both forms for 672 comparisons. Protocol 4
+metadata. Draft 0.6 tests 270 packages in both forms for 1,080 comparisons. Protocol 4
 requires byte-identical [full responses](full) including nested manifests and validation.
 Protocol 3 retains the summary checks. Each result includes structured diagnostics with code, severity
 and source filename. Adapters supporting earlier drafts should retain protocol 2

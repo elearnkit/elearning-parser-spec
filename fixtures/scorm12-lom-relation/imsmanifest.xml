@@ -1,0 +1,33 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata>
+    <schema>ADL SCORM</schema><schemaversion>1.2</schemaversion>
+    <lom xmlns="http://ltsc.ieee.org/xsd/LOM">
+      <general>
+        <title><string language="en">Chart basics</string></title>
+        <description><string language="en">Learn north &amp; south.</string></description>
+      </general>
+      <technical><duration><duration>PT2M5.25S</duration></duration></technical>
+    <relation><kind><source>LOMv1.0</source><value>ispartof</value></kind>
+<resource><catalogentry><catalog>catalog-sample</catalog>
+<entry><string language="en">Compass</string></entry>
+</catalogentry>
+<description><string language="en">Compass</string></description>
+<identifier><catalog>catalog-sample</catalog>
+<entry>entry-sample</entry>
+</identifier>
+</resource>
+</relation>
+    </lom>
+  </metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="lesson" identifierref="start"><title>Lesson</title></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="start" type="webcontent" adlcp:scormtype="sco" href="start.html"/>
+  </resources>
+</manifest>
