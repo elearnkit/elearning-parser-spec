@@ -1,7 +1,7 @@
 # Feature inventory
 
 Coverage here means that the contract includes an executable example. The counts
-describe the corpus in 0.6.0-draft.1. Results for any library belong in a separate
+describe the corpus in 0.6.0-draft.2. Results for any library belong in a separate
 compatibility report. Every linked case has a matching package under
 [fixtures](../fixtures) and runs in directory and ZIP form.
 
