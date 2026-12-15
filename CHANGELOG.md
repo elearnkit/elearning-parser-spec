@@ -1,5 +1,10 @@
 # Parser specification history
 
+## 0.6.0-draft.2
+
+- Add compact XML binding data for Rust using `python3 bindings/generate.py rust`.
+  The 277 fixtures, expected results and adapter protocols are unchanged.
+
 ## 0.6.0-draft.1
 
 - Add 109 original packages across all five formats, bringing the suite to 277

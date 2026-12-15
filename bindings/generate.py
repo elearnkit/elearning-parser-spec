@@ -8,6 +8,13 @@ SPECIAL = {"decimal", "bool", "int", "float", "duration", "text", "context", "th
 
 
 def render(models, language):
+    for model, fields in models.items():
+        for key, (_, kind, _) in fields.items():
+            if kind.removeprefix("*") not in SPECIAL | models.keys():
+                raise ValueError(f"Unknown field type {model}.{key}: {kind}")
+    if language == "rust":
+        # A data file embedded with include_str! avoids generating executable source.
+        return json.dumps(models, ensure_ascii=False, separators=(",", ":")) + "\n"
     python = language == "python"
     header = "Generated from the parser specification XML bindings."
     if python:
@@ -19,8 +26,6 @@ def render(models, language):
     for model, fields in models.items():
         lines.append(f'  "{model}": {{')
         for key, (name, kind, default) in fields.items():
-            if kind.removeprefix("*") not in SPECIAL | models.keys():
-                raise ValueError(f"Unknown field type {model}.{key}: {kind}")
             default = repr(default) if python and not isinstance(default, str) else json.dumps(default)
             lines.append(f'    "{key}": ["{name}", "{kind}", {default}],')
         lines.append("  },")
@@ -30,6 +35,6 @@ def render(models, language):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("language", choices=["python", "typescript"])
+    parser.add_argument("language", choices=["python", "typescript", "rust"])
     table = json.loads(Path(__file__).with_name("xml.json").read_text("utf-8"))
     print(render(table, parser.parse_args().language), end="")
