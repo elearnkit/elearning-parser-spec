@@ -23,7 +23,8 @@
       },
       "rollupActions": {
         "chapter-item": [
-          "completed"
+          "completed",
+          "incomplete"
         ]
       },
       "hiddenNavigation": {

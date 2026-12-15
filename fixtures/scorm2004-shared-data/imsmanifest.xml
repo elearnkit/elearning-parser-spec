@@ -5,9 +5,9 @@
     <schema>ADL SCORM</schema><schemaversion>2004 2nd Edition</schemaversion>
   </metadata>
   <organizations default="org">
-    <organization identifier="org">
+    <organization identifier="org" adlcp:objectivesGlobalToSystem="false" adlcp:sharedDataGlobalToSystem="false">
       <title>Reading maps</title>
-      <item identifier="lesson" identifierref="start"><title>Lesson</title><adlcp:data><adlcp:map targetID="urn:state" readSharedData="true" writeSharedData="true"/></adlcp:data></item>
+      <item identifier="lesson" identifierref="start"><title>Lesson</title><adlcp:data><adlcp:map targetID="urn:state" readSharedData="true" writeSharedData="true"/><adlcp:map targetID="urn:write" readSharedData="false" writeSharedData="true"/></adlcp:data></item>
     </organization>
   </organizations>
   <resources>

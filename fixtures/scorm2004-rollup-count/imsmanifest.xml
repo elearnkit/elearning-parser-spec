@@ -17,10 +17,14 @@
           </adlnav:presentation>
         </item>
         <imsss:sequencing>
-          <imsss:rollupRules>
+          <imsss:rollupRules rollupObjectiveSatisfied="false" rollupProgressCompletion="false" objectiveMeasureWeight="0.5">
             <imsss:rollupRule childActivitySet="atLeastCount" minimumCount="2">
               <imsss:rollupConditions><imsss:rollupCondition condition="completed"/></imsss:rollupConditions>
               <imsss:rollupAction action="completed"/>
+            </imsss:rollupRule>
+            <imsss:rollupRule childActivitySet="atLeastPercent" minimumPercent="0.6">
+              <imsss:rollupConditions conditionCombination="all"><imsss:rollupCondition operator="not" condition="completed"/></imsss:rollupConditions>
+              <imsss:rollupAction action="incomplete"/>
             </imsss:rollupRule>
           </imsss:rollupRules>
           <imsss:objectives>

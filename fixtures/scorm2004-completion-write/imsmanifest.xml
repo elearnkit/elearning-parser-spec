@@ -12,7 +12,7 @@
           <imsss:objectives>
             <imsss:primaryObjective objectiveID="local" satisfiedByMeasure="true">
               <imsss:minNormalizedMeasure>0.75</imsss:minNormalizedMeasure>
-              <imsss:mapInfo targetObjectiveID="urn:map:scale" writeSatisfiedStatus="true" writeCompletionStatus="true"/>
+              <imsss:mapInfo targetObjectiveID="urn:map:scale" writeSatisfiedStatus="true" writeCompletionStatus="true" readCompletionStatus="false"/>
             </imsss:primaryObjective>
           </imsss:objectives>
         </imsss:sequencing>

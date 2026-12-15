@@ -8,7 +8,7 @@
     <organization identifier="org">
       <title>Reading maps</title>
       <item identifier="lesson" identifierref="start"><title>Lesson</title>
-        <imsss:sequencing><imsss:sequencingRules><imsss:exitConditionRule><imsss:ruleConditions><imsss:ruleCondition condition="completed"/></imsss:ruleConditions><imsss:ruleAction action="exit"/></imsss:exitConditionRule></imsss:sequencingRules></imsss:sequencing></item>
+        <imsss:sequencing><imsss:sequencingRules><imsss:exitConditionRule><imsss:ruleConditions conditionCombination="all"><imsss:ruleCondition operator="not" condition="completed"/></imsss:ruleConditions><imsss:ruleAction action="exit"/></imsss:exitConditionRule></imsss:sequencingRules></imsss:sequencing></item>
     </organization>
   </organizations>
   <resources>

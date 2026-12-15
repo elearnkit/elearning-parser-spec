@@ -5,7 +5,7 @@
     <schema>ADL SCORM</schema><schemaversion>2004 2nd Edition</schemaversion>
   </metadata>
   <organizations default="org">
-    <organization identifier="org">
+    <organization identifier="org" structure="flat">
       <title>Reading maps</title>
       <item identifier="lesson" identifierref="start"><title>Lesson</title></item>
     </organization>
@@ -13,6 +13,6 @@
   <resources>
     <resource identifier="start" type="webcontent" adlcp:scormType="sco" href="start.html"><dependency identifierref="styles"/></resource>
     <resource identifier="styles" type="webcontent" adlcp:scormType="asset" href="style.css"><dependency identifierref="font"/></resource>
-    <resource identifier="font" type="webcontent" href="font.woff2"/>
+    <resource identifier="font" type="font" href="font.woff2"/>
   </resources>
 </manifest>

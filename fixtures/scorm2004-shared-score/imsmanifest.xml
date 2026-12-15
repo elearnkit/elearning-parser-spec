@@ -8,7 +8,7 @@
     <organization identifier="org">
       <title>Reading maps</title>
       <item identifier="lesson" identifierref="start"><title>Lesson</title>
-        <imsss:sequencing><adlseq:objectives><adlseq:objective objectiveID="nav"><adlseq:mapInfo targetObjectiveID="urn:nav" readRawScore="true" readMinScore="true" readMaxScore="true" readProgressMeasure="true" writeRawScore="true" writeMinScore="true" writeMaxScore="true" writeProgressMeasure="true" writeCompletionStatus="true" readCompletionStatus="true"/></adlseq:objective></adlseq:objectives></imsss:sequencing></item>
+        <imsss:sequencing><adlseq:objectives><adlseq:objective objectiveID="nav"><adlseq:mapInfo targetObjectiveID="urn:nav" readRawScore="true" readMinScore="true" readMaxScore="true" readProgressMeasure="true" writeRawScore="true" writeMinScore="true" writeMaxScore="true" writeProgressMeasure="true" writeCompletionStatus="true" readCompletionStatus="true"/><adlseq:mapInfo targetObjectiveID="urn:write" readRawScore="false" readMinScore="false" readMaxScore="false" readCompletionStatus="false" readProgressMeasure="false" writeRawScore="true"/></adlseq:objective></adlseq:objectives></imsss:sequencing></item>
     </organization>
   </organizations>
   <resources>
