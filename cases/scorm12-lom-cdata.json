@@ -1,0 +1,23 @@
+{
+  "purpose": "Preserve literal CDATA when repairing an external metadata document",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": "A & B",
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": "1",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "masteryScores": {},
+      "prerequisites": {}
+    }
+  }
+}

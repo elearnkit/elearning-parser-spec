@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from decimal import Decimal
@@ -136,6 +137,13 @@ def full_responses(root, cases):
     return records
 
 
+def escape_path(base):
+    # Match pairs of backslashes first so literal escape-like filenames survive.
+    text = json.dumps(base, ensure_ascii=False)[1:-1]
+    return re.sub(r"\\\\|\\u00[0-9a-f]{2}", lambda m: m[0][:2] + m[0][2:].upper(),
+                  text).encode("utf-8")
+
+
 def packages(root, cases, temp, full):
     for name, expected in cases.items():
         folder = root / "fixtures" / name
@@ -148,7 +156,7 @@ def packages(root, cases, temp, full):
             # The two SCORM 1.2 fatal messages include the local package root.
             # Substitute only in the expectation. Never rewrite the response.
             base = str(folder.resolve()) if kind == "directory" else ""
-            escaped = json.dumps(base, ensure_ascii=False)[1:-1].encode("utf-8")
+            escaped = escape_path(base)
             wire = full[name].replace(b"{{PACKAGE_ROOT}}", escaped)
             for protocol, value in ((3, expected), (4, wire)):
                 yield (f"{name}/{kind}/v{protocol}",

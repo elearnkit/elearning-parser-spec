@@ -202,9 +202,16 @@ Compare [reordered AU rows](../cases/aicc-unit-order.json) with
 
 Join CST members by AU system ID. For each CST row with prerequisites, emit
 one record in CST order with the member's unit ID, postfix tokens and optional
-IDs in encounter order. A prerequisite does not change the package launch. A star marks an optional reference. NOT binds before AND, then OR.
+IDs in encounter order. A prerequisite does not change the package launch. A star immediately before an identifier marks an optional reference. A separated star leaves it mandatory. NOT binds before AND, then OR.
 Parentheses override that order. Compare [ungrouped](../cases/aicc-expression.json)
 and [grouped](../cases/aicc-grouped.json) expressions.
+
+For complete JSON, apply section defaults only from `[Course_Behavior]`.
+The selected AU supplies both the launch file and its `web_launch` parameters.
+For a mastery score, strip the trailing percent sign, divide values greater
+than one by 100 and retain values at or below one. The maximum point score
+does not participate. Extra CST columns retain their original header spelling.
+A malformed optional prerequisite table produces a parse failure.
 
 ### cmi5
 
@@ -273,6 +280,10 @@ See the [feature inventory](coverage.md) for specific gaps and examples.
 [The field table](../bindings/xml.json) describes mappings used to construct
 nested manifest objects. Each model maps a JSON property to an array containing
 the XML source name, value type and default. A source of `#` reads element text.
+Match field source names against XML local names without regard to ASCII case
+after identifying the namespace and model. For example, the XML element
+`masteryscore` maps to `masteryScore`. SCORM 2004 component metadata has only
+`location` and `lom`. Schema and version belong to the manifest metadata model.
 A leading `*` on a type collects repeated elements in document order. Other
 types select nested models or conversions for scalars, durations, localized
 strings, vocabulary, completion thresholds and context templates. Missing

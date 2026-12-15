@@ -195,3 +195,6 @@ class RunnerTest(unittest.TestCase):
                 path.write_bytes(data)
                 with self.assertRaisesRegex(ValueError, problem):
                     run.full_responses(root, {"aicc-pair": {}})
+
+    def test_escape_path_preserves_literal_backslashes_and_uppercases_control_escapes(self):
+        self.assertEqual(b'folder/\\u001B/\\\\u001b/\\"', run.escape_path('folder/\x1b/\\u001b/"'))

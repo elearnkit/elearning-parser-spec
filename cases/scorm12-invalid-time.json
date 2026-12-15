@@ -1,0 +1,9 @@
+{
+  "purpose": "Reject a nonnumeric time component",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": []
+  }
+}

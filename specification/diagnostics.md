@@ -42,6 +42,7 @@ code arrays are empty, return an empty `diagnostics` array even on failure.
 | `SCORM12_INVALID_DEFAULT_ORG`, `SCORM2004_INVALID_DEFAULT_ORG` | An unknown default organization leaves a usable first organization in these packages. Include its metadata. |
 | `SCORM12_MISSING_RESOURCE_REF`, `SCORM2004_MISSING_RESOURCE_REF` | Each unresolved later item contributes one error. Keep the earlier resolved launch. |
 | `DUPLICATE_IDENTIFIER` | Reusing the manifest ID as a resource ID reports one error while preserving the course. |
+| `AICC_MISSING_LAUNCH_URL` | The ROOT member has no launch filename. |
 | `AICC_MISSING_TITLE` | An empty CRS course title prevents returning metadata. |
 | `CMI5_MISSING_TITLE`, `CMI5_MISSING_LAUNCH_URL` | Missing course title or sole AU URL prevents returning metadata. |
 | `XAPI_MISSING_TITLE`, `XAPI_MISSING_LAUNCH_URL` | Require the first activity's own name and launch. Later activities cannot supply them. |

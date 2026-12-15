@@ -1,0 +1,9 @@
+{
+  "purpose": "Reject uppercase SCO in the resource type attribute",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": []
+  }
+}

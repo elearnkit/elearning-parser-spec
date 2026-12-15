@@ -1,0 +1,17 @@
+{
+  "purpose": "Report a missing launch filename on the selected AU",
+  "expected": {
+    "error": "PARSE",
+    "errors": [
+      "AICC_MISSING_LAUNCH_URL"
+    ],
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "AICC_MISSING_LAUNCH_URL",
+        "severity": "ERROR",
+        "location": "navigation.crs"
+      }
+    ]
+  }
+}

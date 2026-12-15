@@ -7,9 +7,9 @@ compatibility report. Every linked case has a matching package under
 
 | Area | Cases | Covered behaviors and examples | Further work |
 | --- | ---: | --- | --- |
-| SCORM 1.2 | 43 | [Nested launch and query](../cases/scorm12-nested.json), [zero score](../cases/scorm12-zero.json), [prerequisite](../cases/scorm12-prerequisite.json), [duration](../cases/scorm12-duration.json), [multiple diagnostics](../cases/scorm12-sorted-errors.json) | Multiple language preferences, inherited base URLs |
-| SCORM 2004 | 59 | [Second edition](../cases/scorm2004-second.json), [third edition decimal](../cases/scorm2004-decimal.json), [fourth edition threshold](../cases/scorm2004-attributes.json), [attempt limits](../cases/scorm2004-attempts.json), [mixed delivery](../cases/scorm2004-mixed-delivery.json), [inactive randomization](../cases/scorm2004-random-never.json) | Rollup rule conditions |
-| AICC | 19 | [Filename selection](../cases/aicc-file-name.json), [quoted CSV](../cases/aicc-quoted.json), [precedence](../cases/aicc-expression.json), [grouping](../cases/aicc-grouped.json), [text operators](../cases/aicc-words.json) | Course defaults and AU overrides |
+| SCORM 1.2 | 47 | [Nested launch and query](../cases/scorm12-nested.json), [zero score](../cases/scorm12-zero.json), [prerequisite](../cases/scorm12-prerequisite.json), [duration](../cases/scorm12-duration.json), [multiple diagnostics](../cases/scorm12-sorted-errors.json) | Multiple language preferences, inherited base URLs |
+| SCORM 2004 | 64 | [Second edition](../cases/scorm2004-second.json), [third edition decimal](../cases/scorm2004-decimal.json), [fourth edition threshold](../cases/scorm2004-attributes.json), [attempt limits](../cases/scorm2004-attempts.json), [mixed delivery](../cases/scorm2004-mixed-delivery.json), [inactive randomization](../cases/scorm2004-random-never.json) | Rollup rule conditions |
+| AICC | 26 | [Filename selection](../cases/aicc-file-name.json), [quoted CSV](../cases/aicc-quoted.json), [precedence](../cases/aicc-expression.json), [grouping](../cases/aicc-grouped.json), [text operators](../cases/aicc-words.json) | Course defaults and AU overrides |
 | cmi5 | 16 | [AU order](../cases/cmi5-pair.json), [scoped context](../cases/cmi5-context.json), [score zero](../cases/cmi5-score-0.json), [score one](../cases/cmi5-score-1.json), [missing URL](../cases/cmi5-no-launch.json) | Blocks, launch methods and entitlement |
 | Tin Can | 13 | [Activity selection](../cases/tincan-first.json), [language fallback](../cases/tincan-languages.json), [Unicode](../cases/tincan-unicode.json), [query](../cases/tincan-query.json) | Caller language preference and rich extension values |
 | Unidentified inputs | 2 | [Unknown package](../cases/unknown.json), [malformed IMS](../cases/scorm-malformed.json) | Additional ambiguous manifests |
@@ -18,7 +18,13 @@ compatibility report. Every linked case has a matching package under
 
 All packages require complete serialized results in both forms, including
 [organization-level version metadata](../full/scorm12.jsonl)
-and [mixed validation issues](../full/scorm2004.jsonl).
+and [mixed validation issues](../full/scorm2004.jsonl). The full records
+distinguish [direct](../cases/scorm2004-global-map.json) and
+[nested](../cases/scorm2004-nested-global-map.json) objective mappings,
+preserve [weight precision](../cases/scorm2004-precise-weight.json), and
+retain [extra AICC columns](../cases/aicc-additional-columns.json).
+[Malformed optional tables](../cases/aicc-malformed-prerequisites.json)
+and [invalid times](../cases/scorm12-invalid-time.json) cover fatal outcomes.
 
 ## New in protocol 3
 
@@ -69,8 +75,8 @@ result or the corresponding fixture directory for its package contents.
 
 ## Cross-cutting behavior
 
-- Of 152 packages, 134 return metadata, 15 produce PARSE and 3 produce DETECTION.
-  Twenty metadata results include errors. Eight include warnings, four alongside errors.
+- Of 168 packages, 145 return metadata, 20 produce PARSE and 3 produce DETECTION.
+  Twenty-one metadata results include errors. Nine include warnings, four alongside errors.
 - [Repeated codes](../cases/scorm2004-two-bad-refs.json) and
   [separate severity arrays](../cases/scorm2004-mixed-diagnostics.json) exercise
   the [diagnostic catalog](diagnostics.md).

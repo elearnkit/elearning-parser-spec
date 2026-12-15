@@ -1,0 +1,9 @@
+{
+  "purpose": "Reject an unterminated CSV field in an optional prerequisite table",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": []
+  }
+}
