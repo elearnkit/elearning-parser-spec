@@ -126,6 +126,7 @@ navigation or launching a specific item.
 3. Resolve `adlcp:location` inside the package. When the referenced LOM exists,
    it takes precedence over inline course LOM. A missing optional file leaves
    inline metadata available. If neither exists, keep the normal defaults.
+   If external LOM parsing fails, follow the [bare ampersand repair rule](diagnostics.md).
    Incomplete XML in a present external file produces PARSE with empty diagnostic
    arrays in the supplied cases.
 4. At each sibling list, try direct item references in order before descending
@@ -208,9 +209,11 @@ and [grouped](../cases/aicc-grouped.json) expressions.
 
 For complete JSON, apply section defaults only from `[Course_Behavior]`.
 The selected AU supplies both the launch file and its `web_launch` parameters.
-For a mastery score, strip the trailing percent sign, divide values greater
-than one by 100 and retain values at or below one. The maximum point score
-does not participate. Extra CST columns retain their original header spelling.
+For compatibility, strip a trailing percent sign from an AICC mastery score
+before testing its numeric value. Divide values greater than one by 100 and
+retain values at or below one. In particular, both `1%` and `1` serialize as
+`1.0` in the normalized field. This rule records existing parser behavior.
+The maximum point score does not participate. Extra CST columns retain their original header spelling.
 A malformed optional prerequisite table produces a parse failure.
 
 ### cmi5
