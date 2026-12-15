@@ -1,0 +1,9 @@
+{
+  "purpose": "Check the invalid completion score in package behavior metadata",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": []
+  }
+}

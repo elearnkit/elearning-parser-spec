@@ -318,3 +318,14 @@ No runtime access to the specification is necessary.
   [nested units](../cases/cmi5-nested-blocks.json) and objective references.
 - Preserve [escaped Tin Can extension text](../cases/tincan-extension-escaped.json)
   and localized descriptions in the full activity record.
+
+### Launch fragments and completion scores
+
+In [AICC launch strings](../cases/aicc-launch-fragment.json), append the web
+launch parameters to the complete file name, including any fragment. Both the
+summary and the serialized manifest preserve that ordering.
+
+For the package behavior field `thresholdScoreForCompletion`, an empty value
+maps to null. Preserve the authored decimal scale and nonzero sign, including
+values outside the binary floating-point range. Zero has no negative sign.
+Invalid syntax or a scale outside the signed 32-bit range produces PARSE.

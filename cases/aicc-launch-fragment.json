@@ -1,0 +1,34 @@
+{
+  "purpose": "Preserve the authored fragment before appending web launch text in both responses",
+  "expected": {
+    "moduleType": "AICC",
+    "edition": "AICC",
+    "identifier": "nav",
+    "title": "Navigation",
+    "description": "Read a compass",
+    "launchUrl": "b.html#section?lang=fr",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": "3.0",
+    "manifestFile": "navigation.crs",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": true,
+    "durationSeconds": 0.0,
+    "details": {
+      "unitIds": [
+        "A1",
+        "A2"
+      ],
+      "prerequisites": [
+        {
+          "unitId": "A2",
+          "optional": [],
+          "postfix": [
+            "A1"
+          ]
+        }
+      ]
+    }
+  }
+}

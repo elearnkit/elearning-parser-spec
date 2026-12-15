@@ -2,8 +2,8 @@
 
 ## 0.6.0-draft.1
 
-- Add 102 original packages across all five formats, bringing the suite to 270
-  packages and 1,080 comparisons. Protocols 3 and 4 remain unchanged.
+- Add 109 original packages across all five formats, bringing the suite to 277
+  packages and 1,108 comparisons. Protocols 3 and 4 remain unchanged.
 - Expand XML bindings for SCORM component metadata and submanifests, sequencing,
   LOM package settings, extensions, cmi5 objectives and references.
 - Cover AICC completion overrides, web launch parameters and xAPI markers.
