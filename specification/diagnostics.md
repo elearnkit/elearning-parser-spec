@@ -42,6 +42,7 @@ code arrays are empty, return an empty `diagnostics` array even on failure.
 | `SCORM12_INVALID_DEFAULT_ORG`, `SCORM2004_INVALID_DEFAULT_ORG` | An unknown default organization leaves a usable first organization in these packages. Include its metadata. |
 | `SCORM12_MISSING_RESOURCE_REF`, `SCORM2004_MISSING_RESOURCE_REF` | Each unresolved later item contributes one error. Keep the earlier resolved launch. |
 | `DUPLICATE_IDENTIFIER` | Reusing the manifest ID as a resource ID reports one error while preserving the course. |
+| `AICC_MISSING_LAUNCH_URL` | The ROOT member has no launch filename. |
 | `AICC_MISSING_TITLE` | An empty CRS course title prevents returning metadata. |
 | `CMI5_MISSING_TITLE`, `CMI5_MISSING_LAUNCH_URL` | Missing course title or sole AU URL prevents returning metadata. |
 | `XAPI_MISSING_TITLE`, `XAPI_MISSING_LAUNCH_URL` | Require the first activity's own name and launch. Later activities cannot supply them. |
@@ -51,8 +52,11 @@ Return it alongside unrelated errors if both occur. The
 [mixed example](../cases/scorm12-mixed-diagnostics.json) preserves the first launch,
 a missing reference error and an orphan warning.
 
-Malformed cmi5 or Tin Can XML and a present but malformed external SCORM LOM file
-yield PARSE with empty arrays in these cases. A missing optional LOM file by itself
+Malformed cmi5 and Tin Can XML yield PARSE with empty arrays in these cases.
+For external SCORM LOM only, retry a failed XML parse once after escaping
+bare ampersands outside CDATA. Preserve existing entity references and the
+contents of CDATA sections. The [repair case](../cases/scorm12-lom-cdata.json)
+shows this exception. If parsing still fails, return PARSE with empty arrays. A missing optional LOM file by itself
 does not produce a diagnostic. Resource dependencies do not count as referring
 items when checking for orphaned resources.
 An unreadable IMS manifest yields DETECTION because the version cannot be identified.

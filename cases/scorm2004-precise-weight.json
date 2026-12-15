@@ -1,0 +1,29 @@
+{
+  "purpose": "Preserve the precision of a small exponent-form weight",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_4TH_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "lesson.html",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": "1",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "completionThresholds": {
+        "scale": {
+          "minProgressMeasure": 0.6,
+          "progressWeight": 1.234567890123456789E-8,
+          "completedByMeasure": true
+        }
+      },
+      "sequencingLevel": "NONE"
+    }
+  }
+}

@@ -478,6 +478,7 @@
     "errorCode": {
       "enum": [
         "AICC_MISSING_TITLE",
+        "AICC_MISSING_LAUNCH_URL",
         "CMI5_MISSING_LAUNCH_URL",
         "CMI5_MISSING_TITLE",
         "DUPLICATE_IDENTIFIER",

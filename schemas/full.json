@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "issue": {
+      "type": "object",
+      "required": [
+        "code",
+        "location",
+        "message",
+        "severity",
+        "suggestedFix"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING"
+          ]
+        },
+        "suggestedFix": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "allIssues",
+        "errors",
+        "valid",
+        "warnings"
+      ],
+      "properties": {
+        "allIssues": {
+          "$ref": "#/$defs/issues"
+        },
+        "errors": {
+          "$ref": "#/$defs/issues"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "warnings": {
+          "$ref": "#/$defs/issues"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "oneOf": [
+    {
+      "required": [
+        "error",
+        "validation"
+      ],
+      "properties": {
+        "error": {
+          "enum": [
+            "DETECTION",
+            "PARSE"
+          ]
+        },
+        "validation": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/validation"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "required": [
+        "metadata",
+        "valid",
+        "validation"
+      ],
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "required": [
+            "manifest",
+            "manifestFile",
+            "moduleEditionType",
+            "moduleType",
+            "sizeOnDisk",
+            "xapiEnabled"
+          ],
+          "properties": {
+            "manifest": {
+              "type": "object",
+              "minProperties": 1
+            },
+            "manifestFile": {
+              "type": "string"
+            },
+            "moduleType": {
+              "enum": [
+                "SCORM_12",
+                "SCORM_2004",
+                "AICC",
+                "CMI5",
+                "XAPI"
+              ]
+            },
+            "sizeOnDisk": {
+              "type": "integer"
+            },
+            "xapiEnabled": {
+              "type": "boolean"
+            },
+            "moduleEditionType": {
+              "type": "string"
+            }
+          },
+          "oneOf": [
+            {
+              "properties": {
+                "moduleType": {
+                  "const": "AICC"
+                },
+                "manifest": {
+                  "required": [
+                    "assignableUnits",
+                    "course",
+                    "courseStructures",
+                    "descriptors",
+                    "launchUrl",
+                    "objectivesRelationTable",
+                    "prerequisitesTable"
+                  ]
+                }
+              },
+              "required": [
+                "assignableUnitChildren",
+                "assignableUnitIds",
+                "assignableUnitNames",
+                "objectiveIds",
+                "objectiveMetadata",
+                "objectivesByAu",
+                "objectivesRelationCount",
+                "parsedPrerequisites",
+                "prerequisitesEdgeCount",
+                "prerequisitesGraph",
+                "requiresLevel2",
+                "requiresLevel3",
+                "requiresLevel4"
+              ],
+              "maxProperties": 19
+            },
+            {
+              "properties": {
+                "moduleType": {
+                  "const": "CMI5"
+                },
+                "manifest": {
+                  "required": [
+                    "assignableUnits",
+                    "blocks",
+                    "course",
+                    "objectives"
+                  ]
+                }
+              },
+              "required": [
+                "activityTypes",
+                "assignableUnitContextTemplates",
+                "assignableUnitIds",
+                "assignableUnitUrls",
+                "auDetails",
+                "blockIds",
+                "courseContextTemplate",
+                "entitlementKeys",
+                "launchMethods",
+                "launchParameters",
+                "masteryScores",
+                "moveOnCriteria",
+                "objectiveIds"
+              ],
+              "maxProperties": 19
+            },
+            {
+              "properties": {
+                "moduleType": {
+                  "const": "SCORM_12"
+                },
+                "manifest": {
+                  "required": [
+                    "identifier",
+                    "organizations",
+                    "resources"
+                  ]
+                }
+              },
+              "required": [
+                "customData",
+                "masteryScores",
+                "prerequisites"
+              ],
+              "maxProperties": 9
+            },
+            {
+              "properties": {
+                "moduleType": {
+                  "const": "SCORM_2004"
+                },
+                "manifest": {
+                  "required": [
+                    "globalObjectiveIds",
+                    "identifier",
+                    "metadata",
+                    "organizations",
+                    "resources",
+                    "scoids"
+                  ]
+                }
+              },
+              "required": [
+                "activityDeliveryControls",
+                "completionThresholds",
+                "controlModes",
+                "dataFromLms",
+                "deliveryControlOverrides",
+                "hasSequencing",
+                "hideLmsUi",
+                "sequencingIndicators",
+                "sequencingLevel",
+                "timeLimitActions"
+              ],
+              "maxProperties": 16
+            },
+            {
+              "properties": {
+                "moduleType": {
+                  "const": "XAPI"
+                },
+                "manifest": {
+                  "required": [
+                    "activities"
+                  ]
+                }
+              },
+              "required": [
+                "activityType",
+                "launchActivityId",
+                "launchActivityUrl",
+                "localizedDescriptions",
+                "localizedLaunches",
+                "localizedNames"
+              ],
+              "maxProperties": 12
+            }
+          ]
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "validation": {
+          "$ref": "#/$defs/validation"
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

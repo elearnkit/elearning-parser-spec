@@ -1,5 +1,14 @@
 # Parser specification history
 
+## 0.5.0-draft.1
+
+- Require the complete protocol 4 JSON record byte for byte in addition to
+  protocol 3 summary checks. Run 672 comparisons across 168 packages.
+- Cover SCORM 1.2 version metadata declared on an organization and preserve
+  validation for its dependency-only resource.
+- Cover decimal precision, invalid thresholds and time limits, AICC score normalization, extra columns, malformed optional tables, and CDATA in external metadata.
+- Include AICC objective and prerequisite tables and a SCORM 2004 global mapping.
+
 ## 0.4.0-draft.1
 
 - Introduce protocol 3. Every response now requires `diagnostics` with one

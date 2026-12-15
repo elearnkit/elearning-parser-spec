@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from decimal import Decimal
@@ -79,7 +80,71 @@ def corpus(root, response):
     return result
 
 
-def packages(root, cases, temp):
+def check_order(value, name):
+    if isinstance(value, dict):
+        if list(value) != sorted(value, key=lambda k: k.encode("utf-16-be")):
+            raise ValueError(f"{name}: noncanonical full response key order")
+        for item in value.values():
+            check_order(item, name)
+    elif isinstance(value, list):
+        for item in value:
+            check_order(item, name)
+
+
+def full_responses(root, cases):
+    records = {}
+    for path in (root / "full").glob("*.jsonl"):
+        with path.open("rb") as stream:
+            for line in stream:
+                if not line.startswith(b'["') or not line.endswith(b"]\n") or b"\r" in line:
+                    raise ValueError(f"{path.name}: expected one LF-terminated pair per line")
+                key, _, raw = line[1:-2].partition(b",")
+                name = decode(key.decode("utf-8"))
+                if not isinstance(name, str) or name.partition("-")[0] != path.stem:
+                    raise ValueError(f"{path.name}: invalid case name")
+                if name in records:
+                    raise ValueError(f"{name}: duplicate full record")
+                records[name] = raw
+    if records.keys() != cases.keys():
+        raise ValueError(f"Unmatched full responses: {records.keys() ^ cases.keys()}")
+    schema = validator("full")
+    for name, raw in records.items():
+        data = decode(raw.decode("utf-8"))
+        validate(schema, data, name)
+        check_order(data, name)
+        summary = cases[name]
+        if data.get("error") != summary.get("error"):
+            raise ValueError(f"{name}: inconsistent outcome")
+        if "metadata" in data:
+            metadata = data["metadata"]
+            if metadata["moduleEditionType"] != summary["edition"]:
+                raise ValueError(f"{name}: inconsistent edition")
+            for key in ("moduleType", "manifestFile", "xapiEnabled"):
+                if metadata[key] != summary[key]:
+                    raise ValueError(f"{name}: inconsistent {key}")
+            if data["valid"] != data["validation"]["valid"]:
+                raise ValueError(f"{name}: inconsistent validity")
+        validation = data["validation"]
+        if validation and validation["valid"] != (not validation["errors"]):
+            raise ValueError(f"{name}: validation flag disagrees with errors")
+        for key, severity in (("errors", "ERROR"), ("warnings", "WARNING")):
+            issues = validation[key] if validation else []
+            if validation and issues != [issue for issue in validation["allIssues"]
+                                         if issue["severity"] == severity]:
+                raise ValueError(f"{name}: inconsistent {key} in allIssues")
+            if sorted(issue["code"] for issue in issues) != summary[key]:
+                raise ValueError(f"{name}: inconsistent {key}")
+    return records
+
+
+def escape_path(base):
+    # Match pairs of backslashes first so literal escape-like filenames survive.
+    text = json.dumps(base, ensure_ascii=False)[1:-1]
+    return re.sub(r"\\\\|\\u00[0-9a-f]{2}", lambda m: m[0][:2] + m[0][2:].upper(),
+                  text).encode("utf-8")
+
+
+def packages(root, cases, temp, full):
     for name, expected in cases.items():
         folder = root / "fixtures" / name
         archive = temp / f"{name}.zip"
@@ -88,7 +153,14 @@ def packages(root, cases, temp):
                 if path.is_file():
                     output.write(path, path.relative_to(folder))
         for kind, path in (("directory", folder), ("zip", archive)):
-            yield f"{name}/{kind}", {"path": str(path.resolve()), "protocol": 3}, expected
+            # The two SCORM 1.2 fatal messages include the local package root.
+            # Substitute only in the expectation. Never rewrite the response.
+            base = str(folder.resolve()) if kind == "directory" else ""
+            escaped = escape_path(base)
+            wire = full[name].replace(b"{{PACKAGE_ROOT}}", escaped)
+            for protocol, value in ((3, expected), (4, wire)):
+                yield (f"{name}/{kind}/v{protocol}",
+                       {"path": str(path.resolve()), "protocol": protocol}, value)
 
 
 def difference(expected, actual, path="$"):
@@ -112,15 +184,25 @@ def difference(expected, actual, path="$"):
 
 
 def compare(batch, stdout, response):
-    lines = stdout.removesuffix("\n").split("\n") if stdout else []
+    if not stdout.endswith(b"\n"):
+        raise ValueError(f"Expected {len(batch)} responses terminated by LF")
+    lines = stdout[:-1].split(b"\n")
     if len(lines) != len(batch):
         raise ValueError(f"Expected {len(batch)} responses, received {len(lines)}")
     failures = []
     for (label, _, expected), line in zip(batch, lines):
         try:
-            actual = decode(line)
-            validate(response, actual, "response")
-            mismatch = difference(expected, actual)
+            if isinstance(expected, bytes):
+                if line == expected:
+                    continue
+                offset = next((i for i, (a, b) in enumerate(zip(line, expected)) if a != b),
+                              min(len(line), len(expected)))
+                detail = difference(decode(expected), decode(line.decode("utf-8")))
+                mismatch = f"byte {offset}: {detail or 'different JSON encoding'}"
+            else:
+                actual = decode(line.decode("utf-8"))
+                validate(response, actual, "response")
+                mismatch = difference(expected, actual)
             if mismatch:
                 failures.append(f"{label} {mismatch}")
         except ValueError as exc:
@@ -140,17 +222,18 @@ def main():
         parser.error("choose --check or supply an adapter command after --")
     request, response = validator("request"), validator("response")
     cases = corpus(ROOT, response)
+    full = full_responses(ROOT, cases)
     version = (ROOT / "VERSION").read_text("utf-8").strip()
     print(f"elearning-parser-spec {version}: {len(cases)} cases validated", flush=True)
     if args.check:
         return 0
     with TemporaryDirectory() as temp:
-        batch = list(packages(ROOT, cases, Path(temp)))
+        batch = list(packages(ROOT, cases, Path(temp), full))
         for label, data, _ in batch:
             validate(request, data, label)
         payload = "".join(json.dumps(data) + "\n" for _, data, _ in batch)
-        process = subprocess.run(command, input=payload, stdout=subprocess.PIPE,
-                                 encoding="utf-8", timeout=120, check=True)
+        process = subprocess.run(command, input=payload.encode("utf-8"), stdout=subprocess.PIPE,
+                                 timeout=120, check=True)
         failures = compare(batch, process.stdout, response)
     report = matrix(batch, failures, version, os.getenv("PARSER_NAME", "local"),
                     os.getenv("PARSER_REVISION", "working tree"))

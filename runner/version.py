@@ -38,5 +38,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     previous = git("show", f"{args.base}:VERSION") if args.base else None
     changed = bool(args.base and git("diff", "--name-only", args.base, "HEAD", "--",
-                                     "cases", "fixtures", "schemas", "specification", "runner/run.py"))
+                                     "bindings", "cases", "full", "fixtures", "schemas", "specification", "runner/run.py"))
     check((ROOT / "VERSION").read_text().strip(), previous, changed, args.tag)

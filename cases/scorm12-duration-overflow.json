@@ -1,0 +1,9 @@
+{
+  "purpose": "Reject a time beyond the supported duration range",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": []
+  }
+}

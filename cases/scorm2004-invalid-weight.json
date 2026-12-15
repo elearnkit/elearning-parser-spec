@@ -1,0 +1,9 @@
+{
+  "purpose": "Reject progress weights outside the unit interval",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": []
+  }
+}
