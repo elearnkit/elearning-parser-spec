@@ -76,9 +76,19 @@ spellings. In SCORM 2004, the sequencing children `primaryObjective`, `objective
 `mapInfo` and `minNormalizedMeasure` require exact case in their respective
 objective models. LOM `string` is distinct from `String` for title fallback.
 
-Detect SCORM using the first exactly spelled `schemaversion` declaration.
-If only a case variant is present, the ADL CP v1p2 and v1p3 namespaces identify
-SCORM 2004. Otherwise the fallback for these case variants is SCORM 1.2.
+In the SCORM spelling cases, use the first exactly spelled `schemaversion`
+declaration for detection. If only a case variant is present, consult the
+manifest's `xmlns:adlcp` declaration. The following URIs distinguish the
+versions.
+
+| ADL CP namespace URI | Module type |
+| --- | --- |
+| `http://www.adlnet.org/xsd/adlcp_v1p2` | SCORM_2004 |
+| `http://www.adlnet.org/xsd/adlcp_v1p3` | [SCORM_2004](../cases/scorm2004-capital-schemaversion.json) |
+| `http://www.adlnet.org/xsd/adlcp_rootv1p2` | [SCORM_12](../cases/scorm12-capital-schemaversion.json) |
+
+In these cases, an absent ADL CP namespace defaults to SCORM_12.
+
 For SCORM 2004 the last case-insensitively bound version determines the edition.
 If the first exact declaration selects SCORM 2004 and the
 last declares 1.2, retain module type SCORM_2004 and report the generic edition
