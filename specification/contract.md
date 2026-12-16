@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.6.0-draft.3 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.6.0-draft.4 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -72,7 +72,27 @@ metadata. For example, [Organization followed by organization](../cases/scorm12-
 binds differently from [the reverse order](../cases/scorm12-mixed-organization-after.json).
 The same selected children determine resource references and diagnostics.
 Tin Can activities accumulate across
-spellings. LOM `string` is distinct from `String` for title fallback.
+spellings. In SCORM 2004, the sequencing children `primaryObjective`, `objective`,
+`mapInfo` and `minNormalizedMeasure` require exact case in their respective
+objective models. LOM `string` is distinct from `String` for title fallback.
+
+In the SCORM spelling cases, use the first exactly spelled `schemaversion`
+declaration for detection. If only a case variant is present, consult the
+manifest's `xmlns:adlcp` declaration. The following URIs distinguish the
+versions.
+
+| ADL CP namespace URI | Module type |
+| --- | --- |
+| `http://www.adlnet.org/xsd/adlcp_v1p2` | SCORM_2004 |
+| `http://www.adlnet.org/xsd/adlcp_v1p3` | [SCORM_2004](../cases/scorm2004-capital-schemaversion.json) |
+| `http://www.adlnet.org/xsd/adlcp_rootv1p2` | [SCORM_12](../cases/scorm12-capital-schemaversion.json) |
+
+In these cases, an absent ADL CP namespace defaults to SCORM_12.
+
+For SCORM 2004 the last case-insensitively bound version determines the edition.
+If the first exact declaration selects SCORM 2004 and the
+last declares 1.2, retain module type SCORM_2004 and report the generic edition
+SCORM_2004, as in [the conflicting declarations case](../cases/scorm2004-mixed-schemaversion-after.json).
 
 ## Protocol 3 summary
 
