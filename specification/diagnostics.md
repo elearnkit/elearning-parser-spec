@@ -48,7 +48,11 @@ code arrays are empty, return an empty `diagnostics` array even on failure.
 | `XAPI_MISSING_TITLE`, `XAPI_MISSING_LAUNCH_URL` | Require the first activity's own name and launch. Later activities cannot supply them. |
 
 The warning `ORPHANED_RESOURCE` denotes a declared resource with no referring item.
-Return it alongside unrelated errors if both occur. The
+Return it alongside unrelated errors when resource validation runs. In SCORM 1.2,
+a missing required title or launch URL stops parsing before that validation.
+Return only the first required-field error (title before launch URL), even
+when other resources are unreferenced. See the
+[missing launch example](../cases/scorm12-mixed-resource-after.json). The
 [mixed example](../cases/scorm12-mixed-diagnostics.json) preserves the first launch,
 a missing reference error and an orphan warning.
 
