@@ -1,5 +1,11 @@
 # Parser specification history
 
+## 0.6.0-draft.6
+
+- Add an unreferenced UTF-16 XML asset to a synthetic SCORM 1.2 course.
+- Check SCORM 2004 limits with and without a time component in a calendar period.
+  The suite now checks 381 packages and 1,524 responses.
+
 ## 0.6.0-draft.5
 
 - Add 15 cmi5 and 15 Tin Can cases covering element spelling and sibling order.
