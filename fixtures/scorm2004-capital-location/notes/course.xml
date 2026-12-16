@@ -1,7 +1,0 @@
-<lom xmlns="http://ltsc.ieee.org/xsd/LOM">
-  <general>
-    <title><string language="en">Chart basics</string></title>
-    <description><string language="en">Learn north &amp; south.</string></description>
-  </general>
-  <technical><duration><duration>PT2M5.25S</duration></duration></technical>
-</lom>
