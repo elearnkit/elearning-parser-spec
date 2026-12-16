@@ -161,9 +161,9 @@ navigation or launching a specific item.
 Use the manifest ID. Traverse the selected organization as described above to the
 launchable resource, decode XML entities in its href and preserve the query string.
 Key mastery scores by item ID on the original percentage scale. Return an empty
-prerequisites map when absent. Once the selected organization has a title
-and a course launch resolves,
-an unreferenced resource adds `ORPHANED_RESOURCE` without replacing the selected launch.
+prerequisites map when absent. Once both the course title (including a
+course LOM fallback) and launch resolve, an unreferenced resource adds
+`ORPHANED_RESOURCE` without replacing the selected launch.
 
 - Keep both 0 and 100 in `masteryScores`. A missing score has no entry.
 - Preserve the decoded text of `adlcp:prerequisites` as a string per item.
