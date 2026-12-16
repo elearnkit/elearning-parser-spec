@@ -1,0 +1,10 @@
+<tincan xmlns="http://projecttincan.com/tincan.xsd">
+  <activities>
+    <activity id="https://example.org/west" type="http://adlnet.gov/expapi/activities/course">
+      <name>West</name>
+      <name lang="es">Oeste</name>
+      <name lang="es">El oeste</name>
+      <Launch>west.html</Launch>
+    </activity>
+  </activities>
+</tincan>

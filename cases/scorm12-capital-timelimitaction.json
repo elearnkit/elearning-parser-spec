@@ -1,0 +1,34 @@
+{
+  "purpose": "Change the first letter of timelimitaction in scorm12-organization-version while retaining all namespaces",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "island",
+    "title": "Island paths",
+    "description": null,
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [
+      "ORPHANED_RESOURCE"
+    ],
+    "diagnostics": [
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      }
+    ],
+    "version": "1.2",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "masteryScores": {},
+      "prerequisites": {},
+      "timeLimitActions": {
+        "chapter": "continue,no message"
+      }
+    }
+  }
+}

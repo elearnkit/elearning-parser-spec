@@ -1,0 +1,31 @@
+{
+  "purpose": "Put an alternate spelling of dependency before the standard element",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_2ND_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "start.html",
+    "errors": [],
+    "warnings": [
+      "ORPHANED_RESOURCE"
+    ],
+    "diagnostics": [
+      {
+        "code": "ORPHANED_RESOURCE",
+        "severity": "WARNING",
+        "location": "imsmanifest.xml"
+      }
+    ],
+    "version": "1",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "NONE"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "purpose": "Change the first letter of string in scorm12-fallback-lom while retaining all namespaces",
+  "expected": {
+    "error": "PARSE",
+    "errors": [
+      "SCORM12_MISSING_TITLE"
+    ],
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "SCORM12_MISSING_TITLE",
+        "severity": "ERROR",
+        "location": "imsmanifest.xml"
+      }
+    ]
+  }
+}

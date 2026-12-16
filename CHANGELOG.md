@@ -1,5 +1,13 @@
 # Parser specification history
 
+## 0.6.0-draft.3
+
+- Add 101 XML case-matching examples across both SCORM editions, cmi5 and Tin Can.
+  The suite now checks 378 packages and 1,512 responses. No existing response changed.
+- Define parent-specific spellings and the order of mixed-case siblings. Generate
+  portable lookup tables with `python3 bindings/elements.py LANGUAGE`.
+- Allow the unqualified SCORM_2004 edition for conflicting schema-version fields.
+
 ## 0.6.0-draft.2
 
 - Add compact XML binding data for Rust using `python3 bindings/generate.py rust`.

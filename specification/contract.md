@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.6.0-draft.2 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.6.0-draft.3 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -57,6 +57,32 @@ path or the empty string for ZIP input. The runner expands the expectation befor
 comparison and never modifies adapter output. The organization-level version
 [example](../full/scorm12.jsonl) also preserves the warning
 for a resource referenced only through a dependency.
+
+## XML element spelling
+
+Keep XML well-formedness checks case-sensitive. After namespace handling,
+match the parent-specific local names in [the element table](../bindings/elements.json)
+without regard to ASCII case. The empty parent represents the document root.
+Preserve foreign cmi5 namespaces and the spelling of extension data. Do not
+lowercase text, identifiers, or arbitrary element names.
+
+For repeated children matched to the same property, a change of spelling starts a
+new group. Retain the last group, in document order, for both summary and full
+metadata. For example, [Organization followed by organization](../cases/scorm12-mixed-organization-before.json)
+binds differently from [the reverse order](../cases/scorm12-mixed-organization-after.json).
+The same selected children determine resource references and diagnostics.
+[Tin Can activities](../cases/tincan-mixed-activity-before.json) accumulate across
+spellings. In SCORM 2004, the sequencing children `primaryObjective`, `objective`,
+`mapInfo` and `minNormalizedMeasure` require exact case in their respective
+objective models. LOM `string` is distinct from `String` for title fallback.
+
+Detect SCORM using the first exactly spelled `schemaversion` declaration.
+If only a case variant is present, the ADL CP v1p2 and v1p3 namespaces identify
+SCORM 2004. Otherwise the fallback for these case variants is SCORM 1.2.
+For SCORM 2004 the last case-insensitively bound version determines the edition.
+If the first exact declaration selects SCORM 2004 and the
+last declares 1.2, retain module type SCORM_2004 and report the generic edition
+SCORM_2004, as in [the conflicting declarations case](../cases/scorm2004-mixed-schemaversion-after.json).
 
 ## Protocol 3 summary
 
