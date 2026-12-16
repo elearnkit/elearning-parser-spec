@@ -319,8 +319,8 @@ requires no network access.
 
 ## Open areas
 
-Parser options, arbitrary nesting, remote storage, exhaustive validation rules and
-runtime sequencing remain open. Package byte size is excluded until a common rule
+Additional parser options, arbitrary nesting, cloud-specific adapters, exhaustive validation rules and
+runtime sequencing remain open. The [API profile](capabilities.md) covers explicit provider sizes. Default package byte size is excluded until a common rule
 defines the files to count independently of compression and optional storage metadata.
 See the [feature inventory](coverage.md) for specific gaps and examples.
 

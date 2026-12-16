@@ -1,5 +1,12 @@
 # Parser specification history
 
+## 0.6.0-draft.7
+
+- Add independent checks for detection, metadata-only output and validation.
+- Exercise caller-provided storage, registry dispatch, cache reuse and invalidation,
+  provider failures, XML byte limits and optional SCORM package sizes.
+- Keep all 381 existing fixtures, protocol 4 expectations and path checks unchanged.
+
 ## 0.6.0-draft.6
 
 - Add an unreferenced UTF-16 XML asset to a synthetic SCORM 1.2 course.
