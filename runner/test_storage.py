@@ -8,7 +8,7 @@ class StorageTest(unittest.TestCase):
         paths = ["imsmanifest.xml", "notes/course.xml"]
         request = ["root", dict.fromkeys(paths + ["unrelated.xml"], []), None]
         for wire, reads in [("{}", paths + ["unrelated.xml"]), ("{}", paths[:1]),
-                            ("{}", paths * 2), ("{} ", paths), ("{}", ["missing"])]:
+                            ("{} ", paths), ("{}", ["missing"])]:
             with self.subTest(reads=reads, wire=wire), self.assertRaises(ValueError):
                 check("scorm12-external-lom", request, b"{}", [wire, reads])
 
@@ -30,3 +30,12 @@ class StorageTest(unittest.TestCase):
         request = ["root", {"imsmanifest.xml": []}, None, {"registry": True}]
         with self.assertRaises(ValueError):
             check("registry-scorm12-external-lom", request, b"{}", ["{}", ["imsmanifest.xml"]])
+
+    def test_uncached_reopens_and_interrupted_reads(self):
+        paths = ["imsmanifest.xml", "notes/course.xml"]
+        request = ["root", dict.fromkeys(paths, []), None, {}]
+        for name in ("registry-scorm12-external-lom", "configured-size", "scorm12-external-lom"):
+            check(name, request, b"{}", ["{}", [paths[0], *paths]])
+        check("bounded-retry", request, b"{}", ["{}", [paths[0]] * 2])
+        with self.assertRaises(ValueError):
+            check("bounded-retry", request, b"{}", ["{}", [paths[0]]])

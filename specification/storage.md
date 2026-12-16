@@ -45,8 +45,10 @@ They select the public API used by the test.
 
 - With `registry`, run a fresh default registry over the recording provider.
   Return its complete JSON output and record all opens, including detection.
+  Without caching, detection and parsing may open the same required file again.
 - With `cache`, wrap the provider in a fresh bounded cache. Parse twice, require
-  identical results and no new provider reads on the second pass. Report every
+  identical results. Completed bodies that still fit in the cache must not be
+  reopened. Reads interrupted by a byte limit must be retried. Report every
   underlying open across both passes. Include fatal package responses.
 - With both `cache` and `clear`, invalidate the cache after the second pass,
   then parse again. The manifest and external LOM must each be opened twice

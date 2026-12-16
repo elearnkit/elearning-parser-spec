@@ -33,8 +33,12 @@ def requests():
                 raise ValueError("Expected an unknown default package size")
             yield "configured-size", [BASE, files, None, options], sized
             small = {"maxManifestSize": limit - 1}
-            yield "manifest-limit", [BASE, files, None, small], b'{"error":"PARSE","validation":null}'
-    yield "storage-error", [BASE, {"imsmanifest.xml": []}, "imsmanifest.xml", {}], None
+            rejected = b'{"error":"PARSE","validation":null}'
+            yield "manifest-limit", [BASE, files, None, small], rejected
+            retry = {"cache": True, "maxManifestSize": 0}
+            yield "bounded-retry", [BASE, files, None, retry], rejected
+    for mode in ({}, {"registry": True}, {"cache": True}):
+        yield "storage-error", [BASE, {"imsmanifest.xml": []}, "imsmanifest.xml", mode], None
 
 
 def check(name, request, expected, result):
@@ -52,10 +56,12 @@ def check(name, request, expected, result):
         raise ValueError(f"{name}: invalidation did not reload metadata")
     if name == "manifest-limit" and reads != ["imsmanifest.xml"]:
         raise ValueError(f"{name}: additional reads after limit exceeded")
-    once = {"configured-size", "scorm12-external-lom", "registry-scorm12-external-lom",
-            "cache-scorm12-external-lom"}
-    if name in once and sorted(reads) != ["imsmanifest.xml", "notes/course.xml"]:
-        raise ValueError(f"{name}: expected manifest and external LOM once, got {reads}")
+    if name == "bounded-retry" and reads != ["imsmanifest.xml", "imsmanifest.xml"]:
+        raise ValueError(f"{name}: both incomplete reads should reach the provider")
+    external = {"configured-size", "scorm12-external-lom", "registry-scorm12-external-lom",
+                "cache-scorm12-external-lom"}
+    if name in external and set(reads) != {"imsmanifest.xml", "notes/course.xml"}:
+        raise ValueError(f"{name}: expected manifest and external LOM, got {reads}")
     if expected is None:
         if wire is not None or reads != [request[2]]:
             raise ValueError(f"{name}: expected a propagated I/O failure")
