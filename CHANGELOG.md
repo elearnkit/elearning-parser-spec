@@ -1,5 +1,10 @@
 # Parser specification history
 
+## 0.6.0-draft.3
+
+- Add 28 SCORM 1.2 cases, parent-specific element tables and a generator for Rust, Python and TypeScript.
+  The suite now checks 305 packages and 1,220 responses. Existing responses are unchanged.
+
 ## 0.6.0-draft.2
 
 - Add compact XML binding data for Rust using `python3 bindings/generate.py rust`.

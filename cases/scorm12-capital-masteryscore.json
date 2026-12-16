@@ -1,0 +1,25 @@
+{
+  "purpose": "Change the first letter of masteryscore in scorm12-version-absent while retaining all namespaces",
+  "expected": {
+    "moduleType": "SCORM_12",
+    "edition": "SCORM_12",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "units/map.html?view=grid&page=1",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": null,
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "masteryScores": {
+        "scale": 80.0
+      },
+      "prerequisites": {}
+    }
+  }
+}

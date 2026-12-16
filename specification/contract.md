@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.6.0-draft.2 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.6.0-draft.3 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -57,6 +57,22 @@ path or the empty string for ZIP input. The runner expands the expectation befor
 comparison and never modifies adapter output. The organization-level version
 [example](../full/scorm12.jsonl) also preserves the warning
 for a resource referenced only through a dependency.
+
+## XML element spelling
+
+Keep XML well-formedness checks case-sensitive. After namespace handling,
+match the parent-specific local names in [the element table](../bindings/elements.json)
+without regard to ASCII case. The empty parent represents the document root.
+Preserve foreign cmi5 namespaces and the spelling of extension data. Do not
+lowercase text, identifiers, or arbitrary element names.
+
+For repeated children matched to the same property, a change of spelling starts a
+new group. Retain the last group, in document order, for both summary and full
+metadata. For example, [Organization followed by organization](../cases/scorm12-mixed-organization-before.json)
+binds differently from [the reverse order](../cases/scorm12-mixed-organization-after.json).
+The same selected children determine resource references and diagnostics.
+Tin Can activities accumulate across
+spellings. LOM `string` is distinct from `String` for title fallback.
 
 ## Protocol 3 summary
 
@@ -145,8 +161,9 @@ navigation or launching a specific item.
 Use the manifest ID. Traverse the selected organization as described above to the
 launchable resource, decode XML entities in its href and preserve the query string.
 Key mastery scores by item ID on the original percentage scale. Return an empty
-prerequisites map when absent. An unreferenced resource adds `ORPHANED_RESOURCE`
-without replacing the selected launch.
+prerequisites map when absent. Once both the course title (including a
+course LOM fallback) and launch resolve, an unreferenced resource adds
+`ORPHANED_RESOURCE` without replacing the selected launch.
 
 - Keep both 0 and 100 in `masteryScores`. A missing score has no entry.
 - Preserve the decoded text of `adlcp:prerequisites` as a string per item.

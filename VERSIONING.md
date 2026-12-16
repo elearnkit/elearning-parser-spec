@@ -36,7 +36,7 @@ when the adapter protocol stays compatible.
 ## Reading the report
 
 The generic runner reports passed/total comparisons for each family at the tested
-implementation revision. Each package contributes two comparisons. Negative cases
+implementation revision. Each package contributes four comparisons from draft 0.5 onward, and two on older drafts. Negative cases
 count toward the family of their input. Unidentified inputs are grouped under Detection.
 Mixed packages count toward the selected family. JSON reports record failures by case
 and form. A missing report or failed process cannot establish compatibility.
