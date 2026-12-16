@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.6.0-draft.3 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.6.0-draft.4 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -72,7 +72,17 @@ metadata. For example, [Organization followed by organization](../cases/scorm12-
 binds differently from [the reverse order](../cases/scorm12-mixed-organization-after.json).
 The same selected children determine resource references and diagnostics.
 Tin Can activities accumulate across
-spellings. LOM `string` is distinct from `String` for title fallback.
+spellings. In SCORM 2004, the sequencing children `primaryObjective`, `objective`,
+`mapInfo` and `minNormalizedMeasure` require exact case in their respective
+objective models. LOM `string` is distinct from `String` for title fallback.
+
+Detect SCORM using the first exactly spelled `schemaversion` declaration.
+If only a case variant is present, the ADL CP v1p2 and v1p3 namespaces identify
+SCORM 2004. Otherwise the fallback for these case variants is SCORM 1.2.
+For SCORM 2004 the last case-insensitively bound version determines the edition.
+If the first exact declaration selects SCORM 2004 and the
+last declares 1.2, retain module type SCORM_2004 and report the generic edition
+SCORM_2004, as in [the conflicting declarations case](../cases/scorm2004-mixed-schemaversion-after.json).
 
 ## Protocol 3 summary
 

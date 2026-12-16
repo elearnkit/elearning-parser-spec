@@ -1,5 +1,10 @@
 # Parser specification history
 
+## 0.6.0-draft.4
+
+- Add 43 SCORM 2004 cases and support the generic edition when schema versions conflict.
+  The suite now checks 348 packages and 1,392 responses. Existing responses are unchanged.
+
 ## 0.6.0-draft.3
 
 - Add 28 SCORM 1.2 cases, parent-specific element tables and a generator for Rust, Python and TypeScript.
