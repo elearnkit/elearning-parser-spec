@@ -1,0 +1,34 @@
+{
+  "purpose": "Put an alternate spelling of langstring after the standard element",
+  "expected": {
+    "moduleType": "CMI5",
+    "edition": "CMI5",
+    "identifier": "https://example.org/navigation",
+    "title": "Extra",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": null,
+    "manifestFile": "cmi5.xml",
+    "xapiEnabled": true,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "unitIds": [
+        "https://example.org/navigation/north",
+        "https://example.org/navigation/east"
+      ],
+      "moveOn": {
+        "https://example.org/navigation/east": "COMPLETED",
+        "https://example.org/navigation/north": "PASSED"
+      },
+      "masteryScores": {
+        "https://example.org/navigation/north": 0.8
+      },
+      "courseContextTemplate": null,
+      "unitContextTemplates": {}
+    }
+  }
+}

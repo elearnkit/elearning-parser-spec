@@ -1,0 +1,34 @@
+{
+  "purpose": "Put an alternate spelling of description before the standard element",
+  "expected": {
+    "moduleType": "XAPI",
+    "edition": "XAPI",
+    "identifier": "https://example.org/first",
+    "title": "North",
+    "description": "Find north.",
+    "launchUrl": "north.html",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": null,
+    "manifestFile": "tincan.xml",
+    "xapiEnabled": true,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "activityIds": [
+        "https://example.org/first",
+        "https://example.org/second"
+      ],
+      "localizedNames": {
+        "en-US": "North",
+        "fr": "Le nord"
+      },
+      "activityType": "http://adlnet.gov/expapi/activities/course",
+      "extensions": {
+        "https://example.org/level": "basic",
+        "https://example.org/topic": "Maps & compasses"
+      }
+    }
+  }
+}
