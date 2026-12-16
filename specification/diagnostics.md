@@ -37,8 +37,8 @@ code arrays are empty, return an empty `diagnostics` array even on failure.
 
 | Error codes | Trigger and result |
 | --- | --- |
-| `SCORM12_MISSING_TITLE`, `SCORM2004_MISSING_TITLE` | Missing organization title prevents returning course metadata. |
-| `SCORM12_MISSING_LAUNCH_URL`, `SCORM2004_MISSING_LAUNCH_URL` | Fail if the only launch cannot resolve. Report an error on a second referenced SCO lacking an href and retain the first launch. |
+| `SCORM12_MISSING_TITLE`, `SCORM2004_MISSING_TITLE` | Fail when neither the selected organization nor course LOM supplies a title. |
+| `SCORM12_MISSING_LAUNCH_URL`, `SCORM2004_MISSING_LAUNCH_URL` | Fail if no course launch resolves. When a launch resolves, retain it and report any referenced SCO lacking an href. |
 | `SCORM12_INVALID_DEFAULT_ORG`, `SCORM2004_INVALID_DEFAULT_ORG` | An unknown default organization leaves a usable first organization in these packages. Include its metadata. |
 | `SCORM12_MISSING_RESOURCE_REF`, `SCORM2004_MISSING_RESOURCE_REF` | Each unresolved later item contributes one error. Keep the earlier resolved launch. |
 | `DUPLICATE_IDENTIFIER` | Reusing the manifest ID as a resource ID reports one error while preserving the course. |
@@ -48,7 +48,24 @@ code arrays are empty, return an empty `diagnostics` array even on failure.
 | `XAPI_MISSING_TITLE`, `XAPI_MISSING_LAUNCH_URL` | Require the first activity's own name and launch. Later activities cannot supply them. |
 
 The warning `ORPHANED_RESOURCE` denotes a declared resource with no referring item.
-Return it alongside unrelated errors if both occur. The
+Return it alongside unrelated errors when resource validation runs.
+
+SCORM 1.2 first resolves the course title. Prefer the selected organization's
+title and fall back to the [course LOM title](../cases/scorm12-fallback-lom.json).
+If neither supplies a title, stop with only `SCORM12_MISSING_TITLE`.
+Otherwise, follow the selected organization's item references in traversal
+order, including nested items.
+Use the first referenced resource with a nonempty href as the course launch.
+
+- If no course launch resolves, stop before resource validation. Return only
+  `SCORM12_MISSING_LAUNCH_URL`, as in the
+  [missing launch example](../cases/scorm12-mixed-resource-after.json).
+- If another item supplies the course launch, a referenced SCO without an
+  href still produces `SCORM12_MISSING_LAUNCH_URL`. Keep the metadata and
+  continue resource validation, including any orphan warnings. See the
+  [later launch example](../cases/scorm12-later-href.json).
+
+The
 [mixed example](../cases/scorm12-mixed-diagnostics.json) preserves the first launch,
 a missing reference error and an orphan warning.
 
