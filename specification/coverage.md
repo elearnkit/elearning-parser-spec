@@ -1,14 +1,14 @@
 # Feature inventory
 
 Coverage here means that the contract includes an executable example. The counts
-describe the corpus in 0.6.0-draft.5. Results for any library belong in a separate
+describe the corpus in 0.6.0-draft.6. Results for any library belong in a separate
 compatibility report. Every linked case has a matching package under
 [fixtures](../fixtures) and runs in directory and ZIP form.
 
 | Area | Cases | Covered behaviors and examples | Further work |
 | --- | ---: | --- | --- |
-| SCORM 1.2 | 109 | [Nested launch and query](../cases/scorm12-nested.json), [zero score](../cases/scorm12-zero.json), [prerequisite](../cases/scorm12-prerequisite.json), [duration](../cases/scorm12-duration.json), [multiple diagnostics](../cases/scorm12-sorted-errors.json) | Multiple language preferences, inherited base URLs |
-| SCORM 2004 | 159 | [Second edition](../cases/scorm2004-second.json), [third edition decimal](../cases/scorm2004-decimal.json), [fourth edition threshold](../cases/scorm2004-attributes.json), [attempt limits](../cases/scorm2004-attempts.json), [mixed delivery](../cases/scorm2004-mixed-delivery.json), [inactive randomization](../cases/scorm2004-random-never.json), [rollup conditions](../cases/scorm2004-rollup-count.json), [tiny negative scores](../cases/scorm2004-lom-score-tiny.json) | Combined rollup and delivery overrides |
+| SCORM 1.2 | 110 | [Nested launch and query](../cases/scorm12-nested.json), [zero score](../cases/scorm12-zero.json), [prerequisite](../cases/scorm12-prerequisite.json), [duration](../cases/scorm12-duration.json), [multiple diagnostics](../cases/scorm12-sorted-errors.json) | Multiple language preferences, inherited base URLs |
+| SCORM 2004 | 161 | [Second edition](../cases/scorm2004-second.json), [third edition decimal](../cases/scorm2004-decimal.json), [fourth edition threshold](../cases/scorm2004-attributes.json), [attempt limits](../cases/scorm2004-attempts.json), [mixed delivery](../cases/scorm2004-mixed-delivery.json), [inactive randomization](../cases/scorm2004-random-never.json), [rollup conditions](../cases/scorm2004-rollup-count.json), [tiny negative scores](../cases/scorm2004-lom-score-tiny.json) | Combined rollup and delivery overrides |
 | AICC | 36 | [Filename selection](../cases/aicc-file-name.json), [quoted CSV](../cases/aicc-quoted.json), [precedence](../cases/aicc-expression.json), [grouping](../cases/aicc-grouped.json), [text operators](../cases/aicc-words.json) | Course defaults and AU overrides |
 | cmi5 | 39 | [AU order](../cases/cmi5-pair.json), [scoped context](../cases/cmi5-context.json), [score zero](../cases/cmi5-score-0.json), [score one](../cases/cmi5-score-1.json), [missing URL](../cases/cmi5-no-launch.json), [blocks](../cases/cmi5-nested-blocks.json), [launch methods](../cases/cmi5-window.json), [entitlement](../cases/cmi5-pair-entitlement.json) | Conflicting block and AU settings |
 | Tin Can | 33 | [Activity selection](../cases/tincan-first.json), [language fallback](../cases/tincan-languages.json), [Unicode](../cases/tincan-unicode.json), [query](../cases/tincan-query.json), [Unicode extensions](../cases/tincan-extension-unicode.json), [multiline extensions](../cases/tincan-extension-multiline.json) | Caller language preference |
@@ -75,8 +75,8 @@ result or the corresponding fixture directory for its package contents.
 
 ## Cross-cutting behavior
 
-- Of 378 packages, 349 return metadata, 26 produce PARSE and 3 produce DETECTION.
-  23 metadata results include errors. 102 include warnings, 6 alongside errors.
+- Of 381 packages, 352 return metadata, 26 produce PARSE and 3 produce DETECTION.
+  23 metadata results include errors. 103 include warnings, 6 alongside errors.
 - [Repeated codes](../cases/scorm2004-two-bad-refs.json) and
   [separate severity arrays](../cases/scorm2004-mixed-diagnostics.json) exercise
   the [diagnostic catalog](diagnostics.md).

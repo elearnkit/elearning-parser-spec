@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.6.0-draft.5 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.6.0-draft.6 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -8,6 +8,11 @@ Every case requires two responses for both its directory and its ZIP.
 Protocol 3 checks the portable summary, including convenience values such as
 the launch URL. Protocol 4 checks the complete serialized parse and validation
 result. A failure of either response fails conformance.
+
+A parser must ignore unreferenced XML assets when decoding course metadata.
+The [unrelated XML case](../cases/scorm12-unrelated-xml.json) includes a
+UTF-16 document outside the manifest and its references. It must return
+the same result as the [original course](../cases/scorm12-linked-asset.json).
 
 ## Adapter protocol
 
@@ -302,7 +307,11 @@ requires no network access.
   with an unresolved launch reference yields PARSE.
 - Keep a zero SCORM 1.2 mastery score. For a prerequisite on the second item,
   map its ID to the prerequisite expression and keep the first item's launch.
-- A zero SCORM 2004 duration limit by itself keeps the sequencing level at NONE.
+- For SCORM 2004 attempt duration limits, use the time component of an ISO
+  period. In the [combined case](../cases/scorm2004-calendar-duration.json),
+  `P1Y2M3DT4M5.25S` contributes 245.25 seconds and sets the level to FULL.
+  A [date-only period](../cases/scorm2004-day-duration.json) contributes zero
+  seconds and by itself keeps the sequencing level at NONE.
 - AICC textual OR, AND and NOT have the same precedence as their symbolic forms.
 - For the cmi5 contextTemplate extension, preserve course and unit objects separately.
   The unit map uses the AU ID. This extension is specific to the eLearnKit contract.
