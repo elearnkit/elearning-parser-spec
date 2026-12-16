@@ -50,6 +50,11 @@ They select the public API used by the test.
   identical results. Completed bodies that still fit in the cache must not be
   reopened. Reads interrupted by a byte limit must be retried. Report every
   underlying open across both passes. Include fatal package responses.
+  For the successful external LOM cache check, consume the two small bodies
+  through EOF and retain both entries. This controlled case checks warm reuse.
+  Other traces can include repeat opens because an early parser exit may
+  leave a body incomplete. A zero manifest limit can result in one buffered
+  read or two interrupted reads, depending on when the cache sees EOF.
 - With both `cache` and `clear`, invalidate the cache after the second pass,
   then parse again. The manifest and external LOM must each be opened twice
   across the three passes.

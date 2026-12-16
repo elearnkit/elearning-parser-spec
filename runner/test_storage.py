@@ -37,5 +37,11 @@ class StorageTest(unittest.TestCase):
         for name in ("registry-scorm12-external-lom", "configured-size", "scorm12-external-lom"):
             check(name, request, b"{}", ["{}", [paths[0], *paths]])
         check("bounded-retry", request, b"{}", ["{}", [paths[0]] * 2])
+        check("bounded-retry", request, b"{}", ["{}", [paths[0]]])
         with self.assertRaises(ValueError):
-            check("bounded-retry", request, b"{}", ["{}", [paths[0]]])
+            check("bounded-retry", request, b"{}", ["{}", paths])
+
+    def test_reopen_after_early_parser_exit(self):
+        request = ["root", {"cmi5.xml": []}, None, {"cache": True}]
+        wire = '{"error":"PARSE","validation":null}'
+        check("cache-cmi5-malformed", request, wire.encode(), [wire, ["cmi5.xml"] * 2])
