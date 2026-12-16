@@ -28,6 +28,9 @@ Protocol 3 retains the summary checks. Each result includes structured diagnosti
 and source filename. Adapters supporting earlier drafts should retain protocol 2
 and path-only response shapes for those requests.
 
+The [file access profile](specification/storage.md) and [API profile](specification/capabilities.md)
+test caller-provided storage and independent parser operations separately.
+
 ## Compatibility
 
 See the [version policy](VERSIONING.md) and [change history](CHANGELOG.md).
