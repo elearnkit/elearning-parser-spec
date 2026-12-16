@@ -1,5 +1,10 @@
 # Parser specification history
 
+## 0.6.0-draft.5
+
+- Add 15 cmi5 and 15 Tin Can cases covering element spelling and sibling order.
+  The suite now checks 378 packages and 1,512 responses. Existing responses are unchanged.
+
 ## 0.6.0-draft.4
 
 - Add 43 SCORM 2004 cases and support the generic edition when schema versions conflict.

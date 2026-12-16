@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.6.0-draft.4 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.6.0-draft.5 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -71,7 +71,7 @@ new group. Retain the last group, in document order, for both summary and full
 metadata. For example, [Organization followed by organization](../cases/scorm12-mixed-organization-before.json)
 binds differently from [the reverse order](../cases/scorm12-mixed-organization-after.json).
 The same selected children determine resource references and diagnostics.
-Tin Can activities accumulate across
+[Tin Can activities](../cases/tincan-mixed-activity-before.json) accumulate across
 spellings. In SCORM 2004, the sequencing children `primaryObjective`, `objective`,
 `mapInfo` and `minNormalizedMeasure` require exact case in their respective
 objective models. LOM `string` is distinct from `String` for title fallback.

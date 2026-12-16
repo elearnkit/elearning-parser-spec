@@ -1,0 +1,22 @@
+<tincan xmlns="http://projecttincan.com/tincan.xsd" xmlns:elk="https://elearnkit.dev/ns/tincan">
+  <activities>
+    <activity id="https://example.org/first" type="http://adlnet.gov/expapi/activities/course">
+      <name lang="en-US">North</name>
+      <name lang="fr">Le nord</name>
+      <description lang="en-US">Find north.</description>
+      <Launch lang="en-US">Extra</Launch>
+      <launch lang="en-US">north.html</launch>
+      <elk:extensions>
+        <elk:extension key="https://example.org/level">basic</elk:extension>
+        <elk:extension key="https://example.org/topic">Maps &amp; compasses</elk:extension>
+      </elk:extensions>
+    </activity>
+    <activity id="https://example.org/second" type="http://adlnet.gov/expapi/activities/course">
+      <name lang="en-US">East</name>
+      <launch lang="en-US">east.html</launch>
+      <elk:extensions>
+        <elk:extension key="https://example.org/level">advanced</elk:extension>
+      </elk:extensions>
+    </activity>
+  </activities>
+</tincan>
