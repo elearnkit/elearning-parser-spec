@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.6.0-draft.6 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.6.0-draft.8 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
