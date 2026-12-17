@@ -14,7 +14,7 @@ Run `python3 runner/capabilities.py <adapter> [args...]`. Each UTF-8 JSON line
 maps package-relative names to decoded text. Return one LF-terminated array
 containing the detected type (or null), metadata JSON string and validation
 JSON string. Call each public operation individually. The runner checks detection
-only when the Java output identifies a type. For both other operations it checks
+only when the expected protocol 4 response identifies a type. For both other operations it checks
 every record, retaining the original numeric spelling and field order.
 
 ## Options
@@ -29,7 +29,7 @@ For a SCORM package with `calculateModuleSize` enabled and a provider that knows
 its total uncompressed size, return that byte count in `sizeOnDisk`. Retain -1
 for unknown sizes or disabled calculation. Never fetch media to estimate the
 size. The [storage runner](storage.md) checks both options using a recording
-provider. These are draft requirements beyond the default Java fixture outputs.
+provider. These checks cover option settings beyond the defaults in the shared fixtures.
 
 ## Detector and parser registration
 
@@ -48,4 +48,4 @@ custom type names are outside the canonical protocol 4 type set.
 
 Native tests cover registration, priority, stable ties, replacement, removal,
 failure and isolation. The storage runner checks default registry dispatch for
-every record whose Java response contains metadata.
+every record whose expected protocol 4 response contains metadata.

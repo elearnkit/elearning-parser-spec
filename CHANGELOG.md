@@ -1,5 +1,11 @@
 # Parser specification history
 
+## 0.6.0-draft.8
+
+- Describe the independent API checks in terms of the shared protocol 4 responses.
+- Update the draft labels in the contract and coverage inventory. The fixtures,
+  expected bytes, protocol and required behavior are unchanged.
+
 ## 0.6.0-draft.7
 
 - Add independent checks for detection, metadata-only output and validation.
