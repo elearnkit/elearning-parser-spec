@@ -22,7 +22,11 @@
             "type": "object",
             "required": ["mapInfoList"],
             "properties": {
-              "mapInfoList": {"type": "array", "minItems": 1}
+              "mapInfoList": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "object"}
+              }
             }
           }
         }

@@ -46,6 +46,30 @@ class FourthEditionTest(unittest.TestCase):
                 rules["authoredObjectiveMeasureWeight"] = " 0.50000 "
             self.assertEqual(expected, self.records[prefix + case])
 
+    def test_schemas_reject_values_that_are_not_models(self):
+        case = "scorm2004-intake-maps-digits"
+        for entry in (None, False, 42, "x", []):
+            record = copy.deepcopy(self.records[case])
+            org = record["metadata"]["manifest"]["organizations"]["organizationList"][0]
+            seq = org["items"][0]["sequencing"]
+            seq["adlObjectives"]["objectiveList"][0]["mapInfoList"] = [entry]
+            with self.assertRaises(ValueError):
+                run.validate(run.validator("full"), record, "map")
+            with self.assertRaises(ValueError):
+                run.validate(run.validator("objective-groups"), seq, "map")
+        record = copy.deepcopy(self.records["scorm2004-lexical-decimal"])
+        org = record["metadata"]["manifest"]["organizations"]["organizationList"][0]
+        org["items"][0]["sequencing"]["rollupRules"] = False
+        with self.assertRaises(ValueError):
+            run.validate(run.validator("full"), record, "rollup")
+
+    def test_earlier_editions_omit_source_fields(self):
+        for case, record in self.records.items():
+            metadata = record.get("metadata") or {}
+            if metadata.get("moduleEditionType") != "SCORM_2004_4TH_EDITION":
+                text = json.dumps(record)
+                self.assertNotRegex(text, r'"(authored|effective)[A-Z]', case)
+
     def test_pairs_differ_only_in_the_intended_source_attribute(self):
         folder = run.ROOT / "fixtures"
 

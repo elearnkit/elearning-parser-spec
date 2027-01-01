@@ -69,6 +69,7 @@
       "additionalProperties": false
     },
     "map": {
+      "type": "object",
       "required": [
         "authoredReadSharedData",
         "effectiveReadSharedData",
@@ -97,6 +98,7 @@
       }
     },
     "conditions": {
+      "type": "object",
       "required": [
         "authoredConditionCombination",
         "effectiveConditionCombination"
@@ -116,6 +118,10 @@
           ]
         },
         "ruleConditionList": {
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "$ref": "#/$defs/condition"
           }
@@ -123,6 +129,7 @@
       }
     },
     "rollupConditions": {
+      "type": "object",
       "required": [
         "authoredConditionCombination",
         "effectiveConditionCombination"
@@ -144,6 +151,7 @@
       }
     },
     "limits": {
+      "type": "object",
       "required": [
         "authoredActivityAbsoluteDurationLimit",
         "authoredActivityExperiencedDurationLimit",
@@ -178,35 +186,83 @@
       }
     },
     "sequence": {
+      "type": "object",
       "properties": {
         "limitConditions": {
-          "$ref": "#/$defs/limits"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/limits"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "sequencingRules": {
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "preConditionRules": {
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
+                "type": "object",
                 "properties": {
                   "ruleConditions": {
-                    "$ref": "#/$defs/conditions"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/conditions"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 }
               }
             },
             "exitConditionRules": {
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
+                "type": "object",
                 "properties": {
                   "ruleConditions": {
-                    "$ref": "#/$defs/conditions"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/conditions"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 }
               }
             },
             "postConditionRules": {
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
+                "type": "object",
                 "properties": {
                   "ruleConditions": {
-                    "$ref": "#/$defs/conditions"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/conditions"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 }
               }
@@ -214,9 +270,18 @@
           }
         },
         "rollupRules": {
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "rollupRuleList": {
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
+                "type": "object",
                 "properties": {
                   "authoredMinimumPercent": {
                     "type": [
@@ -225,7 +290,14 @@
                     ]
                   },
                   "rollupConditions": {
-                    "$ref": "#/$defs/rollupConditions"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/rollupConditions"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -245,11 +317,26 @@
           ]
         },
         "objectives": {
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "primaryObjective": {
-              "$ref": "#/$defs/objective"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/objective"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "objectiveList": {
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
                 "$ref": "#/$defs/objective"
               }
@@ -257,11 +344,24 @@
           }
         },
         "adlObjectives": {
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "objectiveList": {
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
+                "type": "object",
                 "properties": {
                   "mapInfoList": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
                     "items": {
                       "$ref": "#/$defs/adlMap"
                     }
@@ -274,10 +374,19 @@
       }
     },
     "activity": {
+      "type": "object",
       "properties": {
         "data": {
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "mapList": {
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
                 "$ref": "#/$defs/map"
               }
@@ -285,23 +394,50 @@
           }
         },
         "sequencing": {
-          "$ref": "#/$defs/sequence"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sequence"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "items": {
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "$ref": "#/$defs/activity"
           }
         },
         "completionThreshold": {
-          "$ref": "#/$defs/threshold"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/threshold"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
     "fourthManifest": {
+      "type": "object",
       "properties": {
         "organizations": {
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "organizationList": {
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
                 "$ref": "#/$defs/activity"
               }
@@ -309,8 +445,16 @@
           }
         },
         "sequencingCollection": {
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "sequencingList": {
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
                 "$ref": "#/$defs/sequence"
               }
@@ -318,6 +462,10 @@
           }
         },
         "subManifests": {
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "$ref": "#/$defs/fourthManifest"
           }
@@ -325,6 +473,7 @@
       }
     },
     "threshold": {
+      "type": "object",
       "required": [
         "authoredText",
         "authoredCompletedByMeasure",
@@ -359,6 +508,7 @@
       }
     },
     "condition": {
+      "type": "object",
       "required": [
         "authoredMeasureThreshold"
       ],
@@ -372,6 +522,7 @@
       }
     },
     "objective": {
+      "type": "object",
       "required": [
         "authoredMinNormalizedMeasure"
       ],
@@ -383,6 +534,10 @@
           ]
         },
         "mapInfo": {
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "$ref": "#/$defs/mapping"
           }
@@ -390,6 +545,7 @@
       }
     },
     "mapping": {
+      "type": "object",
       "required": [
         "authoredTargetObjectiveID",
         "readSatisfiedStatus",
@@ -419,6 +575,7 @@
       }
     },
     "adlMap": {
+      "type": "object",
       "required": [
         "authoredTargetObjectiveID",
         "readCompletionStatus",

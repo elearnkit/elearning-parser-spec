@@ -482,7 +482,10 @@ nested manifest objects. Each model maps a JSON property to an array containing
 the XML source name, value type and default. A source of `#` reads element text.
 Match field source names against XML local names without regard to ASCII case
 after identifying the namespace and model. For example, the XML element
-`masteryscore` maps to `masteryScore`. SCORM 2004 component metadata has only
+`masteryscore` maps to `masteryScore`. A sequencing object can contain two
+elements named `objectives`. Bind the one in an ADL sequencing namespace
+(`http://www.adlnet.org/xsd/adlseq_*`) to adlObjectives and the IMS one to
+objectives. Its table source `adlObjectives` names the element after this step. SCORM 2004 component metadata has only
 `location` and `lom`. Schema and version belong to the manifest metadata model.
 A leading `*` on a type collects repeated elements in document order. Other
 types select nested models or conversions for scalars, durations, localized

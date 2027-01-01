@@ -9,6 +9,9 @@
 - Add seven SCORM 2004 packages across three editions for 477 packages and
   1,908 checks. Keep the draft 10 wire format, all 470 prior answers and
   the draft 9 and 8 projections unchanged.
+- Describe how the two sequencing `objectives` elements bind by namespace.
+  Require objects and arrays at the fourth-edition model positions in both
+  schemas. Parser output is unchanged.
 
 ## 0.6.0-draft.10
 
