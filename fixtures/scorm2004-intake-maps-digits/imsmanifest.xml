@@ -1,0 +1,26 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+    xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata><schema>ADL SCORM</schema><schemaversion>2004 4th Edition</schemaversion></metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="scale" identifierref="res">
+        <title>Scale</title>
+        <imsss:sequencing>
+          <imsss:objectives>
+            <imsss:primaryObjective objectiveID="p"><imsss:mapInfo targetObjectiveID="urn:test:x" readSatisfiedStatus="0" readNormalizedMeasure="1" writeSatisfiedStatus="1" writeNormalizedMeasure="0"/></imsss:primaryObjective>
+            <imsss:objective objectiveID="q"></imsss:objective>
+          </imsss:objectives>
+          <adlseq:objectives>
+            <adlseq:objective objectiveID="p"><adlseq:mapInfo targetObjectiveID="urn:test:x" readCompletionStatus="0" readProgressMeasure="1" readRawScore="0" readMinScore="1" readMaxScore="0" writeCompletionStatus="1" writeProgressMeasure="0" writeRawScore="1" writeMinScore="0" writeMaxScore="1"/></adlseq:objective>
+          </adlseq:objectives>
+        </imsss:sequencing>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res" type="webcontent" adlcp:scormType="sco" href="lesson.html"/>
+  </resources>
+</manifest>

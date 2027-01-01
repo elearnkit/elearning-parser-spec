@@ -1,0 +1,67 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+    xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata><schema>ADL SCORM</schema><schemaversion>2004 4th Edition</schemaversion></metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="scale" identifierref="res">
+        <title>Scale</title>
+        <imsss:sequencing IDRef="shared">
+          <imsss:sequencingRules/>
+        </imsss:sequencing>
+      </item>
+      <item identifier="sibling" identifierref="res">
+        <title>Second</title>
+        <imsss:sequencing IDRef="shared"/>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res" type="webcontent" adlcp:scormType="sco" href="lesson.html"/>
+  </resources>
+  <imsss:sequencingCollection>
+    <imsss:sequencing ID="shared">
+          <imsss:controlMode flow="true"/>
+          <imsss:sequencingRules>
+            <imsss:preConditionRule>
+              <imsss:ruleConditions>
+                <imsss:ruleCondition condition="objectiveMeasureGreaterThan" measureThreshold="-0.12345"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="skip"/>
+            </imsss:preConditionRule>
+            <imsss:exitConditionRule>
+              <imsss:ruleConditions>
+                <imsss:ruleCondition condition="objectiveMeasureGreaterThan" measureThreshold="-0.12345"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="exit"/>
+            </imsss:exitConditionRule>
+            <imsss:postConditionRule>
+              <imsss:ruleConditions>
+                <imsss:ruleCondition condition="objectiveMeasureGreaterThan" measureThreshold="-0.12345"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="continue"/>
+            </imsss:postConditionRule>
+          </imsss:sequencingRules>
+          <imsss:limitConditions attemptLimit="2"/>
+          <imsss:auxiliaryResources><imsss:auxiliaryResource auxiliaryResourceID="urn:test:aux" purpose="help"/></imsss:auxiliaryResources>
+          <imsss:rollupRules objectiveMeasureWeight="0.50000000000000001">
+            <imsss:rollupRule childActivitySet="atLeastPercent" minimumPercent="0.50000000000000001">
+              <imsss:rollupConditions><imsss:rollupCondition condition="completed"/></imsss:rollupConditions>
+              <imsss:rollupAction action="completed"/>
+            </imsss:rollupRule>
+          </imsss:rollupRules>
+          <imsss:objectives>
+            <imsss:primaryObjective objectiveID="p" satisfiedByMeasure="true">
+              <imsss:minNormalizedMeasure>-0.6000</imsss:minNormalizedMeasure>
+            <imsss:mapInfo targetObjectiveID="urn:test:x"/></imsss:primaryObjective>
+          </imsss:objectives>
+          <imsss:randomizationControls selectCount="2"/>
+          <imsss:deliveryControls tracked="false"/>
+          <adlseq:constrainedChoiceConsiderations constrainChoice="true"/>
+          <adlseq:rollupConsiderations measureSatisfactionIfActive="false"/>
+          <adlseq:objectives><adlseq:objective objectiveID="p"><adlseq:mapInfo targetObjectiveID="urn:test:x"/></adlseq:objective></adlseq:objectives>
+    </imsss:sequencing>
+  </imsss:sequencingCollection>
+</manifest>

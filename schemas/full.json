@@ -67,6 +67,409 @@
         }
       },
       "additionalProperties": false
+    },
+    "map": {
+      "required": [
+        "authoredReadSharedData",
+        "effectiveReadSharedData",
+        "authoredWriteSharedData",
+        "effectiveWriteSharedData"
+      ],
+      "properties": {
+        "authoredReadSharedData": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "effectiveReadSharedData": {
+          "type": "boolean"
+        },
+        "authoredWriteSharedData": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "effectiveWriteSharedData": {
+          "type": "boolean"
+        }
+      }
+    },
+    "conditions": {
+      "required": [
+        "authoredConditionCombination",
+        "effectiveConditionCombination"
+      ],
+      "properties": {
+        "authoredConditionCombination": {
+          "enum": [
+            "all",
+            "any",
+            null
+          ]
+        },
+        "effectiveConditionCombination": {
+          "enum": [
+            "all",
+            "any"
+          ]
+        },
+        "ruleConditionList": {
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      }
+    },
+    "rollupConditions": {
+      "required": [
+        "authoredConditionCombination",
+        "effectiveConditionCombination"
+      ],
+      "properties": {
+        "authoredConditionCombination": {
+          "enum": [
+            "all",
+            "any",
+            null
+          ]
+        },
+        "effectiveConditionCombination": {
+          "enum": [
+            "all",
+            "any"
+          ]
+        }
+      }
+    },
+    "limits": {
+      "required": [
+        "authoredActivityAbsoluteDurationLimit",
+        "authoredActivityExperiencedDurationLimit",
+        "authoredAttemptAbsoluteDurationLimit",
+        "authoredAttemptExperiencedDurationLimit"
+      ],
+      "properties": {
+        "authoredActivityAbsoluteDurationLimit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authoredActivityExperiencedDurationLimit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authoredAttemptAbsoluteDurationLimit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authoredAttemptExperiencedDurationLimit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "sequence": {
+      "properties": {
+        "limitConditions": {
+          "$ref": "#/$defs/limits"
+        },
+        "sequencingRules": {
+          "properties": {
+            "preConditionRules": {
+              "items": {
+                "properties": {
+                  "ruleConditions": {
+                    "$ref": "#/$defs/conditions"
+                  }
+                }
+              }
+            },
+            "exitConditionRules": {
+              "items": {
+                "properties": {
+                  "ruleConditions": {
+                    "$ref": "#/$defs/conditions"
+                  }
+                }
+              }
+            },
+            "postConditionRules": {
+              "items": {
+                "properties": {
+                  "ruleConditions": {
+                    "$ref": "#/$defs/conditions"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "rollupRules": {
+          "properties": {
+            "rollupRuleList": {
+              "items": {
+                "properties": {
+                  "authoredMinimumPercent": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "rollupConditions": {
+                    "$ref": "#/$defs/rollupConditions"
+                  }
+                },
+                "required": [
+                  "authoredMinimumPercent"
+                ]
+              }
+            },
+            "authoredObjectiveMeasureWeight": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "authoredObjectiveMeasureWeight"
+          ]
+        },
+        "objectives": {
+          "properties": {
+            "primaryObjective": {
+              "$ref": "#/$defs/objective"
+            },
+            "objectiveList": {
+              "items": {
+                "$ref": "#/$defs/objective"
+              }
+            }
+          }
+        },
+        "adlObjectives": {
+          "properties": {
+            "objectiveList": {
+              "items": {
+                "properties": {
+                  "mapInfoList": {
+                    "items": {
+                      "$ref": "#/$defs/adlMap"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "activity": {
+      "properties": {
+        "data": {
+          "properties": {
+            "mapList": {
+              "items": {
+                "$ref": "#/$defs/map"
+              }
+            }
+          }
+        },
+        "sequencing": {
+          "$ref": "#/$defs/sequence"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/activity"
+          }
+        },
+        "completionThreshold": {
+          "$ref": "#/$defs/threshold"
+        }
+      }
+    },
+    "fourthManifest": {
+      "properties": {
+        "organizations": {
+          "properties": {
+            "organizationList": {
+              "items": {
+                "$ref": "#/$defs/activity"
+              }
+            }
+          }
+        },
+        "sequencingCollection": {
+          "properties": {
+            "sequencingList": {
+              "items": {
+                "$ref": "#/$defs/sequence"
+              }
+            }
+          }
+        },
+        "subManifests": {
+          "items": {
+            "$ref": "#/$defs/fourthManifest"
+          }
+        }
+      }
+    },
+    "threshold": {
+      "required": [
+        "authoredText",
+        "authoredCompletedByMeasure",
+        "authoredMinProgressMeasure",
+        "authoredProgressWeight"
+      ],
+      "properties": {
+        "authoredText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authoredCompletedByMeasure": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "authoredMinProgressMeasure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authoredProgressWeight": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "condition": {
+      "required": [
+        "authoredMeasureThreshold"
+      ],
+      "properties": {
+        "authoredMeasureThreshold": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "objective": {
+      "required": [
+        "authoredMinNormalizedMeasure"
+      ],
+      "properties": {
+        "authoredMinNormalizedMeasure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mapInfo": {
+          "items": {
+            "$ref": "#/$defs/mapping"
+          }
+        }
+      }
+    },
+    "mapping": {
+      "required": [
+        "authoredTargetObjectiveID",
+        "readSatisfiedStatus",
+        "readNormalizedMeasure",
+        "writeSatisfiedStatus",
+        "writeNormalizedMeasure"
+      ],
+      "properties": {
+        "authoredTargetObjectiveID": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "readSatisfiedStatus": {
+          "type": "boolean"
+        },
+        "readNormalizedMeasure": {
+          "type": "boolean"
+        },
+        "writeSatisfiedStatus": {
+          "type": "boolean"
+        },
+        "writeNormalizedMeasure": {
+          "type": "boolean"
+        }
+      }
+    },
+    "adlMap": {
+      "required": [
+        "authoredTargetObjectiveID",
+        "readCompletionStatus",
+        "readProgressMeasure",
+        "readRawScore",
+        "readMinScore",
+        "readMaxScore",
+        "writeCompletionStatus",
+        "writeProgressMeasure",
+        "writeRawScore",
+        "writeMinScore",
+        "writeMaxScore"
+      ],
+      "properties": {
+        "authoredTargetObjectiveID": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "readCompletionStatus": {
+          "type": "boolean"
+        },
+        "readProgressMeasure": {
+          "type": "boolean"
+        },
+        "readRawScore": {
+          "type": "boolean"
+        },
+        "readMinScore": {
+          "type": "boolean"
+        },
+        "readMaxScore": {
+          "type": "boolean"
+        },
+        "writeCompletionStatus": {
+          "type": "boolean"
+        },
+        "writeProgressMeasure": {
+          "type": "boolean"
+        },
+        "writeRawScore": {
+          "type": "boolean"
+        },
+        "writeMinScore": {
+          "type": "boolean"
+        },
+        "writeMaxScore": {
+          "type": "boolean"
+        }
+      }
     }
   },
   "type": "object",
@@ -254,7 +657,21 @@
                 "sequencingLevel",
                 "timeLimitActions"
               ],
-              "maxProperties": 16
+              "maxProperties": 16,
+              "if": {
+                "properties": {
+                  "moduleEditionType": {
+                    "const": "SCORM_2004_4TH_EDITION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "manifest": {
+                    "$ref": "#/$defs/fourthManifest"
+                  }
+                }
+              }
             },
             {
               "properties": {

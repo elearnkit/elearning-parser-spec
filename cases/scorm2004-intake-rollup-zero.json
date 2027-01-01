@@ -1,0 +1,28 @@
+{
+  "purpose": "Keep rollup source decimal 0.0000",
+  "expected": {
+    "moduleType": "SCORM_2004",
+    "edition": "SCORM_2004_4TH_EDITION",
+    "identifier": "map",
+    "title": "Reading maps",
+    "description": null,
+    "launchUrl": "lesson.html",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": [],
+    "version": "1",
+    "manifestFile": "imsmanifest.xml",
+    "xapiEnabled": false,
+    "multipleLaunchableUnits": false,
+    "durationSeconds": 0.0,
+    "details": {
+      "completionThresholds": {},
+      "sequencingLevel": "FULL",
+      "rollupActions": {
+        "scale": [
+          "completed"
+        ]
+      }
+    }
+  }
+}

@@ -41,6 +41,15 @@ def validator(name):
 def validate(schema, data, label):
     error = next(schema.iter_errors(data), None)
     if error:
+        # oneOf wraps missing nested properties in a generic envelope failure.
+        # Prefer the exact field diagnostic for incomplete fourth-edition records.
+        pending = [error]
+        while pending:
+            cause = pending.pop()
+            if cause.validator == "required" and cause.message.startswith(("'authored", "'effective")):
+                error = cause
+                break
+            pending.extend(cause.context)
         raise ValueError(f"{label} {error.json_path}: {error.message}")
 
 

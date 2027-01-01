@@ -1,0 +1,39 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+    xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata><schema>ADL SCORM</schema><schemaversion>2004 4th Edition</schemaversion></metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="scale" identifierref="res">
+        <title>Scale</title>
+        <imsss:sequencing>
+          <imsss:sequencingRules>
+            <imsss:preConditionRule>
+              <imsss:ruleConditions>
+                <imsss:ruleCondition condition="objectiveMeasureGreaterThan" measureThreshold="1.0000000000000001"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="skip"/>
+            </imsss:preConditionRule>
+            <imsss:exitConditionRule>
+              <imsss:ruleConditions>
+                <imsss:ruleCondition condition="objectiveMeasureGreaterThan" measureThreshold="1.0000000000000001"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="exit"/>
+            </imsss:exitConditionRule>
+            <imsss:postConditionRule>
+              <imsss:ruleConditions>
+                <imsss:ruleCondition condition="objectiveMeasureGreaterThan" measureThreshold="1.0000000000000001"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="continue"/>
+            </imsss:postConditionRule>
+          </imsss:sequencingRules>
+        </imsss:sequencing>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res" type="webcontent" adlcp:scormType="sco" href="lesson.html"/>
+  </resources>
+</manifest>

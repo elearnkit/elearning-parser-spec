@@ -1,0 +1,93 @@
+<manifest identifier="map" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+    xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+    xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata><schema>ADL SCORM</schema><schemaversion>2004 4th Edition</schemaversion></metadata>
+  <organizations default="org">
+    <organization identifier="org">
+      <title>Reading maps</title>
+      <item identifier="scale" identifierref="res">
+        <title>Scale</title>
+
+        <adlcp:data><adlcp:map targetID="urn:demo:notes" writeSharedData="false"/></adlcp:data>
+        <imsss:sequencing IDRef="shared">
+          <imsss:sequencingRules>
+            <imsss:preConditionRule>
+              <imsss:ruleConditions conditionCombination="any">
+                <imsss:ruleCondition condition="always"/>
+                <imsss:ruleCondition condition="always" operator="not"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="skip"/>
+            </imsss:preConditionRule>
+            <imsss:exitConditionRule>
+              <imsss:ruleConditions conditionCombination="any">
+                <imsss:ruleCondition condition="always"/>
+                <imsss:ruleCondition condition="always" operator="not"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="exit"/>
+            </imsss:exitConditionRule>
+            <imsss:postConditionRule>
+              <imsss:ruleConditions conditionCombination="any">
+                <imsss:ruleCondition condition="always"/>
+                <imsss:ruleCondition condition="always" operator="not"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="continue"/>
+            </imsss:postConditionRule>
+          </imsss:sequencingRules>
+          <imsss:limitConditions attemptAbsoluteDurationLimit="PT0S" activityAbsoluteDurationLimit="P1Y" activityExperiencedDurationLimit="P2D" attemptExperiencedDurationLimit="PT1.20S"/>
+        </imsss:sequencing>
+      </item>
+      <item identifier="other0" identifierref="res"><title>Scale</title>
+        <adlcp:data><adlcp:map targetID="urn:demo:other0" writeSharedData="0" readSharedData="1"/></adlcp:data>
+        <imsss:sequencing IDRef="shared"/>
+      </item>
+      <item identifier="other1" identifierref="res"><title>Scale</title>
+        <adlcp:data><adlcp:map targetID="urn:demo:other1" writeSharedData="1" readSharedData="0"/></adlcp:data>
+      </item>
+      <item identifier="other2" identifierref="res"><title>Scale</title>
+        <adlcp:data><adlcp:map targetID="urn:demo:other2" readSharedData="false"/></adlcp:data>
+      </item>
+      <item identifier="other3" identifierref="res"><title>Scale</title>
+      </item>
+      <imsss:sequencing>
+        <imsss:rollupRules><imsss:rollupRule>
+          <imsss:rollupConditions>
+            <imsss:rollupCondition condition="completed"/>
+            <imsss:rollupCondition condition="completed" operator="not"/>
+          </imsss:rollupConditions>
+          <imsss:rollupAction action="completed"/>
+        </imsss:rollupRule></imsss:rollupRules>
+      </imsss:sequencing>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res" type="webcontent" adlcp:scormType="sco" href="lesson.html"/>
+  </resources>
+  <imsss:sequencingCollection>
+    <imsss:sequencing ID="shared">
+          <imsss:sequencingRules>
+            <imsss:preConditionRule>
+              <imsss:ruleConditions>
+                <imsss:ruleCondition condition="always"/>
+                <imsss:ruleCondition condition="always" operator="not"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="skip"/>
+            </imsss:preConditionRule>
+            <imsss:exitConditionRule>
+              <imsss:ruleConditions>
+                <imsss:ruleCondition condition="always"/>
+                <imsss:ruleCondition condition="always" operator="not"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="exit"/>
+            </imsss:exitConditionRule>
+            <imsss:postConditionRule>
+              <imsss:ruleConditions>
+                <imsss:ruleCondition condition="always"/>
+                <imsss:ruleCondition condition="always" operator="not"/>
+              </imsss:ruleConditions>
+              <imsss:ruleAction action="continue"/>
+            </imsss:postConditionRule>
+          </imsss:sequencingRules>
+          <imsss:limitConditions attemptAbsoluteDurationLimit="P1M"/>
+    </imsss:sequencing>
+  </imsss:sequencingCollection>
+</manifest>

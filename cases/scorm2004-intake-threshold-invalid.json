@@ -1,0 +1,9 @@
+{
+  "purpose": "Distinguish completion threshold invalid",
+  "expected": {
+    "error": "PARSE",
+    "errors": [],
+    "warnings": [],
+    "diagnostics": []
+  }
+}

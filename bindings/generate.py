@@ -10,7 +10,7 @@ SPECIAL = {"decimal", "bool", "int", "float", "duration", "text", "context", "th
 def render(models, language):
     for model, fields in models.items():
         for key, (_, kind, _) in fields.items():
-            if kind.removeprefix("*") not in SPECIAL | models.keys():
+            if kind.removeprefix("fourth:").removeprefix("*") not in SPECIAL | models.keys():
                 raise ValueError(f"Unknown field type {model}.{key}: {kind}")
     if language == "rust":
         # A data file embedded with include_str! avoids generating executable source.
