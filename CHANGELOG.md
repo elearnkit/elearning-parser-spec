@@ -1,5 +1,52 @@
 # Parser specification history
 
+## 0.6.0-draft.11
+
+- Accept numeric XML booleans in local and collection sequencing controls.
+  Ignore surrounding XML whitespace when reading rollup decimals and retain
+  the decoded source strings in fourth-edition records. Java previously
+  returned PARSE for numeric controls and padded minimumPercent.
+- Add seven SCORM 2004 packages across three editions for 477 packages and
+  1,908 checks. Keep the draft 10 wire format, all 470 prior answers and
+  the draft 9 and 8 projections unchanged.
+- Describe how the two sequencing `objectives` elements bind by namespace.
+  Require objects and arrays at the fourth-edition model positions in both
+  schemas. Parser output is unchanged.
+
+## 0.6.0-draft.10
+
+- Add nine fourth-edition source fields to protocol 4. Keep the request, summary
+  shape and earlier-edition record shapes. See the [field map](specification/contract.md#draft-10-source-fields).
+  The 73 new packages bring the corpus to 470 packages and 1,880 checks.
+- Review of the 29 changed draft 9 records (all names below start with scorm2004-)
+  found additions only. All 13 fourth-edition facts-* cases gain nullable rule
+  and rollup source fields, including the collection and local override.
+  The four threshold-only changes are attributes, precise-weight, rounding and
+  unidentified-item. Invalid-measure gains the threshold fields and the original
+  invalid rule text. Capital-objective, capital-objectives, capital-primaryobjective
+  and primary-objective gain null objective minima. Objective-and-rollup gains both
+  objective and rollup fields. Capital-rollupaction, capital-rolluprule,
+  capital-rolluprules, rollup-completed, rollup-count and rollup-ordered gain rollup
+  fields. Rollup-count alone among these records supplies weight and percentage.
+- Clarify previously divergent behavior for mixed threshold content, XML numeric
+  flags, exact range checks, percentage formatting, escaped objective targets and
+  explicit default delivery groups. See the contract for the compatibility boundary.
+  Use [draft9.py](runner/draft9.py) or [draft8.py](runner/draft8.py) for older readers.
+
+## 0.6.0-draft.9
+
+- Extend fourth-edition protocol 4 records with authored and effective map
+  permissions and rule combinations, plus original limit strings. The request,
+  protocol 3 and all existing scalar projections stay unchanged.
+- Eight previous full records gain fields. The invalid-measure case has an
+  omitted sequencing combination. The three capital-rollup cases, objective-and-rollup,
+  rollup-completed, rollup-count and rollup-ordered have rollup groups.
+  Only rollup-count has an explicit combination (all on its second group).
+- Add 16 packages covering the paired inputs, collection and local definitions,
+  and earlier editions. Require XML boolean 0 and 1 on data maps.
+  The corpus now checks 397 packages and 1,588 responses.
+- Use [draft8.py](runner/draft8.py) for consumers requiring the previous wire shape.
+
 ## 0.6.0-draft.8
 
 - Describe the independent API checks in terms of the shared protocol 4 responses.

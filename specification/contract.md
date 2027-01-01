@@ -1,6 +1,6 @@
 # eLearnKit Parser Specification
 
-Draft 0.6.0-draft.8 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
+Draft 0.6.0-draft.11 · © 2026 eLearnKit contributors · [CC BY 4.0](../LICENSE)
 
 ## Scope
 
@@ -317,6 +317,157 @@ requires no network access.
   The unit map uses the AU ID. This extension is specific to the eLearnKit contract.
 - Decode XML entities exactly once in Tin Can names and preserve Unicode text.
 
+## Fourth-edition facts in protocol 4
+
+Draft 9 revises the full record under the pre-1.0 version policy. The request
+and envelope are unchanged. Apply the following additional bindings only when
+metadata.moduleEditionType is SCORM_2004_4TH_EDITION. The prefix `fourth:` on
+a binding type selects this scope. Read each source independently from XML
+before applying defaults or converting durations. Include every new key on
+each present model. An authored null means the attribute was omitted.
+Preserve absent groups as null, XML order, negation, target IDs, collection
+definitions, IDRef and local overrides separately. Do not merge definitions.
+
+| Present model | Authored value | Effective fourth-edition value |
+| --- | --- | --- |
+| data.mapList entry | authoredReadSharedData, authoredWriteSharedData | effectiveReadSharedData and effectiveWriteSharedData each default independently to true (CAM §3.4.1.19, CAM-3-37) |
+| pre, exit or post ruleConditions | authoredConditionCombination | effectiveConditionCombination defaults to all (CAM-5-11) |
+| rollupConditions | authoredConditionCombination | effectiveConditionCombination defaults to any (CAM-5-20) |
+| limitConditions | authoredAttemptAbsoluteDurationLimit, authoredAttemptExperiencedDurationLimit, authoredActivityAbsoluteDurationLimit, authoredActivityExperiencedDurationLimit | Keep the XML attribute string exactly as decoded, including calendar components and fractional digits (RTE §4.2.15 for the attempt maximum) |
+
+Explicit values win, including false and XML 0. XML 1 means true. An item without a map
+has no permissions. Of these durations, fourth-edition CAM defines the
+attempt absolute maximum. The other three are extension inputs. Do not resolve calendars or enforce limits. The legacy
+numeric projection still governs sequencing classification and indicators.
+For example, [P1M](../cases/scorm2004-facts-base.json) and
+[PT0S](../cases/scorm2004-facts-zero.json) both contribute zero.
+
+Keep the old readSharedData, writeSharedData and conditionCombination values
+for compatibility, including legacy false for an omitted write and any for
+an omitted sequencing combination. Use the effective fields for fourth-edition
+decisions. If a required key is missing, decline intake and report its path.
+A legacy false, any or numeric zero cannot establish authorship. Never infer
+a missing attribute from its projected value.
+
+### Draft 10 source fields
+
+Use the fourth-edition scope above. Paths start at an item or a sequencing
+definition (including organization, item and collection). Every new property
+must exist on a present model. Null means omission. The one boolean is decoded
+from true/false or 1/0. Strings preserve the XML decoder's text before numeric
+conversion, URL decoding or normalization. Never fill in a missing key from a
+rounded value. Reject incomplete evidence with the property path.
+
+| Parent | Required addition | Existing projection |
+| --- | --- | --- |
+| completionThreshold | authoredText (string or null for no nonblank scalar) | Legacy scalar supplies a minimum |
+| completionThreshold | authoredCompletedByMeasure (boolean or null) | completedByMeasure is a boolean |
+| completionThreshold | authoredMinProgressMeasure (string or null) | minProgressMeasure rounds to four places |
+| completionThreshold | authoredProgressWeight (string or null) | progressWeight retains decimal precision but can lose spelling and explicit default presence |
+| objectives.primaryObjective and objectives.objectiveList[] | authoredMinNormalizedMeasure (string or null) | minNormalizedMeasure is a binary floating-point projection |
+| sequencingRules pre, exit and post ruleConditions.ruleConditionList[] | authoredMeasureThreshold (string or null) | measureThreshold rounds to four places or is null for invalid or out-of-range text |
+| rollupRules | authoredObjectiveMeasureWeight (string or null) | objectiveMeasureWeight is a binary floating-point projection defaulting to 1 |
+| rollupRules.rollupRuleList[] | authoredMinimumPercent (string or null) | minimumPercent uses decimal string formatting with scale, default 0 |
+| IMS mapInfo[] and ADL mapInfoList[] | authoredTargetObjectiveID (string or null) | targetObjectiveID collapses whitespace including encoded space, tab, LF and CR |
+
+These are the decimal controls in the sequencing and threshold bindings.
+Rollup conditions have no measureThreshold. Counts are integers. LOM,
+duration and other formats are outside this change. Retain protocol 3 and
+metadata.completionThresholds as derived values without the new properties.
+
+**Precision.** CAM pp. 5-11 and 5-18, SN Tables 3.10a and 4.2.1.2a and RTE
+§4.2.20 describe input precision. The four-place half-away-from-zero projection
+is parser policy. It does not specify rounding at an intermediate comparison.
+SN §3.4.2 Table 3.4.2a uses strict greater/less comparisons (W13–14).
+RB.1.4 includes equality for proportions (R10). Keep the source even when a
+binary conversion or four-place projection would make two inputs equal.
+The IMS measure type is decimal in [-1,1]. Percent, weight and both ADL
+threshold decimals are in [0,1]. The supplied fourth-edition XML schemas impose
+range facets without a fractionDigits facet. Long decimals exercise the binding,
+without asserting arbitrary runtime precision requirements. The exponent-form
+precise-weight fixture is a legacy parser input outside XML Schema decimal.
+The invalid weight fails parsing. Invalid rule text and out-of-range measures
+remain visible with null normalized values. Do not use invalid text for decisions.
+
+**Threshold provenance.** An absent element stays null. An empty element has
+all four authored values null. Attribute declarations default to false, 1 and
+1 respectively (CAM-3-35, T01–02). Only a true switch enables a minimum.
+A scalar alone enables the legacy minimum (RTE §4.2.4.1 note, T03–04,
+threshold cases t-default, t-disabled, t-min and t-legacy). For mixed input
+preserve the scalar but use the attributes and their defaults. This is parser
+policy. A false switch always wins. The third-edition scalar keeps its old shape.
+
+**Whole groups.** CAM §5.1.13 CAM-5-44 (K01, Y01) permits a definition and
+a local reference. Retain ID, IDRef and both ordered sources independently.
+A null local group permits inheritance. An object replaces that entire group.
+Do not merge lists. Empty controlMode, sequencingRules, limitConditions,
+auxiliaryResources, rollupRules, randomizationControls, deliveryControls,
+constrainChoiceConsiderations (XML constrainedChoiceConsiderations) and
+rollupConsiderations retain their default or empty objects. A declared or
+referenced deliveryControls group contributes to deliveryControlOverrides
+even when all values equal the defaults. The derived list cannot identify
+the source. Mandatory IMS primaryObjective and ADL objective/mapInfo children
+make empty objectives and adlObjectives invalid. The permissive parser preserves
+these objects. Apply the separate [structural check](../schemas/objective-groups.json)
+to each sequencing object for intake diagnostics. A parsed record alone
+does not certify schema validity.
+
+**Objective identity and permissions.** Keep each local objectiveID and the
+ordered maps on its own parent. Match identifiers exactly and use
+authoredTargetObjectiveID for identity. Preserve escaped delimiters such as
+%2F even in the legacy target. Encoded whitespace can still collapse in
+targetObjectiveID and globalObjectiveIds. Never use the derived ID list for joins.
+
+- On objectives.primaryObjective.mapInfo[] and objectives.objectiveList[].mapInfo[]
+  only read/write SatisfiedStatus and NormalizedMeasure are applicable
+  (CAM §5.1.7.1.2, G01). Ignore the legacy CompletionStatus pair here.
+- On adlObjectives.objectiveList[].mapInfoList[] only read/write CompletionStatus,
+  ProgressMeasure, RawScore, MinScore and MaxScore are applicable (CAM §5.1.12.1.1,
+  G19 and G37). Join by objectiveID even if the target differs.
+- The existing effective flags suffice. Each applicable read defaults to true,
+  each write to false. An absent map or family grants nothing. XML
+  numeric flags have the same meanings as their word forms. These maps have
+  no relationship to shared-data permissions. Reject unresolved or duplicate
+  local identities and conflicting sources before use (SN §3.10.3, G40,
+  score_map cases map-read-default and map-write-raw). The duplicate,
+  unresolved and standalone ADL probes deliberately preserve invalid joins.
+
+**Compatibility.** Strict byte consumers can pipe canonical JSON Lines through
+`python3 runner/draft9.py` or `python3 runner/draft8.py`. Both preserve number
+tokens. The runner compares unmodified draft 11 output. These projections
+remove new fields. They do not reproduce implementation-specific errors on
+previously uncovered inputs. Java formerly rejected numeric map and threshold
+flags and let mixed text override the flag, affecting both protocols. Other
+implementations differed on rollup percentage formatting, exact rule range
+checks, escaped targets and the list of default-valued delivery overrides.
+The previous corpus retains all original summary values and projected bytes.
+
+### Draft 11 XML lexical forms
+
+In SCORM 2004, read each local and collection definition independently.
+For `xs:boolean` attributes, `0` means `false` and `1` means `true`.
+Omission retains the schema default. The IMS sequencing schemas
+(`imsss_v1p0control`, `delivery`, `rollup` and `random`) and
+`adlseq_v1p3.xsd` define these defaults.
+
+| Group | True by default | False by default |
+| --- | --- | --- |
+| controlMode | choice, choiceExit, useCurrentAttemptObjectiveInfo, useCurrentAttemptProgressInfo | flow, forwardOnly |
+| deliveryControls | tracked | completionSetByContent, objectiveSetByContent |
+| rollupRules | rollupObjectiveSatisfied, rollupProgressCompletion | |
+| randomizationControls | | reorderChildren |
+| constrainedChoiceConsiderations | | preventActivation, constrainChoice |
+| rollupConsiderations | measureSatisfactionIfActive | |
+
+The IMS rollup schema uses `percentType` for minimumPercent (default 0)
+and `weightType` for objectiveMeasureWeight (default 1). Both restrict
+`xs:decimal` to [0,1] in `imsss_v1p0util.xsd`. Ignore surrounding XML
+whitespace for numeric conversion. Keep the scale of minimumPercent.
+For fourth edition, preserve the entire XML-decoded attribute value,
+including surrounding whitespace, in authoredMinimumPercent and
+authoredObjectiveMeasureWeight. Second and third editions use the same
+lexical rules for these rollup attributes and omit both authored fields.
+
 ## Open areas
 
 Additional parser options, arbitrary nesting, cloud-specific adapters, exhaustive validation rules and
@@ -331,7 +482,10 @@ nested manifest objects. Each model maps a JSON property to an array containing
 the XML source name, value type and default. A source of `#` reads element text.
 Match field source names against XML local names without regard to ASCII case
 after identifying the namespace and model. For example, the XML element
-`masteryscore` maps to `masteryScore`. SCORM 2004 component metadata has only
+`masteryscore` maps to `masteryScore`. A sequencing object can contain two
+elements named `objectives`. Bind the one in an ADL sequencing namespace
+(`http://www.adlnet.org/xsd/adlseq_*`) to adlObjectives and the IMS one to
+objectives. Its table source `adlObjectives` names the element after this step. SCORM 2004 component metadata has only
 `location` and `lom`. Schema and version belong to the manifest metadata model.
 A leading `*` on a type collects repeated elements in document order. Other
 types select nested models or conversions for scalars, durations, localized

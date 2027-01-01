@@ -1,14 +1,14 @@
 # Feature inventory
 
 Coverage here means that the contract includes an executable example. The counts
-describe the corpus in 0.6.0-draft.8. Results for any library belong in a separate
+describe the corpus in 0.6.0-draft.11. Results for any library belong in a separate
 compatibility report. Every linked case has a matching package under
 [fixtures](../fixtures) and runs in directory and ZIP form.
 
 | Area | Cases | Covered behaviors and examples | Further work |
 | --- | ---: | --- | --- |
 | SCORM 1.2 | 110 | [Nested launch and query](../cases/scorm12-nested.json), [zero score](../cases/scorm12-zero.json), [prerequisite](../cases/scorm12-prerequisite.json), [duration](../cases/scorm12-duration.json), [multiple diagnostics](../cases/scorm12-sorted-errors.json) | Multiple language preferences, inherited base URLs |
-| SCORM 2004 | 161 | [Second edition](../cases/scorm2004-second.json), [third edition decimal](../cases/scorm2004-decimal.json), [fourth edition threshold](../cases/scorm2004-attributes.json), [attempt limits](../cases/scorm2004-attempts.json), [mixed delivery](../cases/scorm2004-mixed-delivery.json), [inactive randomization](../cases/scorm2004-random-never.json), [rollup conditions](../cases/scorm2004-rollup-count.json), [tiny negative scores](../cases/scorm2004-lom-score-tiny.json) | Combined rollup and delivery overrides |
+| SCORM 2004 | 257 | [Second edition](../cases/scorm2004-second.json), [third edition decimal](../cases/scorm2004-decimal.json), [fourth edition threshold](../cases/scorm2004-attributes.json), [attempt limits](../cases/scorm2004-attempts.json), [mixed delivery](../cases/scorm2004-mixed-delivery.json), [inactive randomization](../cases/scorm2004-random-never.json), [rollup conditions](../cases/scorm2004-rollup-count.json), [tiny negative scores](../cases/scorm2004-lom-score-tiny.json) | Combined rollup and delivery overrides |
 | AICC | 36 | [Filename selection](../cases/aicc-file-name.json), [quoted CSV](../cases/aicc-quoted.json), [precedence](../cases/aicc-expression.json), [grouping](../cases/aicc-grouped.json), [text operators](../cases/aicc-words.json) | Course defaults and AU overrides |
 | cmi5 | 39 | [AU order](../cases/cmi5-pair.json), [scoped context](../cases/cmi5-context.json), [score zero](../cases/cmi5-score-0.json), [score one](../cases/cmi5-score-1.json), [missing URL](../cases/cmi5-no-launch.json), [blocks](../cases/cmi5-nested-blocks.json), [launch methods](../cases/cmi5-window.json), [entitlement](../cases/cmi5-pair-entitlement.json) | Conflicting block and AU settings |
 | Tin Can | 33 | [Activity selection](../cases/tincan-first.json), [language fallback](../cases/tincan-languages.json), [Unicode](../cases/tincan-unicode.json), [query](../cases/tincan-query.json), [Unicode extensions](../cases/tincan-extension-unicode.json), [multiline extensions](../cases/tincan-extension-multiline.json) | Caller language preference |
@@ -25,6 +25,35 @@ preserve [weight precision](../cases/scorm2004-precise-weight.json), and
 retain [extra AICC columns](../cases/aicc-additional-columns.json).
 [Malformed optional tables](../cases/aicc-malformed-prerequisites.json)
 and [invalid times](../cases/scorm12-invalid-time.json) cover fatal outcomes.
+
+The [word](../cases/scorm2004-lexical-words.json) and
+[digit](../cases/scorm2004-lexical-digits.json) cases set opposite values
+for 15 flags on the local and referenced groups. The
+[decimal baseline](../cases/scorm2004-lexical-decimal.json) pairs with
+[padded percentage](../cases/scorm2004-lexical-percent-space.json) and
+[padded weight](../cases/scorm2004-lexical-weight-space.json).
+[Second](../cases/scorm2004-lexical-2nd.json) and
+[third](../cases/scorm2004-lexical-3rd.json) editions combine both forms.
+
+The [fourth-edition baseline](../cases/scorm2004-facts-base.json) pairs with
+[denial](../cases/scorm2004-facts-write-false.json),
+[sequencing any](../cases/scorm2004-facts-seq-any.json),
+[rollup all](../cases/scorm2004-facts-roll-all.json) and
+[zero time](../cases/scorm2004-facts-zero.json). The
+[collection](../cases/scorm2004-facts-collection.json) combines local overrides,
+an inherited definition, extension limits and independent map permissions.
+
+Draft 10 adds 73 packages with the prefix `scorm2004-intake-`. The 19 threshold
+cases include [mixed content](../cases/scorm2004-intake-threshold-mixed.json)
+and a [third-edition scalar](../cases/scorm2004-intake-threshold-third.json).
+The 13 rule, objective and rollup decimal cases include
+[a negative tie](../cases/scorm2004-intake-rules-signed.json) and
+[a binary collision](../cases/scorm2004-intake-rollup-precise.json).
+The 25 group cases vary each local group against the
+[same shared definition](../cases/scorm2004-intake-groups-absent.json).
+The 16 map cases include [ordered targets](../cases/scorm2004-intake-maps-ordered.json),
+[numeric flags](../cases/scorm2004-intake-maps-digits.json) and
+[an unresolved identity](../cases/scorm2004-intake-maps-unresolved.json).
 
 ## New in protocol 3
 
@@ -75,7 +104,7 @@ result or the corresponding fixture directory for its package contents.
 
 ## Cross-cutting behavior
 
-- Of 381 packages, 352 return metadata, 26 produce PARSE and 3 produce DETECTION.
+- Of 477 packages, 447 return metadata, 27 produce PARSE and 3 produce DETECTION.
   23 metadata results include errors. 103 include warnings, 6 alongside errors.
 - [Repeated codes](../cases/scorm2004-two-bad-refs.json) and
   [separate severity arrays](../cases/scorm2004-mixed-diagnostics.json) exercise
